@@ -1508,6 +1508,49 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2
   .jh-s1{right:54%;top:8px}.jh-s2{right:16%;top:2px}.jh-s4{right:28%;top:38px}
 }
 
+/* ---- Open journal: one lined page per day ---- */
+.jn-page{padding:26px 30px 18px;margin-bottom:22px;border-top:6px solid var(--stripe)}
+.jn-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.jn-top .eyebrow{color:var(--bg);margin:0 0 4px}
+.jn-h{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}
+.jn-h em{font-family:var(--font-accent);font-weight:400;font-size:1.35em;padding:0 .18em;background:linear-gradient(180deg,transparent 56%,var(--stripe) 56%,var(--stripe) 92%,transparent 92%)}
+.jn-when{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jn-when .ctl{width:auto;min-width:150px;text-transform:none;letter-spacing:0}
+.jn-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.jn-pr{min-height:34px;padding:0 14px;border-radius:999px;border:1px dashed #E3A9B2;background:#FFF8F8;color:var(--bg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.jn-pr:hover{background:#FDE1E2}
+.jn-paper{position:relative;margin-top:12px;padding:0 0 0 22px;border-left:2px solid #F3A7B2}
+.jn-ta{display:block;width:100%;box-sizing:border-box;min-height:256px;border:0;padding:0;margin:0;resize:none;overflow:hidden;background:transparent repeating-linear-gradient(180deg,transparent 0,transparent 31px,#F6DCE0 31px,#F6DCE0 32px);font:inherit;font-size:17px;line-height:32px;color:var(--ink);outline:none}
+.jn-ta::placeholder{color:#B9A3A8;font-style:italic}
+.jn-ta:focus{background-color:#FFFCFC}
+.jn-ta-e{min-height:96px;font-size:16px}
+.jn-foot{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+.jn-saved{color:#2F7A57}
+.jn-list{padding:22px 0 6px;overflow:hidden}
+.jn-list .js-head{padding:0 24px 12px}
+.jn-count{font-size:13px;font-weight:600;color:var(--muted)}
+.jn-e{display:grid;grid-template-columns:182px minmax(0,1fr);gap:36px;padding:16px 24px 14px;border-bottom:2px solid #F3C4CB;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 31px,#F6DCE0 31px,#F6DCE0 32px);background-position:0 14px}
+.jn-l{text-align:right}
+.jn-r{min-width:0}
+.jn-prev{margin:0;font-size:15.5px;line-height:32px;color:var(--ink);overflow-wrap:anywhere}
+.jn-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;min-height:32px}
+.jn-acts .jn-wc{margin-right:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.jn-teaser{border-top-color:#F3A7B2}
+@media (max-width:700px){
+  .jn-page{padding:20px 16px 14px}
+  .jn-h{font-size:22px}
+  .jn-when{width:100%;justify-content:space-between}
+  .jn-when .ctl{flex:1;min-width:0}
+  .jn-paper{padding-left:12px}
+  .jn-prompts{gap:6px;margin-top:14px}
+  .jn-pr{min-height:30px;padding:0 10px;font-size:12px}
+  .jn-ta{font-size:16px;min-height:224px}
+  .jn-list .js-head{padding:0 16px 10px}
+  .jn-e{grid-template-columns:1fr;gap:4px;padding:14px 16px 12px}
+  .jn-l{text-align:left;display:flex;align-items:baseline;gap:10px}
+  .jn-l .js-dw{margin:0}
+}
+
 </style>
 </head>
 <body class="journal">
@@ -1735,7 +1778,7 @@ function vNorm(d){
 /* ---------- state ---------- */
 function blank(){
   var t = parse(today()), y = clampY(t.y), m = t.y < MIN_Y ? 1 : t.y > MAX_Y ? 12 : t.m;
-  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}}, lastBackup:0,
+  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}, dzJournal:{pages:[], done:{}}}, lastBackup:0,
     ui:{yY:y, mY:y, mM:m, bY:y, bM:m, hWeek:'', hide:{}, showDone:{}, snooze:0, debtMethod:'snowball', debtBudget:0}};
 }
 function normalize(d){
@@ -1795,7 +1838,16 @@ function normalize(d){
   s.period = prNorm(d.period);
   s.vitals = vNorm(d.vitals);
   s.dzBacklog = blNorm(d.dzBacklog);
+  s.dzJournal = jnNorm(d.dzJournal);
   return s;
+}
+/* Sugar Plum open journal: free-written pages per person and day (synced, deletions kept as tombstones) */
+function jnNorm(b){
+  var out = {pages:[], done:{}}; if(!b || typeof b !== 'object') return out;
+  if(b.done && typeof b.done === 'object') Object.keys(b.done).forEach(function(k){ out.done[k] = +b.done[k] || 1; });
+  out.pages = (Array.isArray(b.pages) ? b.pages : []).filter(function(x){ return x && x.id && x.pid && validISO(x.date) && !out.done[x.id]; })
+    .map(function(x){ return {id:String(x.id), pid:String(x.pid), date:x.date, text:String(x.text || ''), created:+x.created || 0, updated:+x.updated || 0}; });
+  return out;
 }
 function blNorm(b){
   var out = {items:[], done:{}}; if(!b || typeof b !== 'object') return out;
@@ -4877,7 +4929,7 @@ function dzMoveBy(pid, dir){
 /* ---------- sync across devices: encrypted file in the user's own GitHub account ---------- */
 var SY_KEY = 'datingJournal.sync.v1', SY_FILE = 'personal-planner-sync.json', SY_API = 'https://api.github.com';
 var SY_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Personal%20Planner%20sync';
-var SY_SECS = ['habits','habitLog','days','content','packing','dating','period','vitals','dzBacklog'], SY_ITER = 210000;
+var SY_SECS = ['habits','habitLog','days','content','packing','dating','period','vitals','dzBacklog','dzJournal'], SY_ITER = 210000;
 var SYS = syLoad(), SY_STATE = 'ok', SY_BUSY = false, SY_AGAIN = false, SY_TIMER = null, SY_QUIET = false;
 var SY_FORM = syBlankForm();
 function syBlankForm(){ return {token:'', pass:'', pass2:'', step:'', show:false, msg:'', bad:false, busy:false}; }
@@ -4886,8 +4938,9 @@ function sySave(){ try { if(SYS.on) localStorage.setItem(SY_KEY, JSON.stringify(
 function syDevice(){ var u = navigator.userAgent || ''; if(/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'iPad'; if(/iPhone/.test(u)) return 'iPhone'; if(/Android/.test(u)) return 'Android'; if(/Mac/.test(u)) return 'Mac'; if(/Windows/.test(u)) return 'PC'; return 'computer'; }
 function h32(str){ var h = 0x811c9dc5; for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
 function syJ(v){ return JSON.stringify(v == null ? null : v); }
-/* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog */
-var APP_V = 24;
+/* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog
+   v25: Sugar Plum open journal pages. Older copies stop syncing and ask to refresh instead of dropping them. */
+var APP_V = 25;
 /* older planners only understand check-ins stored inside each person, so every person also carries a copy of theirs */
 function cmMirror(pid, items){
   return items.filter(function(i){ return i.kind === 'checkin' && i.pid === pid && validISO(i.date); })
@@ -4907,7 +4960,7 @@ function syChanged(pl, base){
 }
 function syHasData(st){
   var pk = 0; Object.keys((st.packing && st.packing.lists) || {}).forEach(function(k){ pk += (st.packing.lists[k] || []).length; });
-  return st.items.length + st.habits.length + Object.keys(st.days || {}).length + pk + ((st.dzBacklog && st.dzBacklog.items) || []).length > 0;
+  return st.items.length + st.habits.length + Object.keys(st.days || {}).length + pk + ((st.dzBacklog && st.dzBacklog.items) || []).length + ((st.dzJournal && st.dzJournal.pages) || []).length > 0;
 }
 function syClone(v){ return JSON.parse(JSON.stringify(v == null ? null : v)); }
 function syUnionById(L, R){ var out = syClone(R) || [], at = {}; out.forEach(function(x, i){ at[x.id] = i; }); (L || []).forEach(function(x){ if(at[x.id] != null) out[at[x.id]] = syClone(x); else out.push(syClone(x)); }); return out; }
@@ -4918,6 +4971,11 @@ function syMergeSec(k, L, R){
   if(k === 'vitals') return syUnionById(L || [], R || []);
   if(k === 'period'){ var pr = syClone(L) || prDefault(); pr.cycles = syUnionById((L && L.cycles) || [], (R && R.cycles) || []); return pr; }
   if(k === 'dating'){ var d = syClone(R) || {people:[]}; d.people = syUnionById((L && L.people) || [], d.people || []); return d; }
+  if(k === 'dzJournal'){
+    var jo = {pages:[], done:Object.assign({}, (R && R.done) || {}, (L && L.done) || {})}, jat = {};
+    ((R && R.pages) || []).concat((L && L.pages) || []).forEach(function(x){ if(!x || jo.done[x.id]) return; var i = jat[x.id]; if(i == null){ jat[x.id] = jo.pages.length; jo.pages.push(syClone(x)); } else if((x.updated || 0) >= (jo.pages[i].updated || 0)) jo.pages[i] = syClone(x); });
+    return jo;
+  }
   if(k === 'dzBacklog'){
     var bo = {items:[], done:Object.assign({}, (R && R.done) || {}, (L && L.done) || {})}, at = {};
     ((R && R.items) || []).concat((L && L.items) || []).forEach(function(x){ if(!x || bo.done[x.id]) return; var i = at[x.id]; if(i == null){ at[x.id] = bo.items.length; bo.items.push(syClone(x)); } else if((x.updated || 0) >= (bo.items[i].updated || 0)) bo.items[i] = syClone(x); });
@@ -5273,6 +5331,7 @@ window.__planner = {get state(){ return S; }, render:render, flush:flush, sky:sk
 JOURNAL = true;
 XLINKS = [{key:'datingJournal.plannerUrl', def:'https://alyspare.github.io/Planner/', name:'Personal Planner', repo:'Planner'}];
 var J_HOME = {id:'dating', label:'Dating', h1:'<span class="hl">Dating</span>', sub:'Log every interaction, then see how each connection is really going.'};
+var JN_DATE = '', JN_OPEN = {}, JN_SHOW = {};
 var JSUB = '', JMENU = false, JOPEN = {}, JALL = false, JPICK = '', JSHOW = {}, JC_TYPES = [], JC_DATE = '', JBL_OPEN = '', JMSG = '';
 var J_PROMPTS = [['wMet','How we met','How it started'],['wAdore','What I adore','What draws you to him'],['wPause','What gives me pause','Anything you are watching'],['wHead','Where it\u2019s heading','What you hope for']];
 var J_FILTERS = [['all','All'],['dates','Dates'],['inperson','In person'],['talk','Texts & calls'],['star','Starred'],['bang','Flagged'],['reflect','Reflections']];
@@ -5293,12 +5352,12 @@ function refreshWeather(){}
 /* ---------- routing and navigation ---------- */
 function route(){
   PAGES = jPagesNow();
-  var h = (location.hash || '').replace('#', ''), parts = h.split('/'), id = parts[0], sub = parts[1] === 'story' ? 'story' : '';
+  var h = (location.hash || '').replace('#', ''), parts = h.split('/'), id = parts[0], sub = parts[1] === 'story' || parts[1] === 'journal' ? parts[1] : '';
   if(id === 'backlog' && !PAGES.some(function(p){ return p.id === 'backlog'; })) PAGES.push({id:'backlog', label:'Review backlog', backlog:true});
   var next = PAGES.some(function(p){ return p.id === id; }) ? id : 'dating';
   var nsub = next.indexOf('p-') === 0 ? sub : '';
   var changed = next !== cur || nsub !== JSUB; cur = next; JSUB = nsub;
-  if(changed){ JMENU = false; JPICK = ''; }
+  if(changed){ JMENU = false; JPICK = ''; JN_DATE = ''; JN_OPEN = {}; }
   if(changed && menuOpen()) setMenu(false);
   render();
   if(changed) window.scrollTo(0, 0);
@@ -5346,7 +5405,7 @@ function pageHTML(id){
   TOP5 = {};
   var h, low = false;
   if(id === 'backlog') h = jBacklog();
-  else if(id.indexOf('p-') === 0 && dzPerson(id.slice(2))){ var p = dzPerson(id.slice(2)); h = JSUB === 'story' ? jStory(p) : jChapter(p); }
+  else if(id.indexOf('p-') === 0 && dzPerson(id.slice(2))){ var p = dzPerson(id.slice(2)); h = JSUB === 'story' ? jStory(p) : JSUB === 'journal' ? jJournal(p) : jChapter(p); }
   else { h = jHome(); low = true; }
   /* glowing pink hearts in the top right of every page */
   return h.replace(/<header class="page-head([^"]*)">/, function(m, c){ return '<header class="page-head' + c + ' j-hh' + (low ? ' j-hh-low' : '') + '">' + jHearts(); });
@@ -5384,13 +5443,15 @@ function jHeader(p, idx, story){
   if(seen) pills.push('Last seen ' + fmtShort(seen) + ' · ' + dzAgo(seen, t));
   if(validISO(p.bday)){ var nb = dzNextBday(p.bday, t), nd = daysBetween(t, nb); pills.push('Birthday ' + fmtShort(nb) + (nd === 0 ? ' · today' : nd <= 60 ? ' · in ' + plural(nd, 'day') : '')); }
   var base = '#p-' + p.id, ini = esc(p.ini || '?');
-  var dd = '<div class="jc-dd"><button type="button" class="jc-ddbtn" data-act="j-menu" aria-haspopup="true" aria-expanded="' + JMENU + '">' + (story ? 'The story of ' + ini : 'Overview') + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-    (JMENU ? '<div class="jc-ddmenu" role="menu" aria-label="Chapter pages"><a role="menuitem" href="' + base + '"' + (story ? '' : ' aria-current="page"') + '><b>Overview</b><span>Stats, calendar and Top 5</span></a>' +
-      '<a role="menuitem" href="' + base + '/story"' + (story ? ' aria-current="page"' : '') + '><b>The story of ' + ini + '</b><span>Every entry, journal style</span></a></div>' : '') + '</div>';
-  return '<header class="page-head jc-head"><p class="eyebrow">' + pad(idx) + ' · Chapter' + (story ? ' · The story' : '') + '</p>' +
+  var sub = story === true ? 'story' : story || '';
+  var dd = '<div class="jc-dd"><button type="button" class="jc-ddbtn" data-act="j-menu" aria-haspopup="true" aria-expanded="' + JMENU + '">' + (sub === 'story' ? 'The story of ' + ini : sub === 'journal' ? 'Open journal' : 'Overview') + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+    (JMENU ? '<div class="jc-ddmenu" role="menu" aria-label="Chapter pages"><a role="menuitem" href="' + base + '"' + (sub ? '' : ' aria-current="page"') + '><b>Overview</b><span>Stats, calendar and Top 5</span></a>' +
+      '<a role="menuitem" href="' + base + '/story"' + (sub === 'story' ? ' aria-current="page"' : '') + '><b>The story of ' + ini + '</b><span>Every entry, journal style</span></a>' +
+      '<a role="menuitem" href="' + base + '/journal"' + (sub === 'journal' ? ' aria-current="page"' : '') + '><b>Open journal</b><span>Write freely about today</span></a></div>' : '') + '</div>';
+  return '<header class="page-head jc-head"><p class="eyebrow">' + pad(idx) + ' · Chapter' + (sub === 'story' ? ' · The story' : sub === 'journal' ? ' · Open journal' : '') + '</p>' +
     '<div class="jc-title"><button type="button" class="jc-ico" data-act="dz-person" data-pid="' + esc(p.id) + '" aria-label="Open ' + ini + '\u2019s profile" title="Open profile">' + dzPIcon(p, 'big') + jPencil() + '</button>' +
     '<h1>' + ini + '\u2019s <span class="hl">Chapter</span></h1>' + dd + '</div>' +
-    '<p class="sub">' + (story ? 'Every entry with ' + ini + ' written out, the ones coming up and the ones behind you, so you can see how the connection is growing.' : 'Every interaction with ' + ini + ', the moments worth keeping, and how it\u2019s really going.') + '</p>' +
+    '<p class="sub">' + (sub === 'journal' ? 'Your own pages about ' + ini + '. Write freely about today, as much or as little as you like. It saves as you type.' : sub === 'story' ? 'Every entry with ' + ini + ' written out, the ones coming up and the ones behind you, so you can see how the connection is growing.' : 'Every interaction with ' + ini + ', the moments worth keeping, and how it\u2019s really going.') + '</p>' +
     (pills.length ? '<div class="jc-pills">' + pills.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') + '</header>';
 }
 function jIdx(p){ var i = -1; jPagesNow().forEach(function(q, k){ if(q.pid === p.id) i = k; }); return i + 1; }
@@ -5447,7 +5508,7 @@ function jChapter(p){
   var nAll = dzAllFor(p.id).length, last = dzAllFor(p.id).filter(function(e){ return e.date <= t; }).map(function(e){ return e.date; }).sort().pop(), up = all.filter(function(e){ return e.date > t; }).length;
   var teaser = '<a class="card j-teaser" href="#p-' + esc(p.id) + '/story"><span class="j-teaser-t"><span class="eyebrow">The in-depth story</span><span class="j-teaser-h">The story of <em>' + ini + '</em></span>' +
     '<span class="j-teaser-s">' + plural(nAll, 'entry').replace('entrys', 'entries') + ' written out journal style' + (last ? ' · last added ' + fmtShort(last) : '') + (up ? ' · ' + up + ' coming up' : '') + '</span></span><span class="btn primary">Read the story</span></a>';
-  return jHeader(p, idx, false) + tiles + add + cal + topH + teaser;
+  return jHeader(p, idx, false) + tiles + add + cal + topH + teaser + jnTeaser(p);
 }
 
 /* ---------- the story sub-page ---------- */
@@ -5511,6 +5572,57 @@ function jStory(p){
   return jHeader(p, idx, true) +
     '<section class="card js-story" aria-labelledby="js-h"><div class="js-head"><div><p class="eyebrow">The in-depth story</p><h2 id="js-h">The story of <em>' + ini + '</em></h2></div><button type="button" class="btn primary" data-act="j-new" data-pid="' + esc(p.id) + '">+ New entry</button></div>' +
     '<div class="js-top2">' + sofar + words + '</div>' + tools + '<div class="js-list">' + h + '</div></section>';
+}
+/* ---------- Open journal: one lined page per day, written freely ---------- */
+var JN_PROMPTS = ['Today I feel', 'What I keep thinking about is', 'What I wish I could tell him is', 'What I’m grateful for', 'What I need right now is'];
+function jnPages(pid){ return (S.dzJournal.pages || []).filter(function(x){ return x.pid === pid; }); }
+function jnFor(pid, d){ return jnPages(pid).filter(function(x){ return x.date === d; }).sort(function(a, b){ return (b.updated || 0) - (a.updated || 0); })[0] || null; }
+function jnGet(id){ for(var i = 0; i < S.dzJournal.pages.length; i++) if(S.dzJournal.pages[i].id === id) return S.dzJournal.pages[i]; return null; }
+function jnClip(t, n){ t = String(t || ''); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '\u2026' : t; }
+function jnWords(t){ var m = String(t || '').trim().match(/\S+/g); return m ? m.length : 0; }
+function jnDel(x){ S.dzJournal.done[x.id] = Date.now(); S.dzJournal.pages = S.dzJournal.pages.filter(function(y){ return y.id !== x.id; }); delete JN_OPEN[x.id]; }
+function jnDateHead(d, cls){ var q = parse(d); return '<div class="jn-l' + (cls ? ' ' + cls : '') + '"><span class="js-d">' + MONTHS[q.m - 1].slice(0, 3) + ' ' + q.d + '</span><p class="js-dw">' + DOW_FULL[dowOf(d)] + ' · ' + q.y + '</p></div>'; }
+function jnTeaser(p){
+  var pg = jnPages(p.id).filter(function(x){ return x.text.trim(); }), last = pg.map(function(x){ return x.date; }).sort().pop(), ini = esc(p.ini || '?');
+  return '<a class="card j-teaser jn-teaser" href="#p-' + esc(p.id) + '/journal"><span class="j-teaser-t"><span class="eyebrow">Your own pages</span><span class="j-teaser-h">Open <em>journal</em></span>' +
+    '<span class="j-teaser-s">' + (pg.length ? plural(pg.length, 'page') + ' about ' + ini + ' · last written ' + fmtShort(last) : 'Write freely about ' + ini + ' and how today feels') + '</span></span><span class="btn primary">Write today</span></a>';
+}
+function jJournal(p){
+  var t = today(), idx = jIdx(p), ini = esc(p.ini || '?'), d = validISO(JN_DATE) && JN_DATE <= t ? JN_DATE : t, cur = jnFor(p.id, d), txt = cur ? cur.text : '', q = parse(d);
+  var key = 'jn:' + p.id + ':' + d;
+  var page = '<section class="card jn-page" aria-labelledby="jn-h"><div class="jn-top"><div><p class="eyebrow">' + (d === t ? 'Today' : 'Writing for an earlier day') + '</p>' +
+    '<h2 id="jn-h" class="jn-h"><span class="jn-dow">' + DOW_FULL[dowOf(d)] + ',</span> <em>' + MONTHS[q.m - 1] + ' ' + q.d + '</em></h2></div>' +
+    '<label class="jn-when"><span>Writing for</span><input type="date" class="ctl" data-jn-date value="' + d + '" max="' + t + '" aria-label="Day you are writing about"></label></div>' +
+    '<div class="jn-prompts" role="group" aria-label="Ways to start">' + JN_PROMPTS.map(function(x){ var s2 = x.replace('him', ini); return '<button type="button" class="jn-pr" data-act="jn-prompt" data-v="' + esc(s2) + '">' + esc(s2) + '…</button>'; }).join('') + '</div>' +
+    '<div class="jn-paper"><label class="vh" for="jn-ta">Your journal page about ' + ini + '</label><textarea id="jn-ta" class="jn-ta" rows="8" data-jn data-pid="' + esc(p.id) + '" data-date="' + d + '" data-id="' + (cur ? esc(cur.id) : '') + '" data-k="' + key + '" placeholder="Dear diary… whatever is on your mind about ' + ini + ' today.">' + esc(txt) + '</textarea></div>' +
+    '<p class="jn-foot"><span class="jn-wc">' + plural(jnWords(txt), 'word') + '</span><span class="jn-saved" aria-live="polite">' + (cur ? 'Saved' : 'Saves as you type') + '</span></p></section>';
+  var earlier = jnPages(p.id).filter(function(x){ return x !== cur && x.text.trim(); }).sort(function(a, b){ return b.date.localeCompare(a.date) || (b.updated || 0) - (a.updated || 0); });
+  var lim = JN_SHOW[p.id] || 10, shown = earlier.slice(0, lim), lastM = '', h = '';
+  shown.forEach(function(x){
+    var m = MONTHS[parse(x.date).m - 1] + ' ' + parse(x.date).y; if(m !== lastM){ h += '<div class="js-m">' + m + '</div>'; lastM = m; }
+    var open = !!JN_OPEN[x.id];
+    h += '<article class="jn-e' + (open ? ' open' : '') + '" id="jn-' + esc(x.id) + '">' + jnDateHead(x.date) + '<div class="jn-r">' +
+      (open ? '<textarea class="jn-ta jn-ta-e" rows="3" data-jn data-pid="' + esc(p.id) + '" data-date="' + x.date + '" data-id="' + esc(x.id) + '" data-k="jn:' + esc(x.id) + '" aria-label="Journal page for ' + fmtShort(x.date) + '">' + esc(x.text) + '</textarea>'
+        : '<p class="jn-prev">' + esc(jnClip(x.text.replace(/\s*\n+\s*/g, ' '), 320)) + '</p>') +
+      '<div class="jn-acts"><span class="jn-wc">' + plural(jnWords(x.text), 'word') + '</span><button type="button" class="btn sm" data-act="jn-open" data-id="' + esc(x.id) + '">' + (open ? 'Done' : 'Read & edit') + '</button>' +
+      (open ? '<button type="button" class="btn sm danger" data-act="jn-del" data-id="' + esc(x.id) + '">Delete page</button>' : '') + '</div></div></article>';
+  });
+  if(earlier.length > lim) h += '<div class="js-more"><button type="button" class="btn" data-act="jn-more" data-pid="' + esc(p.id) + '">Show ' + plural(earlier.length - lim, 'earlier page') + '</button></div>';
+  var list = '<section class="card jn-list" aria-labelledby="jn-eh"><div class="js-head"><div><p class="eyebrow">Looking back</p><h2 id="jn-eh">Earlier <em>pages</em></h2></div><span class="jn-count">' + plural(earlier.length, 'page') + '</span></div>' +
+    (h || '<p class="empty js-empty">Your earlier pages will show up here, newest first.</p>') + '</section>';
+  return jHeader(p, idx, 'journal') + page + list;
+}
+function jnInput(el){
+  var id = el.getAttribute('data-id'), x = id ? jnGet(id) : null, now = Date.now();
+  if(!x){
+    if(!el.value.trim()) return;
+    x = {id:'jn' + uid(), pid:el.getAttribute('data-pid'), date:el.getAttribute('data-date'), text:'', created:now, updated:now};
+    S.dzJournal.pages.push(x); el.setAttribute('data-id', x.id);
+  }
+  if(!el.value.trim() && el.closest('.jn-page')){ jnDel(x); el.setAttribute('data-id', ''); save(); growAny(el); var bx = el.closest('.jn-page'), w0 = bx.querySelector('.jn-wc'), s0 = bx.querySelector('.jn-saved'); if(w0) w0.textContent = '0 words'; if(s0) s0.textContent = 'Saves as you type'; return; }
+  x.text = el.value; x.updated = now; save(); growAny(el);
+  var box = el.closest('.jn-page') || el.closest('.jn-e'), wc = box && box.querySelector('.jn-wc'), sv = box && box.querySelector('.jn-saved');
+  if(wc) wc.textContent = plural(jnWords(x.text), 'word'); if(sv) sv.textContent = 'Saved';
 }
 function jProfileStoryLink(p){
   var n = dzAllFor(p.id).length;
@@ -5666,6 +5778,15 @@ document.addEventListener('click', function(e){
   if(!t) return;
   var act = t.getAttribute('data-act'), id = t.getAttribute('data-id'), b;
   switch(act){
+    case 'jn-open': JN_OPEN[t.getAttribute('data-id')] = !JN_OPEN[t.getAttribute('data-id')]; render(); break;
+    case 'jn-more': JN_SHOW[t.getAttribute('data-pid')] = (JN_SHOW[t.getAttribute('data-pid')] || 10) + 20; render(); break;
+    case 'jn-del': var jd = jnGet(t.getAttribute('data-id')); if(jd) armed(t, function(){ jnDel(jd); save(); render(); }); break;
+    case 'jn-prompt':
+      var ta = main.querySelector('.jn-page .jn-ta'); if(!ta) break;
+      var pre = ta.value.replace(/\s+$/, ''), line = t.getAttribute('data-v') + ' ';
+      ta.value = pre ? pre + '\n\n' + line : line; jnInput(ta);
+      try { ta.focus({preventScroll:true}); ta.setSelectionRange(ta.value.length, ta.value.length); } catch(err){}
+      break;
     case 'j-menu': JMENU = !JMENU; render(); var mb = main.querySelector('.jc-ddmenu a'); if(JMENU && mb) try { mb.focus({preventScroll:true}); } catch(err){} break;
     case 'jc-how': var hv = t.getAttribute('data-v'), hx = JC_TYPES.indexOf(hv); if(hx >= 0) JC_TYPES.splice(hx, 1); else JC_TYPES.push(hv); t.setAttribute('aria-pressed', String(hx < 0)); break;
     case 'j-new':
@@ -5729,6 +5850,8 @@ document.addEventListener('submit', function(e){
 document.addEventListener('input', function(e){
   var el = e.target;
   if(el.hasAttribute && el.hasAttribute('data-jc-date')){ JC_DATE = el.value; return; }
+  if(el.hasAttribute && el.hasAttribute('data-jn')){ jnInput(el); return; }
+  if(el.hasAttribute && el.hasAttribute('data-jn-date')){ return; }
   if(el.hasAttribute && el.hasAttribute('data-jw')){ var p = dzPerson(el.getAttribute('data-pid')); if(p){ p[el.getAttribute('data-jw')] = el.value; save(); growAny(el); } return; }
   if(el.hasAttribute && el.hasAttribute('data-bl')){
     var b = blGet(el.getAttribute('data-id')), f = el.getAttribute('data-bl'); if(!b) return;
@@ -5736,6 +5859,9 @@ document.addEventListener('input', function(e){
   }
 });
 document.addEventListener('change', function(e){
+  var je = e.target;
+  if(je.hasAttribute && je.hasAttribute('data-jn-date')){ var nd = je.value; if(!validISO(nd)){ je.value = JN_DATE || today(); return; } JN_DATE = nd > today() ? today() : nd; render(); return; }
+  if(je.hasAttribute && je.hasAttribute('data-jn')){ var jx = jnGet(je.getAttribute('data-id') || ''); if(jx && !jx.text.trim()){ jnDel(jx); je.setAttribute('data-id', ''); save(); } return; }
   var el = e.target; if(!el.hasAttribute || !el.hasAttribute('data-bl')) return;
   var b = blGet(el.getAttribute('data-id')), f = el.getAttribute('data-bl'); if(!b) return;
   if(f === 'date' && validISO(el.value)){ b.date = el.value; b.nodate = false; if(b.stayed && (!validISO(b.left) || b.left < b.date)) b.left = addDays(b.date, 1); blTouch(b); render(); }
@@ -5752,8 +5878,8 @@ document.addEventListener('change', function(e){
   window.addEventListener('scroll', upd, {passive:true}); setInterval(upd, 800);
 })();
 /* writing boxes on the page grow with what you write */
-function afterRender(){ Array.prototype.forEach.call(main.querySelectorAll('.js-wta, .bl-item .dz-lta'), growAny); }
-window.__journal = {blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }};
+function afterRender(){ Array.prototype.forEach.call(main.querySelectorAll('.js-wta, .bl-item .dz-lta, .jn-ta'), growAny); }
+window.__journal = {blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }, get pages(){ return S.dzJournal; }};
 
 setSync(storageOK ? 'ok' : 'off');
 route();
