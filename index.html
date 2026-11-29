@@ -1595,6 +1595,13 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2
   .jn-q{font-size:18px}
 }
 
+/* ---- The story so far: one condensed line per entry ---- */
+.js-sum{list-style:none;margin:0;padding:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 31px,#F3D3D9 31px,#F3D3D9 32px)}
+.js-sum li{font-size:15px;line-height:32px;margin:0}
+.js-sd{min-height:0;padding:0 4px;margin-right:4px;border:0;background:#FDE1E2;border-radius:4px;font:inherit;font-size:12.5px;font-weight:700;line-height:20px;color:var(--bg);cursor:pointer;vertical-align:1px}
+.js-sd:hover{background:var(--stripe);color:#fff}
+.js-sumall{display:block;min-height:32px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;line-height:32px;color:var(--bg);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
 </style>
 </head>
 <body class="journal">
@@ -5375,7 +5382,7 @@ window.__planner = {get state(){ return S; }, render:render, flush:flush, sky:sk
 JOURNAL = true;
 XLINKS = [{key:'datingJournal.plannerUrl', def:'https://alyspare.github.io/Planner/', name:'Personal Planner', repo:'Planner'}];
 var J_HOME = {id:'dating', label:'Dating', h1:'<span class="hl">Dating</span>', sub:'Log every interaction, then see how each connection is really going.'};
-var JN_DATE = '', JN_OPEN = {}, JN_SHOW = {};
+var JN_DATE = '', JN_OPEN = {}, JN_SHOW = {}, JSUM_ALL = {};
 var JSUB = '', JMENU = false, JOPEN = {}, JALL = false, JPICK = '', JSHOW = {}, JC_TYPES = [], JC_DATE = '', JBL_OPEN = '', JMSG = '';
 var J_PROMPTS = [['wMet','How we met','How it started'],['wAdore','What I adore','What draws you to him'],['wPause','What gives me pause','Anything you are watching'],['wHead','Where it\u2019s heading','What you hope for']];
 var J_FILTERS = [['all','All'],['dates','Dates'],['inperson','In person'],['talk','Texts & calls'],['star','Starred'],['bang','Flagged'],['reflect','Reflections']];
@@ -5594,6 +5601,77 @@ function jEntry(e, t){
     '<div class="js-r"><div class="js-top"><h3>' + esc(dzName(e)) + '</h3><button type="button" class="js-btn" data-act="open" data-id="' + esc(e.id) + '">Edit</button>' +
       (hasMore || open ? '<button type="button" class="js-btn" data-act="j-open" data-id="' + esc(e.id) + '" aria-expanded="' + open + '">' + (open ? 'Close' : 'Read more') + '</button>' : '') + '</div>' +
       (chips.length ? '<div class="js-chips">' + chips.join('') + '</div>' : '') + body + '</div></article>';
+}
+/* ---------- The story so far: each entry condensed to one short line, from her own words ---------- */
+var JC_STOP = {}; ('the a an and but or so to of in on at for with from by as is was were be been am are it its this that then there their his her him he she i we me my our us you your they them just really very kind sort actually literally pretty like whole about into up out over after before also too all some any more most much many what when where who how').split(' ').forEach(function(w){ JC_STOP[w] = 1; });
+var JC_MILE = {}; ('met night stayed slept kiss kissed first family parents mom dad sister brother friends birthday gift gifts flowers home house apartment place love told asked argued fight fought cried date dinner trip travel vacation called facetime texted blocked moved meet').split(' ').forEach(function(w){ JC_MILE[w] = 1; });
+var JC_FILLER = [/^(?:(?:we|i)\s+)?(?:had|have)\s+(?:a\s+|such\s+a\s+|the\s+)?(?:great|good|nice|fun|amazing|wonderful|lovely|best|great)\s+time\b/i, /^(?:it\s+)?(?:was|felt)\s+(?:so\s+|really\s+)?(?:great|good|nice|fun|amazing|perfect|lovely)\b/i, /^(?:honestly|anyway|overall|lol|haha)\b/i];
+var JC_NEXT = '(?:we|i|he|she|they|then|me|ate|eat|went|go|got|get|had|have|spent|spend|made|make|took|take|saw|see|came|come|left|leave|stayed|stay|slept|sleep|kiss|talk|call|drove|drive|watch|met|meet|told|tell|asked|ask|gave|give|bought|buy|walk|dance|cook|play|grab|grabbing|headed|hung|laughed|cried|texted|facetimed|ended|\\w+ed)\\b';
+var JC_SPLIT = new RegExp('\\s*,\\s*(?=' + JC_NEXT + ')|\\s+(?:and then|after that|and|then|so)\\s+(?=' + JC_NEXT + ')|\\s*,?\\s+but\\s+', 'i');
+var JC_PAST = {grabbing:'grabbed', getting:'got', going:'went', having:'had', eating:'ate', spending:'spent', watching:'watched', talking:'talked', heading:'headed', hanging:'hung'};
+function jcClauses(t){
+  var out = [];
+  (String(t || '').replace(/\s+/g, ' ').match(/[^.!?\n]+[.!?]*/g) || []).forEach(function(sn){
+    sn.replace(/[.!?]+$/, '').split(JC_SPLIT).forEach(function(c){ c = (c || '').trim(); if(c) out.push(c); });
+  });
+  return out;
+}
+function jcTidy(c, first){
+  c = c.replace(/\b(met|saw|ran into)\s+(him|her|them)\s+out\b/i, '$1 $2').replace(/\b(?:ended up|end up)\s+/ig, '').replace(/\s+(?:afterwards?|after that|later on)\b/ig, '')
+       .replace(/\b(?:really|just|kind of|sort of|actually|literally|pretty much)\s+/ig, '').replace(/\s{2,}/g, ' ').trim();
+  if(first) c = c.replace(/^i\s+met\s+(?:him|her|them)\b/i, 'We met').replace(/^i\s+(hung out|went out)\s+with\s+(?:him|her|them)\b/i, 'We $1');
+  else c = c.replace(/^(?:we|i|he and i|me and him|him and i)\s+/i, '');
+  c = c.replace(/^(\w+ing)\b/i, function(m){ return JC_PAST[m.toLowerCase()] || m; });
+  return c.replace(/[,;:\s]+$/, '');
+}
+function jcScore(c){
+  var seen = {}, n = 0, mile = 0;
+  c.toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).forEach(function(w){ if(w.length > 2 && !JC_STOP[w] && !seen[w]){ seen[w] = 1; n++; if(JC_MILE[w]) mile++; } });
+  return n + 2.5 * mile - (JC_FILLER.some(function(r){ return r.test(c); }) ? 10 : 0);
+}
+function jcCap(w, n){ var x = w.split(/\s+/); return x.length > n ? x.slice(0, n).join(' ').replace(/[,;:]$/, '') + '…' : w; }
+function jCondense(t){
+  var cs = jcClauses(t); if(!cs.length) return '';
+  var words = String(t).trim().split(/\s+/).length;
+  if(words <= 14 && cs.length <= 2){ var short = cs.map(function(c, i){ return jcTidy(c, !i); }).filter(Boolean); return jcJoin(short); }
+  var keep = jcScore(jcTidy(cs[0], true)) > 0 ? [0] : [];
+  var rest = cs.map(function(c, i){ return i; }).filter(function(i){ return keep.indexOf(i) < 0 && jcScore(jcTidy(cs[i], false)) > 0; })
+    .sort(function(a, b){ return jcScore(jcTidy(cs[b], false)) - jcScore(jcTidy(cs[a], false)) || a - b; });
+  keep = keep.concat(rest.slice(0, 3 - keep.length)).sort(function(a, b){ return a - b; });
+  if(!keep.length) keep = [0];
+  var parts = keep.map(function(i, k){ return jcCap(jcTidy(cs[i], k === 0), 16); }).filter(Boolean);
+  while(parts.length > 1 && parts.join(' ').split(/\s+/).length > 30){ var lo = 1; for(var k = 2; k < parts.length; k++) if(jcScore(parts[k]) < jcScore(parts[lo])) lo = k; parts.splice(lo, 1); }
+  return jcJoin(parts);
+}
+function jcJoin(parts){
+  if(!parts.length) return '';
+  var up = function(x){ return x.charAt(0).toUpperCase() + x.slice(1); }, head = up(parts[0]) + (/[.!?…]$/.test(parts[0]) ? '' : '.');
+  var tail = parts.slice(1).map(function(x){ return x.replace(/^(He|She|They|It)\b/, function(m){ return m.toLowerCase(); }); });
+  if(!tail.length) return head;
+  tail[0] = up(tail[0]);
+  var body = tail.length === 1 ? tail[0] : tail.slice(0, -1).join(', ') + ' and ' + tail[tail.length - 1];
+  return head + ' ' + body + (/[.!?…]$/.test(body) ? '' : '.');
+}
+var JC_THEME_STOP = 'whole near around ago next last ever every everything nothing something anything able got get gets getting went goes going gone came come comes coming took take takes taking made make makes making grabbed grab grabbing gave give gives giving put puts saw see sees seen let lets left leave thought think thinks told tell tells said say says asked ask asks used use wanted want wants needed need needs tried try tries started start starts kept keep keeps found find finds seemed seem seems looked look looks felt feel feels being been doing done does did lot lots bit little big long short good great nice fine okay bad best better worse whole time times day days night nights week weeks month months year years morning afternoon evening tonight today yesterday tomorrow'.split(' ');
+function jSumThemes(p, ents){
+  var stop = {}; WE_STOP.concat(DZ_STOP_X, JN_STOP_X, JC_THEME_STOP).forEach(function(w){ stop[w] = 1; });
+  [p.ini, p.name].forEach(function(n){ String(n || '').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){ if(w) stop[w] = 1; }); });
+  var df = {};
+  ents.forEach(function(e){ var seen = {}; String(e.description || '').toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).forEach(function(w){ if(w.length >= 3 && !stop[w] && !/^\d+$/.test(w)) seen[w] = 1; }); Object.keys(seen).forEach(function(w){ df[w] = (df[w] || 0) + 1; }); });
+  return Object.keys(df).filter(function(w){ return df[w] >= 2; }).sort(function(a, b){ return df[b] - df[a] || a.localeCompare(b); }).slice(0, 6);
+}
+/* replaces the long-form summary in Sugar Plum (the story page and the profile panel) */
+function dzSummaryHTML(p){
+  var t = today(), ents = dzAllFor(p.id).filter(function(e){ return e.date <= t && String(e.description || '').trim(); }).sort(function(a, b){ return a.date.localeCompare(b.date) || (a.created || 0) - (b.created || 0); });
+  if(!ents.length) return '<p class="muted dz-sum-empty">Nothing to summarize yet. What you write in the Detailed Description of his entries shows up here, condensed to one short line per entry.</p>';
+  var all = !!JSUM_ALL[p.id], lim = 8, list = all ? ents : ents.slice(-lim), hidden = ents.length - list.length, first = ents[0].date, last = ents[ents.length - 1].date;
+  var range = first !== last ? ' · ' + fmtShort(first) + (parse(first).y !== parse(last).y ? ', ' + parse(first).y : '') + ' – ' + fmtShort(last) + (parse(first).y !== parse(last).y ? ', ' + parse(last).y : '') : '';
+  var th = jSumThemes(p, ents);
+  return '<p class="dz-sum-meta">Condensed from ' + plural(ents.length, 'entry').replace('entrys', 'entries') + range + '</p>' +
+    '<div class="dz-sum js-sumwrap">' + (hidden ? '<button type="button" class="js-sumall" data-act="j-sumall" data-pid="' + esc(p.id) + '">+ ' + plural(hidden, 'earlier entry').replace('entrys', 'entries') + ' · show the whole story</button>' : '') +
+    '<ol class="js-sum">' + list.map(function(e){ return '<li><button type="button" class="js-sd" data-act="j-hl" data-id="' + esc(e.id) + '" title="Open this entry">' + fmtShort(e.date) + (parse(e.date).y !== parse(t).y ? ', ' + parse(e.date).y : '') + '</button> ' + esc(jCondense(e.description)) + '</li>'; }).join('') + '</ol>' +
+    (all && ents.length > lim ? '<button type="button" class="js-sumall" data-act="j-sumall" data-pid="' + esc(p.id) + '">Show just the latest ' + lim + '</button>' : '') +
+    (th.length ? '<p class="dz-themes"><span>Comes up most:</span>' + th.map(function(w){ return '<span class="pill dz-theme">' + esc(w.charAt(0).toUpperCase() + w.slice(1)) + '</span>'; }).join('') + '</p>' : '') + '</div>';
 }
 function jStory(p){
   var t = today(), idx = jIdx(p), ini = esc(p.ini || '?'), f = S.ui.jF || 'all', order = S.ui.jOrder === 'old' ? 'old' : 'new';
@@ -5906,6 +5984,18 @@ document.addEventListener('click', function(e){
       var ni = newItem('dentry', {date:validISO(nd) ? nd : today(), who:np ? [np] : []});
       if(D.mode) closeDrawer();
       render(); openItem(ni.id); break;
+    case 'j-sumall': JSUM_ALL[t.getAttribute('data-pid')] = !JSUM_ALL[t.getAttribute('data-pid')]; render(); break;
+    case 'j-hl':
+      var hid = t.getAttribute('data-id'), hp = jPid();
+      if(!dr.hidden) closeDrawer();
+      if(location.hash !== '#p-' + hp + '/story'){ location.hash = '#p-' + hp + '/story'; }
+      if(S.ui.jF && S.ui.jF !== 'all') S.ui.jF = 'all';
+      var hpast = dzAllFor(hp).filter(function(x){ return x.date <= today(); }).sort(function(a, b){ return S.ui.jOrder === 'old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date); }), hi = hpast.map(function(x){ return x.id; }).indexOf(hid);
+      if(hi >= (JSHOW[hp] || 40)) JSHOW[hp] = hi + 10;
+      if(JALL){ JALL = false; JOPEN = {}; dzAllFor(hp).forEach(function(x){ JOPEN[x.id] = true; }); }
+      JOPEN[hid] = true; render();
+      setTimeout(function(){ var hel = document.getElementById('je-' + hid); if(hel) try { hel.scrollIntoView({block:'start', behavior:'smooth'}); } catch(err){} }, 60);
+      break;
     case 'j-open':
       if(JALL){ JALL = false; JOPEN = {}; dzAllFor(jPid()).forEach(function(x){ JOPEN[x.id] = true; }); JOPEN[id] = false; }
       else JOPEN[id] = !JOPEN[id];
@@ -5991,7 +6081,7 @@ document.addEventListener('change', function(e){
 })();
 /* writing boxes on the page grow with what you write */
 function afterRender(){ Array.prototype.forEach.call(main.querySelectorAll('.js-wta, .bl-item .dz-lta, .jn-ta'), growAny); }
-window.__journal = {blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }, get pages(){ return S.dzJournal; }};
+window.__journal = {condense:jCondense, blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }, get pages(){ return S.dzJournal; }};
 
 setSync(storageOK ? 'ok' : 'off');
 route();
