@@ -1627,6 +1627,98 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2
 .jc-cal .pill.j-t5{background:var(--t5,#5A1838);color:var(--t5ink,#fff)}
 .jc-cal .pv-dlist .tb-it.top5{background:var(--entbg,#EFE3E8)}
 
+/* ---------- Dating Topics ---------- */
+.tp-ico{display:inline-grid;place-items:center}
+.tp-ico svg{width:15px;height:15px}
+.tp-who{padding:22px 26px 20px;margin-bottom:18px}
+.tp-whead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tp-whead h2{margin:0;font-size:20px}
+.tp-plink{font-size:14px;font-weight:600;color:var(--bg);text-decoration:none}
+.tp-plink:hover{text-decoration:underline}
+.tp-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tp-chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.tp-chip:hover{background:var(--wash)}
+.tp-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tp-chip.tp-none{padding:0 18px;border-style:dashed;font-weight:600;color:var(--muted)}
+.tp-chip.tp-none[aria-pressed="true"]{color:#fff;border-style:solid}
+.tp-hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.tp-prog{margin-top:16px}
+.tp-bar{height:10px;border-radius:999px;background:var(--wash);overflow:hidden}
+.tp-bar i{display:block;height:100%;border-radius:999px;min-width:4px}
+.tp-prog p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.tp-prog b{color:var(--ink)}
+.tp-pick{padding:24px 30px 24px;margin-bottom:18px;border-top:6px solid var(--stripe)}
+.tp-ptop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tp-ptop .eyebrow{margin:0;color:var(--bg)}
+.tp-from{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tp-bigq{margin:12px 0 18px;font-size:27px;line-height:1.28;font-weight:700;letter-spacing:-.01em;color:var(--ink);max-width:40ch}
+.tp-bigq.tp-done{font-size:22px}
+.tp-al{display:block;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tp-pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.tp-pbtns .btn{min-height:44px;padding:0 20px;font-size:15px}
+.tp-a{display:block;width:100%;box-sizing:border-box;min-height:32px;border:0;padding:0;margin:0;resize:none;overflow:hidden;background:transparent repeating-linear-gradient(180deg,transparent 0,transparent 31px,#F6DCE0 31px,#F6DCE0 32px);font:inherit;font-size:16px;line-height:32px;color:var(--ink);outline:none}
+.tp-a::placeholder{color:#B9A3A8;font-style:italic}
+.tp-a:focus{background-color:#FFFCFC}
+.tp-a-big{min-height:64px;margin-bottom:16px;padding-left:16px;border-left:2px solid #F3A7B2}
+.tp-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.tp-seg button{height:40px}
+.tp-cnt{display:inline-block;min-width:18px;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--wash);color:var(--muted);font-size:11.5px;line-height:18px;text-align:center}
+.tp-seg button[aria-pressed="true"] .tp-cnt{background:rgba(255,255,255,.18);color:#fff}
+.tp-editbtn{min-height:40px}
+.tp-editbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tp-round{margin-bottom:18px;overflow:hidden}
+.tp-rh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 26px 14px;border-bottom:2px solid var(--stripe)}
+.tp-rh .eyebrow{margin:0 0 2px;color:var(--bg)}
+.tp-rh h2{margin:0;font-size:26px;letter-spacing:-.01em}
+.tp-rh h2 em{font-family:var(--font-accent);font-weight:400;font-size:1.3em;padding:0 .16em;background:linear-gradient(180deg,transparent 56%,var(--stripe) 56%,var(--stripe) 92%,transparent 92%)}
+.tp-note{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.tp-rc{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tp-list{list-style:none;margin:0;padding:4px 0}
+.tp-q{padding:12px 26px;border-bottom:1px solid #F6E3E6}
+.tp-q:last-child{border-bottom:0}
+.tp-row{display:flex;align-items:flex-start;gap:12px}
+.tp-chk{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:-3px 0;border-radius:50%;border:2px solid #DDBFC6;background:var(--card);color:transparent;cursor:pointer;padding:0}
+.tp-chk svg{width:18px;height:18px}
+.tp-chk:hover{border-color:#2F7A57;color:#A7CBB8}
+.tp-chk[aria-pressed="true"]{background:#2F7A57;border-color:#2F7A57;color:#fff}
+.tp-n{flex:none;min-width:22px;padding-top:2px;text-align:right;font-size:13px;font-weight:700;color:#B9A3A8;font-variant-numeric:tabular-nums}
+.tp-t{flex:1;min-width:0;margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+.tp-mine{display:inline-block;margin-left:4px;padding:0 8px;border-radius:999px;background:var(--wash);font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);vertical-align:2px}
+.tp-x{flex:none;width:32px;height:32px;margin:-4px 0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.tp-x:hover{color:#C2262D;border-color:#E9A3A6}
+.tp-x.armed,.tp-x[data-armed]{width:auto;padding:0 10px;font-size:12px;font-weight:700;color:#C2262D;border-color:#E9A3A6}
+.tp-ans{margin:8px 0 2px 80px;padding-left:14px;border-left:2px solid #F3A7B2}
+.tp-on{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.tp-q.asked .tp-t{color:#4B4F58}
+.tp-empty{padding:16px 26px;font-size:14px;font-style:italic;color:var(--muted)}
+.tp-add{display:flex;gap:10px;padding:14px 26px 20px;border-top:1px dashed #EBC7CE;background:#FFFAFA}
+.tp-add .ctl{flex:1;min-width:0;font-size:16px}
+.tp-add .btn{min-height:44px;padding:0 18px}
+.tp-removed{padding:20px 26px;margin-bottom:18px}
+.tp-removed h2{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:6px}
+.tp-removed ul{list-style:none;margin:0;padding:0}
+.tp-removed li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #F6E3E6;font-size:15px}
+.tp-removed li:last-child{border-bottom:0}
+.tp-removed i{font-style:normal;font-size:12px;color:var(--muted);margin-left:4px}
+@media (max-width:700px){
+  .tp-who{padding:18px 16px}
+  .tp-whead h2{font-size:18px}
+  .tp-chip{min-height:42px;font-size:14px}
+  .tp-pick{padding:18px 18px 20px}
+  .tp-bigq{font-size:22px}
+  .tp-tools .tp-seg{width:100%}
+  .tp-seg button{padding:0 6px;font-size:12.5px}
+  .tp-rh{padding:18px 16px 12px}
+  .tp-rh h2{font-size:22px}
+  .tp-q{padding:12px 14px}
+  .tp-row{gap:10px}
+  .tp-n{min-width:18px}
+  .tp-t{font-size:15.5px}
+  .tp-ans{margin-left:44px;padding-left:12px}
+  .tp-add{padding:12px 14px 16px}
+  .tp-removed{padding:16px}
+}
+
 </style>
 </head>
 <body class="journal">
@@ -1854,7 +1946,7 @@ function vNorm(d){
 /* ---------- state ---------- */
 function blank(){
   var t = parse(today()), y = clampY(t.y), m = t.y < MIN_Y ? 1 : t.y > MAX_Y ? 12 : t.m;
-  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}, dzJournal:{pages:[], done:{}}}, lastBackup:0,
+  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}}, dzJournal:{pages:[], done:{}}, dzTopics:{qs:{}, hide:{}, ans:{}}, lastBackup:0,
     ui:{yY:y, mY:y, mM:m, bY:y, bM:m, hWeek:'', hide:{}, showDone:{}, snooze:0, debtMethod:'snowball', debtBudget:0}};
 }
 function normalize(d){
@@ -1915,8 +2007,22 @@ function normalize(d){
   s.vitals = vNorm(d.vitals);
   s.dzBacklog = blNorm(d.dzBacklog);
   s.dzJournal = jnNorm(d.dzJournal);
+  s.dzTopics = tpNorm(d.dzTopics);
   return s;
 }
+/* Sugar Plum dating topics: her own questions, hidden built-ins, and what each person was asked and answered.
+   Every entry carries its own 'updated' time so two devices merge key by key, newest wins (deletes are kept as del:1). */
+function tpNorm(b){
+  var out = {qs:{}, hide:{}, ans:{}}; if(!b || typeof b !== 'object') return out;
+  var obj = function(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
+  Object.keys(obj(b.qs)).forEach(function(k){ var x = b.qs[k]; if(!x || typeof x !== 'object') return;
+    out.qs[k] = {id:k, set:Math.min(9, Math.max(1, +x.set || 1)), text:String(x.text || ''), created:+x.created || 0, updated:+x.updated || 0, del:x.del ? 1 : 0}; });
+  Object.keys(obj(b.hide)).forEach(function(k){ var x = b.hide[k]; if(!x || typeof x !== 'object') return; out.hide[k] = {on:x.on ? 1 : 0, updated:+x.updated || 0}; });
+  Object.keys(obj(b.ans)).forEach(function(k){ var x = b.ans[k]; if(!x || typeof x !== 'object' || k.indexOf('|') < 1) return;
+    out.ans[k] = {asked:x.asked ? 1 : 0, a:String(x.a || ''), on:validISO(x.on) ? x.on : '', updated:+x.updated || 0}; });
+  return out;
+}
+function tpLww(L, R){ var o = syClone(R) || {}; Object.keys(L || {}).forEach(function(k){ var l = L[k], r = o[k]; if(!r || (+(l && l.updated) || 0) >= (+r.updated || 0)) o[k] = syClone(l); }); return o; }
 /* Sugar Plum open journal: free-written pages per person and day (synced, deletions kept as tombstones) */
 function jnNorm(b){
   var out = {pages:[], done:{}}; if(!b || typeof b !== 'object') return out;
@@ -5005,7 +5111,7 @@ function dzMoveBy(pid, dir){
 /* ---------- sync across devices: encrypted file in the user's own GitHub account ---------- */
 var SY_KEY = 'datingJournal.sync.v1', SY_FILE = 'personal-planner-sync.json', SY_API = 'https://api.github.com';
 var SY_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Personal%20Planner%20sync';
-var SY_SECS = ['habits','habitLog','days','content','packing','dating','period','vitals','dzBacklog','dzJournal'], SY_ITER = 210000;
+var SY_SECS = ['habits','habitLog','days','content','packing','dating','period','vitals','dzBacklog','dzJournal','dzTopics'], SY_ITER = 210000;
 var SYS = syLoad(), SY_STATE = 'ok', SY_BUSY = false, SY_AGAIN = false, SY_TIMER = null, SY_QUIET = false;
 var SY_FORM = syBlankForm();
 function syBlankForm(){ return {token:'', pass:'', pass2:'', step:'', show:false, msg:'', bad:false, busy:false}; }
@@ -5016,7 +5122,7 @@ function h32(str){ var h = 0x811c9dc5; for(var i = 0; i < str.length; i++){ h ^=
 function syJ(v){ return JSON.stringify(v == null ? null : v); }
 /* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog
    v25: Sugar Plum open journal pages. Older copies stop syncing and ask to refresh instead of dropping them. */
-var APP_V = 25;
+var APP_V = 26;
 /* older planners only understand check-ins stored inside each person, so every person also carries a copy of theirs */
 function cmMirror(pid, items){
   return items.filter(function(i){ return i.kind === 'checkin' && i.pid === pid && validISO(i.date); })
@@ -5036,7 +5142,7 @@ function syChanged(pl, base){
 }
 function syHasData(st){
   var pk = 0; Object.keys((st.packing && st.packing.lists) || {}).forEach(function(k){ pk += (st.packing.lists[k] || []).length; });
-  return st.items.length + st.habits.length + Object.keys(st.days || {}).length + pk + ((st.dzBacklog && st.dzBacklog.items) || []).length + ((st.dzJournal && st.dzJournal.pages) || []).length > 0;
+  return st.items.length + st.habits.length + Object.keys(st.days || {}).length + pk + ((st.dzBacklog && st.dzBacklog.items) || []).length + ((st.dzJournal && st.dzJournal.pages) || []).length + Object.keys((st.dzTopics && st.dzTopics.ans) || {}).length + Object.keys((st.dzTopics && st.dzTopics.qs) || {}).length > 0;
 }
 function syClone(v){ return JSON.parse(JSON.stringify(v == null ? null : v)); }
 function syUnionById(L, R){ var out = syClone(R) || [], at = {}; out.forEach(function(x, i){ at[x.id] = i; }); (L || []).forEach(function(x){ if(at[x.id] != null) out[at[x.id]] = syClone(x); else out.push(syClone(x)); }); return out; }
@@ -5047,6 +5153,7 @@ function syMergeSec(k, L, R){
   if(k === 'vitals') return syUnionById(L || [], R || []);
   if(k === 'period'){ var pr = syClone(L) || prDefault(); pr.cycles = syUnionById((L && L.cycles) || [], (R && R.cycles) || []); return pr; }
   if(k === 'dating'){ var d = syClone(R) || {people:[]}; d.people = syUnionById((L && L.people) || [], d.people || []); return d; }
+  if(k === 'dzTopics') return {qs:tpLww(L && L.qs, R && R.qs), hide:tpLww(L && L.hide, R && R.hide), ans:tpLww(L && L.ans, R && R.ans)};
   if(k === 'dzJournal'){
     var jo = {pages:[], done:Object.assign({}, (R && R.done) || {}, (L && L.done) || {})}, jat = {};
     ((R && R.pages) || []).concat((L && L.pages) || []).forEach(function(x){ if(!x || jo.done[x.id]) return; var i = jat[x.id]; if(i == null){ jat[x.id] = jo.pages.length; jo.pages.push(syClone(x)); } else if((x.updated || 0) >= (jo.pages[i].updated || 0)) jo.pages[i] = syClone(x); });
@@ -5417,6 +5524,7 @@ function jBacklogItems(){ return (S.dzBacklog && S.dzBacklog.items) || []; }
 function jPagesNow(){
   var list = [J_HOME];
   jPeople().forEach(function(p){ list.push({id:'p-' + p.id, label:p.ini || '?', pid:p.id}); });
+  list.push({id:'topics', label:'Dating Topics', topics:true});
   if(jBacklogItems().length || cur === 'backlog') list.push({id:'backlog', label:'Review backlog', backlog:true});
   return list;
 }
@@ -5432,8 +5540,9 @@ function route(){
   if(id === 'backlog' && !PAGES.some(function(p){ return p.id === 'backlog'; })) PAGES.push({id:'backlog', label:'Review backlog', backlog:true});
   var next = PAGES.some(function(p){ return p.id === id; }) ? id : 'dating';
   var nsub = next.indexOf('p-') === 0 ? sub : '';
+  if(next === 'topics' && parts[1] != null){ var tw = parts[1] && dzPerson(parts[1]) ? parts[1] : ''; if(tw !== (S.ui.tpWho || '')){ S.ui.tpWho = tw; TP_PICK = ''; save(); } }
   var changed = next !== cur || nsub !== JSUB; cur = next; JSUB = nsub;
-  if(changed){ JMENU = false; JPICK = ''; JN_DATE = ''; JN_OPEN = {}; }
+  if(changed){ JMENU = false; JPICK = ''; JN_DATE = ''; JN_OPEN = {}; TP_PICK = ''; TP_EDIT = false; }
   if(changed && menuOpen()) setMenu(false);
   render();
   if(changed) window.scrollTo(0, 0);
@@ -5445,13 +5554,14 @@ function route(){
 }
 function jTabLabel(p, i){
   if(p.backlog) return 'Review backlog<span class="j-badge">' + jBacklogItems().length + '</span>';
+  if(p.topics) return 'Dating Topics';
   return '<span class="n">' + pad(i + 1) + '</span>' + esc(p.label);
 }
 function renderNav(){
   PAGES = jPagesNow();
   if(!PAGES.some(function(p){ return p.id === cur; })) PAGES.push({id:cur, label:'Review backlog', backlog:true});
   nav.innerHTML = PAGES.map(function(p, i){
-    return '<a href="#' + p.id + '"' + (p.id === cur ? ' aria-current="page"' : '') + (p.backlog ? ' class="j-bltab"' : '') + '>' + jTabLabel(p, i) + '</a>';
+    return '<a href="#' + p.id + '"' + (p.id === cur ? ' aria-current="page"' : '') + (p.backlog ? ' class="j-bltab"' : p.topics ? ' class="j-tptab"' : '') + '>' + jTabLabel(p, i) + '</a>';
   }).join('');
   jTopLinks();
   var a = nav.querySelector('[aria-current]');
@@ -5461,8 +5571,8 @@ function renderMenu(){
   var m = document.getElementById('menu-list'); if(!m) return;
   PAGES = jPagesNow();
   m.innerHTML = '<p class="mi-h">Pages</p>' + PAGES.map(function(p, i){
-    var q = p.pid ? dzPerson(p.pid) : null, ico = q ? dzPIcon(q, 'sm') : catIcon('dating', true);
-    return '<a class="mi" href="#' + p.id + '"' + (p.id === cur ? ' aria-current="page"' : '') + '><span class="n">' + (p.backlog ? '' : pad(i + 1)) + '</span>' + ico + '<span class="ml">' + (p.backlog ? 'Review backlog (' + jBacklogItems().length + ')' : esc(p.pid ? p.label + '\u2019s chapter' : p.label)) + '</span></a>';
+    var q = p.pid ? dzPerson(p.pid) : null, ico = q ? dzPIcon(q, 'sm') : p.topics ? TP_ICO : catIcon('dating', true);
+    return '<a class="mi" href="#' + p.id + '"' + (p.id === cur ? ' aria-current="page"' : '') + '><span class="n">' + (p.backlog || p.topics ? '' : pad(i + 1)) + '</span>' + ico + '<span class="ml">' + (p.backlog ? 'Review backlog (' + jBacklogItems().length + ')' : esc(p.pid ? p.label + '\u2019s chapter' : p.label)) + '</span></a>';
   }).join('') +
   '<div class="mi-sep" role="separator"></div><a class="mi" href="#backlog"><span class="n"></span><span class="mi-gear" aria-hidden="true">✎</span><span class="ml">Import from iPhone Notes</span></a>' +
   '<a class="mi" href="' + esc(xUrl(XLINKS[0])) + '"><span class="n"></span>' + CAL_ICO + '<span class="ml">Personal Planner ↗</span></a>' +
@@ -5481,6 +5591,7 @@ function pageHTML(id){
   TOP5 = {};
   var h, low = false;
   if(id === 'backlog') h = jBacklog();
+  else if(id === 'topics') h = jTopics();
   else if(id.indexOf('p-') === 0 && dzPerson(id.slice(2))){ var p = dzPerson(id.slice(2)); h = JSUB === 'story' ? jStory(p) : JSUB === 'journal' ? jJournal(p) : jChapter(p); }
   else { h = jHome(); low = true; }
   /* glowing pink hearts in the top right of every page */
@@ -5523,7 +5634,8 @@ function jHeader(p, idx, story){
   var dd = '<div class="jc-dd"><button type="button" class="jc-ddbtn" data-act="j-menu" aria-haspopup="true" aria-expanded="' + JMENU + '">' + (sub === 'story' ? 'The story of ' + ini : sub === 'journal' ? 'Open journal' : 'Overview') + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
     (JMENU ? '<div class="jc-ddmenu" role="menu" aria-label="Chapter pages"><a role="menuitem" href="' + base + '"' + (sub ? '' : ' aria-current="page"') + '><b>Overview</b><span>Stats, calendar and Top 5</span></a>' +
       '<a role="menuitem" href="' + base + '/story"' + (sub === 'story' ? ' aria-current="page"' : '') + '><b>The story of ' + ini + '</b><span>Every entry, journal style</span></a>' +
-      '<a role="menuitem" href="' + base + '/journal"' + (sub === 'journal' ? ' aria-current="page"' : '') + '><b>Open journal</b><span>Write freely about today</span></a></div>' : '') + '</div>';
+      '<a role="menuitem" href="' + base + '/journal"' + (sub === 'journal' ? ' aria-current="page"' : '') + '><b>Open journal</b><span>Write freely about today</span></a>' +
+      '<a role="menuitem" href="#topics/' + esc(p.id) + '"><b>Dating topics</b><span>What you\u2019ve asked ' + ini + ' and his answers</span></a></div>' : '') + '</div>';
   return '<header class="page-head jc-head"><p class="eyebrow">' + pad(idx) + ' · Chapter' + (sub === 'story' ? ' · The story' : sub === 'journal' ? ' · Open journal' : '') + '</p>' +
     '<div class="jc-title"><button type="button" class="jc-ico" data-act="dz-person" data-pid="' + esc(p.id) + '" aria-label="Open ' + ini + '\u2019s profile" title="Open profile">' + dzPIcon(p, 'big') + jPencil() + '</button>' +
     '<h1>' + ini + '\u2019s <span class="hl">Chapter</span></h1>' + dd + '</div>' +
@@ -5988,6 +6100,122 @@ function jBacklog(){
   return head + imp + listH + list;
 }
 
+/* ---------- dating topics: her questions for getting to know someone new ---------- */
+var TP_EDIT = false, TP_PICK = '', TP_FOCUS = '';
+/* ids follow the numbering in her iPhone note so answers always stay matched (two exact repeats in round 3, #14 and #28, are left out) */
+var TP_ROUNDS = [
+  {n:1, name:'The', em:'basics', note:'Easy openers for the first few chats.', qs:[
+    [1,'When is your birthday?'],[2,'What do you do for a living? Are you in school?'],[3,'What genres of music do you like best? Do you have a favorite song?'],
+    [4,'How do you spend your free time?'],[5,'Are you a morning or a night person?'],[6,'What is your favorite food or meal?'],[7,'What’s your favorite color?'],
+    [8,'Are you a texter or talker?'],[9,'What’s the most spontaneous thing you’ve done lately?']]},
+  {n:2, name:'Getting to know', em:'him', note:'Family, travel, values and the little things.', qs:[
+    [1,'What is your favorite animal?'],[2,'If you could travel anywhere in the world, where would you go?'],[3,'Do you have a small or big family?'],[4,'What’s a fun fact you know?'],
+    [5,'What is your favorite movie or TV show?'],[6,'What is your favorite memory as a kid? Favorite childhood teacher?'],[7,'Who is your celebrity crush? Or your favorite actor or actress?'],
+    [8,'Do you speak more than one language?'],[9,'What is your biggest pet peeve?'],[10,'What is your favorite holiday?'],[11,'Where did you grow up? What country?'],
+    [12,'What is a skill that you would like to learn?'],[13,'What do you value most in a friend or partner?'],[14,'What is your biggest irrational fear?'],
+    [15,'What would you change about yourself if you could?'],[16,'What motivates you to work hard?'],[17,'What form of public transportation do you prefer? (air, boat, train, bus, car, etc.)']]},
+  {n:3, name:'Fun &', em:'deeper', note:'Would-you-rathers, dreams, and what really matters to him.', qs:[
+    [1,'What two radio stations do you listen to in the car the most?'],[2,'If you could hire someone to help you, would it be with cleaning, cooking, or yard work?'],
+    [3,'Would you rather vacation in Mexico or Alaska, and why?'],[4,'What is your favorite thing about your career?'],[5,'If you could live anywhere, where would it be?'],
+    [6,'Who is your hero?'],[7,'What is your family member’s proudest accomplishment?'],[8,'What is your favorite book to read?'],[9,'What are your hobbies?'],
+    [10,'What is your biggest fear?'],[11,'If you could choose to do anything for a day, what would it be?'],[12,'What is the best gift you have been given?'],
+    [13,'What really makes you angry?'],[15,'Would you rather win the lottery or work at the perfect job? And why?'],[16,'Have you ever had a nickname? What is it?'],
+    [17,'What would you do if you won the lottery?'],[18,'Do you like or dislike surprises? Why or why not?'],[19,'Would you rather ride a bike, ride a horse, or drive a car?'],
+    [20,'In the evening, would you rather play a game, visit a relative, watch a movie, or read?'],[21,'What is your favorite game or sport to watch and play?'],
+    [22,'If you could only eat one meal for the rest of your life, what would it be?'],[23,'Who is your favorite author?'],[24,'What is your favorite family vacation?'],
+    [25,'What is your biggest complaint about your job?'],[26,'Which would you rather do: wash dishes, mow the lawn, clean the bathroom, or vacuum the house?'],
+    [27,'What is your proudest accomplishment?'],[29,'What’s your favorite zoo animal?'],[30,'What makes you laugh the most?'],
+    [31,'Who would you want to be stranded with on a deserted island?'],[32,'If you could go back in time to change one thing, what would it be?'],
+    [33,'If you could share a meal with any 4 individuals, living or dead, who would they be?'],[34,'What’s the longest you’ve gone without sleep (and why)?'],
+    [35,'What’s the tallest building you’ve been to the top in?'],[36,'What was the last movie you went to? What did you think?'],[37,'What did you want to be when you were small?'],
+    [38,'Where do you see yourself in five years?'],[39,'If you were a superhero, what powers would you have?'],[40,'If money was no object, what would you do all day?'],
+    [41,'If you could go back in time, what year would you travel to?'],[42,'List two pet peeves.'],[43,'Aside from necessities, what one thing could you not go a day without?'],
+    [44,'How would your friends describe you?'],[45,'What would you sing at Karaoke night?'],[46,'What is the worst gift you have received?']]}
+];
+var TP_ICO = '<span class="cat-ico ci-dating sm tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-6.2L8 20.5v-3.5H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 9.2a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="currentColor"/></svg></span>';
+function tpData(){ if(!S.dzTopics || typeof S.dzTopics !== 'object') S.dzTopics = {qs:{}, hide:{}, ans:{}}; ['qs','hide','ans'].forEach(function(k){ if(!S.dzTopics[k]) S.dzTopics[k] = {}; }); return S.dzTopics; }
+function tpAll(){
+  var T = tpData(), out = [];
+  TP_ROUNDS.forEach(function(r){
+    r.qs.forEach(function(q){ var id = 'r' + r.n + 'q' + q[0], h = T.hide[id]; out.push({id:id, set:r.n, text:q[1], custom:false, hidden:!!(h && h.on)}); });
+    Object.keys(T.qs).map(function(k){ return T.qs[k]; }).filter(function(x){ return !x.del && x.set === r.n && x.text.trim(); })
+      .sort(function(a, b){ return (a.created || 0) - (b.created || 0); }).forEach(function(x){ out.push({id:x.id, set:r.n, text:x.text, custom:true, hidden:false}); });
+  });
+  return out;
+}
+function tpLive(){ return tpAll().filter(function(q){ return !q.hidden; }); }
+function tpWho(){ var w = S.ui.tpWho, p = w ? dzPerson(w) : null; return p && !p.misc ? w : ''; }
+function tpAns(pid, qid){ return pid ? tpData().ans[pid + '|' + qid] || null : null; }
+function tpAsked(pid, qid){ var a = tpAns(pid, qid); return !!(a && a.asked); }
+function tpSet(pid, qid, patch){
+  var A = tpData().ans, k = pid + '|' + qid, a = A[k] || {asked:0, a:'', on:'', updated:0};
+  Object.keys(patch).forEach(function(f){ a[f] = patch[f]; });
+  if(a.asked && !a.on) a.on = today();
+  a.updated = Date.now(); A[k] = a; save(); return a;
+}
+function tpRandom(pid, not){
+  var c = tpLive().filter(function(q){ return q.id !== not && !(pid && tpAsked(pid, q.id)); });
+  return c.length ? c[Math.floor(Math.random() * c.length)].id : '';
+}
+function tpRound(n){ return TP_ROUNDS.filter(function(r){ return r.n === n; })[0]; }
+function jTopics(){
+  var pid = tpWho(), p = pid ? dzPerson(pid) : null, ini = p ? esc(p.ini || '?') : '', live = tpLive(), all = tpAll();
+  var asked = p ? live.filter(function(q){ return tpAsked(pid, q.id); }) : [], noted = asked.filter(function(q){ var a = tpAns(pid, q.id); return a && a.a.trim(); });
+  var head = '<header class="page-head tp-head"><p class="eyebrow">Dating Topics</p><h1>Dating <span class="hl">Topics</span></h1>' +
+    '<p class="sub">Questions for getting to know someone new. Pick who you’re talking to, check off what you’ve asked, and jot down his answers so you remember them.</p></header>';
+  /* who you're asking */
+  var people = jPeople();
+  var who = '<section class="card tp-who" aria-labelledby="tp-wh"><div class="tp-whead"><h2 id="tp-wh">Who are you getting to know?</h2>' +
+    (p ? '<a class="tp-plink" href="#p-' + esc(pid) + '">Open ' + ini + '’s chapter ›</a>' : '') + '</div>' +
+    '<div class="tp-chips" role="group" aria-label="Who you are asking">' + people.map(function(q){
+      return '<button type="button" class="tp-chip" data-act="tp-who" data-pid="' + esc(q.id) + '" aria-pressed="' + (q.id === pid) + '">' + dzPIcon(q, 'sm') + '<span>' + esc(q.ini || '?') + '</span></button>'; }).join('') +
+    '<button type="button" class="tp-chip tp-none" data-act="tp-who" data-pid="" aria-pressed="' + !p + '">Just browsing</button></div>' +
+    (p ? '<div class="tp-prog"><div class="tp-bar" role="progressbar" aria-label="Questions asked" aria-valuemin="0" aria-valuemax="' + live.length + '" aria-valuenow="' + asked.length + '"><i style="width:' + (live.length ? Math.round(asked.length / live.length * 100) : 0) + '%;background:' + esc(p.color || 'var(--bg)') + '"></i></div>' +
+      '<p><b>' + asked.length + ' of ' + live.length + '</b> asked · ' + plural(noted.length, 'answer') + ' saved</p></div>'
+      : (people.length ? '<p class="tp-hint">Choose someone to keep track of what you’ve asked him and what he said.</p>' : '<p class="tp-hint">Add someone on your Dating page to keep track of what you’ve asked him.</p>')) + '</section>';
+  /* ask next */
+  if(TP_PICK && !live.some(function(q){ return q.id === TP_PICK; })) TP_PICK = '';
+  if(!TP_PICK) TP_PICK = tpRandom(pid, '');
+  var pq = TP_PICK ? live.filter(function(q){ return q.id === TP_PICK; })[0] : null, pa = pq && p ? tpAns(pid, pq.id) : null, r0 = pq ? tpRound(pq.set) : null;
+  var pick = '<section class="card tp-pick" aria-labelledby="tp-ph"><div class="tp-ptop"><p class="eyebrow" id="tp-ph">' + (p ? 'Ask ' + ini + ' next' : 'Ask next') + '</p>' + (r0 ? '<span class="tp-from">Round ' + r0.n + ' · ' + esc(r0.name) + ' ' + esc(r0.em) + '</span>' : '') + '</div>' +
+    (pq ? '<p class="tp-bigq">' + esc(pq.text) + '</p>' +
+      (pa && pa.asked ? '<label class="tp-al" for="tp-pa">' + ini + '’s answer</label><textarea id="tp-pa" class="tp-a tp-a-big" rows="2" data-tp-a data-pid="' + esc(pid) + '" data-q="' + esc(pq.id) + '" placeholder="What did he say?">' + esc(pa.a) + '</textarea>' +
+        '<div class="tp-pbtns"><button type="button" class="btn primary" data-act="tp-next">Next question ›</button><button type="button" class="btn" data-act="tp-ask" data-q="' + esc(pq.id) + '">Not asked yet</button></div>'
+        : '<div class="tp-pbtns">' + (p ? '<button type="button" class="btn primary" data-act="tp-ask" data-q="' + esc(pq.id) + '" data-pick="1">✓ I asked it</button>' : '') + '<button type="button" class="btn" data-act="tp-next">↻ Another one</button></div>')
+      : '<p class="tp-bigq tp-done">' + (p && live.length ? 'You’ve asked ' + ini + ' every question.' : 'No questions left to show.') + '</p><p class="tp-hint">Add your own with Edit questions below' + (all.some(function(q){ return q.hidden; }) ? ', or put back ones you removed.' : '.') + '</p>') + '</section>';
+  /* filter and edit */
+  var F = p ? (S.ui.tpF === 'todo' || S.ui.tpF === 'asked' ? S.ui.tpF : 'all') : 'all';
+  var bar = '<div class="tp-tools">' + (p ? '<div class="seg tp-seg" role="group" aria-label="Show">' + [['all', 'All', live.length], ['todo', 'Not asked yet', live.length - asked.length], ['asked', 'Asked', asked.length]].map(function(x){
+      return '<button type="button" data-act="tp-f" data-v="' + x[0] + '" aria-pressed="' + (F === x[0]) + '">' + x[1] + ' <span class="tp-cnt">' + x[2] + '</span></button>'; }).join('') + '</div>' : '<span></span>') +
+    '<button type="button" class="btn sm tp-editbtn" data-act="tp-edit" aria-pressed="' + TP_EDIT + '">' + (TP_EDIT ? 'Done editing' : 'Edit questions') + '</button></div>';
+  /* the three rounds */
+  var rounds = TP_ROUNDS.map(function(r){
+    var qs = live.filter(function(q){ return q.set === r.n; }), n = 0, rAsked = p ? qs.filter(function(q){ return tpAsked(pid, q.id); }).length : 0;
+    var rows = qs.map(function(q){
+      n++; var a = p ? tpAns(pid, q.id) : null, on = !!(a && a.asked);
+      if((F === 'todo' && on) || (F === 'asked' && !on)) return '';
+      return '<li class="tp-q' + (on ? ' asked' : '') + (q.custom ? ' mine' : '') + '" id="tq-' + esc(q.id) + '"><div class="tp-row">' +
+        (p ? '<button type="button" class="tp-chk" data-act="tp-ask" data-q="' + esc(q.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Asked. Tap to mark not asked' : 'Mark as asked') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') +
+        '<span class="tp-n">' + n + '</span><p class="tp-t">' + esc(q.text) + (q.custom ? ' <span class="tp-mine">yours</span>' : '') + '</p>' +
+        (TP_EDIT ? '<button type="button" class="tp-x" data-act="' + (q.custom ? 'tp-del' : 'tp-hide') + '" data-q="' + esc(q.id) + '" aria-label="Remove this question" title="Remove">×</button>' : '') + '</div>' +
+        (on ? '<div class="tp-ans"><textarea class="tp-a" rows="1" data-tp-a data-pid="' + esc(pid) + '" data-q="' + esc(q.id) + '" aria-label="' + ini + '’s answer" placeholder="' + ini + '’s answer…">' + esc(a.a) + '</textarea><span class="tp-on">Asked ' + fmtShort(a.on || today()) + '</span></div>' : '') + '</li>';
+    }).join('');
+    if(!rows) rows = '<li class="tp-q tp-empty">' + (F === 'todo' ? 'You’ve asked everything in this round.' : F === 'asked' ? 'Nothing asked from this round yet.' : 'No questions in this round.') + '</li>';
+    return '<section class="card tp-round" id="tp-r' + r.n + '" aria-labelledby="tp-rh' + r.n + '"><div class="tp-rh"><div><p class="eyebrow">Round ' + r.n + '</p><h2 id="tp-rh' + r.n + '">' + r.name.replace('&', '&amp;') + ' <em>' + esc(r.em) + '</em></h2><p class="tp-note">' + esc(r.note) + '</p></div>' +
+      '<span class="tp-rc">' + (p ? rAsked + ' of ' + qs.length + ' asked' : plural(qs.length, 'question')) + '</span></div><ol class="tp-list">' + rows + '</ol>' +
+      (TP_EDIT ? '<form class="tp-add" data-form="tp-add" data-set="' + r.n + '"><label class="vh" for="tp-add' + r.n + '">Add a question to Round ' + r.n + '</label><input id="tp-add' + r.n + '" class="ctl" name="text" maxlength="300" autocomplete="off" placeholder="Add your own question to Round ' + r.n + '"><button type="submit" class="btn sm primary">Add</button></form>' : '') + '</section>';
+  }).join('');
+  var gone = all.filter(function(q){ return q.hidden; });
+  var removed = TP_EDIT && gone.length ? '<section class="card tp-removed" aria-labelledby="tp-rmh"><h2 id="tp-rmh">Removed questions <span class="tp-cnt">' + gone.length + '</span></h2><ul>' + gone.map(function(q){
+    return '<li><span>' + esc(q.text) + ' <i>Round ' + q.set + '</i></span><button type="button" class="btn sm" data-act="tp-unhide" data-q="' + esc(q.id) + '">Put back</button></li>'; }).join('') + '</ul></section>' : '';
+  return head + who + pick + bar + rounds + removed;
+}
+function tpAfter(){
+  if(!TP_FOCUS) return;
+  var el = main.querySelector(TP_FOCUS); TP_FOCUS = '';
+  if(el) try { el.focus({preventScroll:true}); if(el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); } catch(err){}
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click', function(e){
   var t = e.target.closest && e.target.closest('[data-act]');
@@ -6071,6 +6299,22 @@ document.addEventListener('click', function(e){
       armed(t, function(){ S.dzBacklog.done[b.id] = Date.now(); S.dzBacklog.items = S.dzBacklog.items.filter(function(x){ return x.id !== b.id; }); JMSG = 'Deleted ' + (b.title || 'that item') + '.'; save(); render(); }, 'Tap again to delete'); break;
     case 'bl-all':
       var rd = jBacklogItems().filter(blReady); rd.forEach(function(x){ blApprove(x, false); }); JMSG = 'Approved ' + plural(rd.length, 'interaction') + '.'; render(); break;
+    case 'tp-who':
+      var tw2 = t.getAttribute('data-pid') || ''; S.ui.tpWho = tw2; TP_PICK = ''; save();
+      try { history.replaceState(null, '', '#topics' + (tw2 ? '/' + tw2 : '')); } catch(err){}
+      render(); break;
+    case 'tp-ask':
+      var tq = t.getAttribute('data-q'), tpid = tpWho(); if(!tpid || !tq) break;
+      var was = tpAsked(tpid, tq); tpSet(tpid, tq, {asked:was ? 0 : 1});
+      if(!was) TP_FOCUS = t.closest('.tp-pick') ? '#tp-pa' : '#tq-' + tq + ' .tp-a';
+      render(); break;
+    case 'tp-next': TP_PICK = tpRandom(tpWho(), TP_PICK); render(); break;
+    case 'tp-f': S.ui.tpF = t.getAttribute('data-v'); save(); render(); break;
+    case 'tp-edit': TP_EDIT = !TP_EDIT; render(); break;
+    case 'tp-hide': case 'tp-unhide': tpData().hide[t.getAttribute('data-q')] = {on:act === 'tp-hide' ? 1 : 0, updated:Date.now()}; save(); render(); break;
+    case 'tp-del':
+      var dq = tpData().qs[t.getAttribute('data-q')]; if(!dq) break;
+      armed(t, function(){ dq.del = 1; dq.updated = Date.now(); save(); render(); }, 'Tap again'); break;
     case 'to-top': window.scrollTo({top:0, behavior:'smooth'}); break;
   }
 });
@@ -6080,6 +6324,11 @@ document.addEventListener('submit', function(e){
     var fd = new FormData(form), d = String(fd.get('date') || ''), pid = form.getAttribute('data-pid');
     var it = newItem('dentry', {date:validISO(d) ? d : today(), who:[pid]}); it.types = JC_TYPES.slice(); save();
     JC_TYPES = []; JC_DATE = ''; render(); openItem(it.id);
+  } else if(kind === 'tp-add'){
+    var tx = String(new FormData(form).get('text') || '').replace(/\s+/g, ' ').trim(), set = +form.getAttribute('data-set') || 1;
+    if(!tx){ var ti = form.querySelector('input'); if(ti) ti.focus(); return; }
+    var nid = 'tq' + uid(), now = Date.now(); tpData().qs[nid] = {id:nid, set:set, text:tx, created:now, updated:now, del:0}; save();
+    TP_FOCUS = '#tp-add' + set; render();
   } else if(kind === 'bl-import'){
     var txt = String(new FormData(form).get('text') || ''); if(!txt.trim()){ var ta = form.querySelector('textarea'); if(ta) ta.focus(); return; }
     var found = blParse(txt, S.ui.blWho || 'mixed');
@@ -6092,6 +6341,7 @@ document.addEventListener('input', function(e){
   var el = e.target;
   if(el.hasAttribute && el.hasAttribute('data-jc-date')){ JC_DATE = el.value; return; }
   if(el.hasAttribute && el.hasAttribute('data-jn')){ jnInput(el); return; }
+  if(el.hasAttribute && el.hasAttribute('data-tp-a')){ tpSet(el.getAttribute('data-pid'), el.getAttribute('data-q'), {asked:1, a:el.value}); growAny(el); return; }
   if(el.hasAttribute && el.hasAttribute('data-jn-date')){ return; }
   if(el.hasAttribute && el.hasAttribute('data-jw')){ var p = dzPerson(el.getAttribute('data-pid')); if(p){ p[el.getAttribute('data-jw')] = el.value; save(); growAny(el); } return; }
   if(el.hasAttribute && el.hasAttribute('data-bl')){
@@ -6119,8 +6369,8 @@ document.addEventListener('change', function(e){
   window.addEventListener('scroll', upd, {passive:true}); setInterval(upd, 800);
 })();
 /* writing boxes on the page grow with what you write */
-function afterRender(){ Array.prototype.forEach.call(main.querySelectorAll('.js-wta, .bl-item .dz-lta, .jn-ta'), growAny); }
-window.__journal = {condense:jCondense, blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }, get pages(){ return S.dzJournal; }};
+function afterRender(){ Array.prototype.forEach.call(main.querySelectorAll('.js-wta, .bl-item .dz-lta, .jn-ta, .tp-a'), growAny); tpAfter(); }
+window.__journal = {condense:jCondense, blParse:blParse, top5:jTop5, get backlog(){ return S.dzBacklog; }, get pages(){ return S.dzJournal; }, get topics(){ return S.dzTopics; }, topicList:tpAll};
 
 setSync(storageOK ? 'ok' : 'off');
 route();
