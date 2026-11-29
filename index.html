@@ -1551,6 +1551,50 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2
   .jn-l .js-dw{margin:0}
 }
 
+/* ---- Open journal: summary card ---- */
+.jn-hero{padding:26px 28px 28px;margin-bottom:22px;border-top:6px solid var(--stripe)}
+.jn-hh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.jn-hh .eyebrow{color:var(--bg);margin:0 0 4px}
+.jn-hh h2{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}
+.jn-hh h2 em{font-family:var(--font-accent);font-weight:400;font-size:1.3em;padding:0 .15em;background:linear-gradient(180deg,transparent 56%,var(--stripe) 56%,var(--stripe) 92%,transparent 92%)}
+.jn-link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.jn-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.jn-t{min-width:0;padding:18px;border-radius:16px;background:#FFF6F6;border:1px solid #F6D3D7}
+.jn-t1,.jn-t2{grid-column:span 3}.jn-t3{grid-column:span 6}.jn-t5,.jn-t6{grid-column:span 6}.jn-t7{grid-column:span 12}
+.jn-lab{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bg)}
+.jn-big{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.jn-sm{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.jn-sm b{color:var(--ink)}
+.jn-rh{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.jn-day{display:grid;justify-items:center;gap:4px;flex:1 1 0;min-width:0}
+.jn-hrt{display:grid;place-items:center;width:26px;height:26px;border-radius:8px}
+.jn-hrt svg{width:18px;height:18px;fill:none;stroke:#E9B6BE;stroke-width:1.6}
+.jn-day.on .jn-hrt svg{fill:#F69396;stroke:none;filter:drop-shadow(0 0 5px rgba(246,147,150,.95))}
+.jn-day.today .jn-hrt{box-shadow:0 0 0 2px var(--bg)}
+.jn-dl{font-size:10.5px;font-weight:700;color:#8F8580}
+.jn-day.today .jn-dl{color:var(--bg)}
+.jn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.jn-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #F3C4CB;font-size:13.5px;font-weight:600}
+.jn-chip i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.jn-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.jn-q{margin:0;padding:0 0 0 14px;border-left:3px solid var(--stripe);font-family:var(--font-accent);font-style:italic;font-size:21px;line-height:32px;background:repeating-linear-gradient(180deg,transparent 0,transparent 31px,#F6DCE0 31px,#F6DCE0 32px);overflow-wrap:anywhere}
+.jn-t7 .jn-link{min-height:36px;margin-top:6px;padding:0;font-size:13px}
+@media (max-width:1000px){
+  .jn-t1,.jn-t2{grid-column:span 6}.jn-t3,.jn-t7{grid-column:span 12}
+}
+@media (max-width:700px){
+  .jn-hero{padding:20px 16px}
+  .jn-hh h2{font-size:22px}
+  .jn-grid{gap:10px}
+  .jn-t{padding:14px}
+  .jn-t3,.jn-t5,.jn-t6,.jn-t7{grid-column:span 12}
+  .jn-big{font-size:24px}
+  .jn-rh{gap:2px}
+  .jn-hrt{width:20px;height:20px;border-radius:6px}
+  .jn-hrt svg{width:14px;height:14px}
+  .jn-q{font-size:18px}
+}
+
 </style>
 </head>
 <body class="journal">
@@ -5587,6 +5631,62 @@ function jnTeaser(p){
   return '<a class="card j-teaser jn-teaser" href="#p-' + esc(p.id) + '/journal"><span class="j-teaser-t"><span class="eyebrow">Your own pages</span><span class="j-teaser-h">Open <em>journal</em></span>' +
     '<span class="j-teaser-s">' + (pg.length ? plural(pg.length, 'page') + ' about ' + ini + ' · last written ' + fmtShort(last) : 'Write freely about ' + ini + ' and how today feels') + '</span></span><span class="btn primary">Write today</span></a>';
 }
+/* ---------- the summary card at the top of the Open journal ---------- */
+var JN_STOP_X = 'today tonight yesterday tomorrow keep thinking wish could tell grateful need right now dear diary page write wrote writing day days week thing things want wanted know think thought maybe really something anything everything nothing someone gonna wanna dont didnt cant wont im ive id hes shes thats theres its'.split(' ');
+function jnAgo(n){ return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n + ' days ago'; }
+function jnLocalDay(ts){ var d = new Date(ts); return iso(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+function jnThemes(p, pages){
+  var stop = {}; WE_STOP.concat(DZ_STOP_X, JN_STOP_X).forEach(function(w){ stop[w] = 1; });
+  [p.ini, p.name].forEach(function(n){ String(n || '').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){ if(w) stop[w] = 1; }); });
+  var df = {}, tf = {};
+  pages.forEach(function(x){
+    var seen = {};
+    x.text.toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).forEach(function(w){ if(w.length < 3 || stop[w] || /^\d+$/.test(w)) return; tf[w] = (tf[w] || 0) + 1; seen[w] = 1; });
+    Object.keys(seen).forEach(function(w){ df[w] = (df[w] || 0) + 1; });
+  });
+  var need = pages.length >= 3 ? 2 : 1;
+  return Object.keys(df).filter(function(w){ return df[w] >= need && tf[w] >= 2; }).sort(function(a, b){ return df[b] - df[a] || tf[b] - tf[a] || a.localeCompare(b); }).slice(0, 4).map(function(w){ return [w, tf[w]]; });
+}
+function jnMood(p){
+  var t = today(), m0 = t.slice(0, 8) + '01', within = dzAllFor(p.id).filter(function(e){ return e.date >= m0 && e.date <= t; }), label = MONTHS[parse(t).m - 1];
+  if(!within.some(function(e){ return (e.feelings || []).length; })){ var a30 = addDays(t, -30); within = dzAllFor(p.id).filter(function(e){ return e.date >= a30 && e.date <= t; }); label = 'the last 30 days'; }
+  var c = {}; within.forEach(function(e){ (e.feelings || []).forEach(function(f){ c[f] = (c[f] || 0) + 1; }); });
+  var top = Object.keys(c).sort(function(a, b){ return c[b] - c[a] || DZ_FEEL.map(function(x){ return x[0]; }).indexOf(a) - DZ_FEEL.map(function(x){ return x[0]; }).indexOf(b); }).slice(0, 3);
+  return {top:top.map(function(f){ var em = (DZ_FEEL.filter(function(x){ return x[0] === f; })[0] || [f, ''])[1]; return [f, em, c[f]]; }), n:within.length, label:label};
+}
+function jnLookBack(pages){
+  var t = today(), byDate = {}; pages.forEach(function(x){ if(!byDate[x.date] || (x.updated || 0) > (byDate[x.date].updated || 0)) byDate[x.date] = x; });
+  function near(d, w){ for(var k = 0; k <= w; k++){ if(byDate[addDays(d, -k)]) return byDate[addDays(d, -k)]; if(k && byDate[addDays(d, k)] && addDays(d, k) < t) return byDate[addDays(d, k)]; } return null; }
+  var q = parse(t), y1 = iso(q.y - 1, q.m, Math.min(q.d, dim(q.y - 1, q.m))), pm = q.m === 1 ? 12 : q.m - 1, py = q.m === 1 ? q.y - 1 : q.y, m1 = iso(py, pm, Math.min(q.d, dim(py, pm))), hit;
+  if((hit = near(y1, 3))) return ['One year ago', hit];
+  if((hit = near(m1, 3))) return ['One month ago', hit];
+  if((hit = near(addDays(t, -7), 1))) return ['One week ago', hit];
+  var first = pages.slice().sort(function(a, b){ return a.date.localeCompare(b.date); })[0];
+  return first && first.date < addDays(t, -1) ? ['Your first page', first] : null;
+}
+function jnLine(t){ var s = dzSentences(t).filter(function(x){ return x.length > 12; })[0] || String(t || '').trim(); return jnClip(s, 170); }
+function jnHero(p){
+  var pages = jnPages(p.id).filter(function(x){ return x.text.trim(); }); if(!pages.length) return '';
+  var t = today(), ini = esc(p.ini || '?'), first = pages.map(function(x){ return x.date; }).sort()[0];
+  var lastTs = Math.max.apply(null, pages.map(function(x){ return x.updated || x.created || 0; })), lastD = lastTs ? jnLocalDay(lastTs) : pages.map(function(x){ return x.date; }).sort().pop();
+  var lastN = Math.round((toDate(t) - toDate(lastD)) / 864e5);
+  var wrote = {}; pages.forEach(function(x){ wrote[x.date] = 1; });
+  var days = []; for(var i = 13; i >= 0; i--) days.push(addDays(t, -i));
+  var last7 = days.slice(7).filter(function(d){ return wrote[d]; }).length, all14 = days.filter(function(d){ return wrote[d]; }).length;
+  var H = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.4 16.9 1.8 13.3 1.8 8.9 1.8 5.9 4.1 3.6 7 3.6c2.1 0 3.9 1.1 5 3 1.1-1.9 2.9-3 5-3 2.9 0 5.2 2.3 5.2 5.3 0 4.4-3.6 8-10.2 12.3z"/></svg>';
+  var strip = '<ol class="jn-rh" aria-label="Days you wrote in the last 14 days">' + days.map(function(d){ var on = !!wrote[d], q = parse(d);
+    return '<li class="jn-day' + (on ? ' on' : '') + (d === t ? ' today' : '') + '"><span class="jn-hrt" title="' + MONTHS[q.m - 1].slice(0, 3) + ' ' + q.d + (on ? ' · you wrote' : '') + '">' + H + '</span><span class="jn-dl" aria-hidden="true">' + DOW_FULL[dowOf(d)].charAt(0) + '</span><span class="vh">' + DOW_FULL[dowOf(d)] + ' ' + MONTHS[q.m - 1] + ' ' + q.d + (on ? ', wrote' : ', no page') + '</span></li>'; }).join('') + '</ol>';
+  var th = jnThemes(p, pages), md = jnMood(p), lb = jnLookBack(pages);
+  function lab(x){ return '<p class="jn-lab">' + x + '</p>'; }
+  var tiles = '<div class="jn-t jn-t1">' + lab('Pages written') + '<p class="jn-big">' + plural(pages.length, 'page') + '</p><p class="jn-sm">since ' + fmtShort(first) + ' · about ' + ini + '</p></div>' +
+    '<div class="jn-t jn-t2">' + lab('Last written') + '<p class="jn-big">' + jnAgo(lastN) + '</p><p class="jn-sm">' + DOW_FULL[dowOf(lastD)] + ', ' + fmtShort(lastD) + '</p></div>' +
+    '<div class="jn-t jn-t3">' + lab('Writing rhythm · last 14 days') + strip + '<p class="jn-sm"><b>' + last7 + ' of the last 7 days</b> · ' + all14 + ' of 14</p></div>' +
+    '<div class="jn-t jn-t5">' + lab('What comes up most') + (th.length ? '<div class="jn-chips">' + th.map(function(w){ return '<span class="jn-chip">' + esc(w[0]) + '<i>' + w[1] + '</i></span>'; }).join('') + '</div><p class="jn-note">Words you write about ' + ini + ' most, across your pages</p>' : '<p class="jn-note">Keep writing. The words you come back to most will show up here.</p>') + '</div>' +
+    '<div class="jn-t jn-t6">' + lab('Your mood with ' + ini + ' lately') + (md.top.length ? '<div class="jn-chips">' + md.top.map(function(f){ return '<span class="jn-chip">' + (f[1] ? '<span aria-hidden="true">' + f[1] + '</span>' : '') + esc(f[0]) + '<i>×' + f[2] + '</i></span>'; }).join('') + '</div><p class="jn-note">From the feelings on ' + (md.n + (md.n === 1 ? ' entry' : ' entries')) + ' with ' + ini + ' in ' + md.label + '</p>' : '<p class="jn-note">No feelings on his entries lately. Add them to an entry and they show up here.</p>') + '</div>' +
+    '<div class="jn-t jn-t7">' + lab(lb ? lb[0] + ' · ' + fmtShort(lb[1].date) : 'On this day') + (lb ? '<blockquote class="jn-q">“' + esc(jnLine(lb[1].text)) + '”</blockquote><button type="button" class="jn-link" data-act="jn-read" data-id="' + esc(lb[1].id) + '">Read that page ›</button>' : '<p class="jn-note">A month from now, today’s page shows up here.</p>') + '</div>';
+  return '<section class="card jn-hero" aria-labelledby="jn-hh"><div class="jn-hh"><div><p class="eyebrow">Your journal at a glance</p><h2 id="jn-hh">' + ini + ', in your <em>own words</em></h2></div>' +
+    '<button type="button" class="jn-link" data-act="jn-write">Write today ›</button></div><div class="jn-grid">' + tiles + '</div></section>';
+}
 function jJournal(p){
   var t = today(), idx = jIdx(p), ini = esc(p.ini || '?'), d = validISO(JN_DATE) && JN_DATE <= t ? JN_DATE : t, cur = jnFor(p.id, d), txt = cur ? cur.text : '', q = parse(d);
   var key = 'jn:' + p.id + ':' + d;
@@ -5610,7 +5710,7 @@ function jJournal(p){
   if(earlier.length > lim) h += '<div class="js-more"><button type="button" class="btn" data-act="jn-more" data-pid="' + esc(p.id) + '">Show ' + plural(earlier.length - lim, 'earlier page') + '</button></div>';
   var list = '<section class="card jn-list" aria-labelledby="jn-eh"><div class="js-head"><div><p class="eyebrow">Looking back</p><h2 id="jn-eh">Earlier <em>pages</em></h2></div><span class="jn-count">' + plural(earlier.length, 'page') + '</span></div>' +
     (h || '<p class="empty js-empty">Your earlier pages will show up here, newest first.</p>') + '</section>';
-  return jHeader(p, idx, 'journal') + page + list;
+  return jHeader(p, idx, 'journal') + jnHero(p) + page + list;
 }
 function jnInput(el){
   var id = el.getAttribute('data-id'), x = id ? jnGet(id) : null, now = Date.now();
@@ -5778,6 +5878,18 @@ document.addEventListener('click', function(e){
   if(!t) return;
   var act = t.getAttribute('data-act'), id = t.getAttribute('data-id'), b;
   switch(act){
+    case 'jn-write':
+      if(JN_DATE && JN_DATE !== today()){ JN_DATE = ''; render(); }
+      var wt = main.querySelector('.jn-page .jn-ta'); if(wt){ try { wt.scrollIntoView({block:'center', behavior:'smooth'}); wt.focus({preventScroll:true}); } catch(err){} }
+      break;
+    case 'jn-read':
+      var rid = t.getAttribute('data-id'), rx = jnGet(rid); if(!rx) break;
+      var rp = jnPages(rx.pid).filter(function(x){ return x.text.trim(); }).sort(function(a, b){ return b.date.localeCompare(a.date) || (b.updated || 0) - (a.updated || 0); }), ri = rp.indexOf(rx);
+      if(ri >= (JN_SHOW[rx.pid] || 10)) JN_SHOW[rx.pid] = ri + 5;
+      if(rx.date === (JN_DATE || today())){ JN_DATE = rx.date === today() ? addDays(today(), -1) : today(); }
+      JN_OPEN[rid] = true; render();
+      var re = document.getElementById('jn-' + rid); if(re) try { re.scrollIntoView({block:'start', behavior:'smooth'}); } catch(err){}
+      break;
     case 'jn-open': JN_OPEN[t.getAttribute('data-id')] = !JN_OPEN[t.getAttribute('data-id')]; render(); break;
     case 'jn-more': JN_SHOW[t.getAttribute('data-pid')] = (JN_SHOW[t.getAttribute('data-pid')] || 10) + 20; render(); break;
     case 'jn-del': var jd = jnGet(t.getAttribute('data-id')); if(jd) armed(t, function(){ jnDel(jd); save(); render(); }); break;
