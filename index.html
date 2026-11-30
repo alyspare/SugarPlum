@@ -854,6 +854,8 @@ main.sw-r{animation:swInR .24s ease-out}
 .cr-cal,.cr-rep{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .cr-cal{background:var(--wash,#F4EEE9);color:var(--muted,#6B6560)}
 .cr-rep{background:#EAF2E4;color:#2F6B45}
+.cr-dtag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FCEBD2;color:#8A4B08}
+.cr-dupe{flex-basis:100%;margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#FFF6E8;border:1px solid #F3D6A8;font-size:14px;line-height:1.45;color:#5B3A0E}
 .cr-t{flex-basis:100%;margin:2px 0 0;font-size:22px;line-height:1.25}
 .cr-when{flex-basis:100%;margin:0;font-size:14px;color:var(--muted,#6B6560)}
 .cr-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
@@ -865,6 +867,31 @@ main.sw-r{animation:swInR .24s ease-out}
 .cr-rules li:last-child{border-bottom:0}
 .cr-rl i{font-style:normal;font-size:12px;color:var(--muted,#6B6560);margin-left:4px}
 .cr-rm{display:block;font-size:13px;color:var(--muted,#6B6560)}
+.cr-past h2,.cr-cals h2{margin:0 0 6px;font-size:20px}
+.cr-year{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.cr-ysum{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;background:var(--card);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.cr-ysum b{font-size:18px}
+.cr-ysum span{flex:1;color:var(--muted,#6B6560);font-size:14px}
+.cr-ysum svg{width:18px;height:18px;transform:rotate(-90deg);transition:transform .2s}
+.cr-year.open .cr-ysum svg{transform:none}
+.cr-ybody{padding:4px 16px 14px;border-top:1px solid var(--line)}
+.cr-ybtns{margin:10px 0}
+.cr-ynote{margin:0 0 8px;font-size:13px;color:#8A4B08}
+.cr-plist{list-style:none;margin:0;padding:0}
+.cr-prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cr-prow:last-child{border-bottom:0}
+.cr-prow.dupe{background:linear-gradient(90deg,#FFF6E8,transparent)}
+.cr-pt{min-width:0;flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cr-pw,.cr-pd{flex-basis:100%;font-size:13px;color:var(--muted,#6B6560)}
+.cr-pd{color:#5B3A0E}
+.cr-pa{display:flex;align-items:center;gap:6px;flex:none}
+.cr-pa .ctl{width:auto;max-width:170px;font-size:14px;min-height:36px}
+.cr-cals ul{list-style:none;margin:8px 0 0;padding:0}
+.cr-cals li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cr-cals li:last-child{border-bottom:0}
+.cr-cals label{font-weight:700}
+.cr-cals .ctl{width:auto;min-width:190px}
+@media (max-width:700px){ .cr-prow{flex-direction:column;align-items:stretch} .cr-pa{justify-content:flex-end} .cr-pa .ctl{flex:1;max-width:none} .cr-cals li{flex-direction:column;align-items:stretch} .cr-cals .ctl{width:100%} }
 .cr-cnt{display:inline-block;margin-left:4px;padding:0 8px;border-radius:999px;background:var(--wash,#F4EEE9);font-size:12px;vertical-align:3px}
 @media (max-width:700px){ .cr-grid{grid-template-columns:1fr 1fr} .cr-name{grid-column:1 / -1} .cr-t{font-size:19px} }
 .ic-code,.ic-steps code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4EEE9;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
@@ -2003,7 +2030,7 @@ function vNorm(d){
 /* ---------- state ---------- */
 function blank(){
   var t = parse(today()), y = clampY(t.y), m = t.y < MIN_Y ? 1 : t.y > MAX_Y ? 12 : t.m;
-  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}}, dzJournal:{pages:[], done:{}}, dzTopics:{qs:{}, hide:{}, ans:{}}, icRev:{ev:{}, series:{}}, lastBackup:0,
+  return {v:1, items:[], habits:[], habitLog:{}, days:{}, content:{posts:[], synced:'', importedAt:0}, packing:pkDefault(), dating:dzDefault(), period:prDefault(), vitals:[], dzBacklog:{items:[], done:{}}, dzJournal:{pages:[], done:{}}, dzTopics:{qs:{}, hide:{}, ans:{}}, icRev:{ev:{}, series:{}, cals:{}, pastSkip:{}, flags:{}}, lastBackup:0,
     ui:{yY:y, mY:y, mM:m, bY:y, bM:m, hWeek:'', hide:{}, showDone:{}, snooze:0, debtMethod:'snowball', debtBudget:0}};
 }
 function normalize(d){
@@ -2083,13 +2110,15 @@ function tpNorm(b){
 /* iPhone Calendar review: what you decided for each calendar event (ev: add, skip, or gone when it left your calendar),
    and rules for repeating events (series: auto-add with your fields, or always skip). Newest change per key wins when devices merge. */
 function icRevNorm(b){
-  var out = {ev:{}, series:{}}; if(!b || typeof b !== 'object') return out;
+  var out = {ev:{}, series:{}, cals:{}, pastSkip:{}, flags:{}}; if(!b || typeof b !== 'object') return out;
   var obj = function(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
-  Object.keys(obj(b.ev)).forEach(function(k){ var x = b.ev[k]; if(!x || typeof x !== 'object' || !/^(add|skip|gone)$/.test(x.s)) return;
+  Object.keys(obj(b.cals)).forEach(function(k){ var x = b.cals[k]; if(x && typeof x === 'object' && /^(self|content|work|bills|community|travel|dating)$/.test(x.page)) out.cals[k] = {page:x.page, updated:+x.updated || 0}; });
+  ['pastSkip', 'flags'].forEach(function(m){ Object.keys(obj(b[m])).forEach(function(k){ var x = b[m][k]; if(x && typeof x === 'object') out[m][k] = {on:x.on ? 1 : 0, updated:+x.updated || 0}; }); });
+  Object.keys(obj(b.ev)).forEach(function(k){ var x = b.ev[k]; if(!x || typeof x !== 'object' || !/^(add|skip|gone|dupe)$/.test(x.s)) return;
     out.ev[k] = {s:x.s, d:validISO(x.d) ? x.d : '', updated:+x.updated || 0}; });
   Object.keys(obj(b.series)).forEach(function(k){ var x = b.series[k]; if(!x || typeof x !== 'object') return;
-    out.series[k] = {mode:/^(auto|skip)$/.test(x.mode) ? x.mode : 'off', title:String(x.title || ''), cal:String(x.cal || ''), name:String(x.name || ''), page:String(x.page || 'self'),
-      priority:/^(Low|Medium|High)$/.test(x.priority) ? x.priority : '', notes:String(x.notes || ''), updated:+x.updated || 0}; });
+    out.series[k] = {mode:/^(auto|skip)$/.test(x.mode) ? x.mode : 'off', title:String(x.title || ''), cal:String(x.cal || ''), name:String(x.name || ''), page:/^(self|content|work|bills|community|travel|dating)$/.test(x.page) ? x.page : 'self',
+      priority:/^(Low|Medium|High)$/.test(x.priority) ? x.priority : '', notes:String(x.notes || ''), dupeOk:!!x.dupeOk, updated:+x.updated || 0}; });
   return out;
 }
 function tpLww(L, R){ var o = syClone(R) || {}; Object.keys(L || {}).forEach(function(k){ var l = L[k], r = o[k]; if(!r || (+(l && l.updated) || 0) >= (+r.updated || 0)) o[k] = syClone(l); }); return o; }
@@ -2210,6 +2239,7 @@ function setField(it, f, v){
 }
 function removeItem(id){
   var ri = getItem(id);
+  if(ri && ri.src === 'ical' && ri.icKey && !JOURNAL) icDecide(ri.icKey, 'skip', ri.date);
   S.items = S.items.filter(function(i){ return i.id !== id && !(ri && ri.kind === 'person' && i.kind === 'checkin' && i.pid === id); });
   save();
 }
@@ -4018,8 +4048,8 @@ function setNavH(){
   document.documentElement.style.setProperty('--navh', on && nb ? nb.getBoundingClientRect().height + 'px' : '0px');
 }
 function navStuck(){ var nb = document.getElementById('navbar'); if(nb) nb.classList.toggle('stuck', (window.pageYOffset || 0) > 4 && nb.getBoundingClientRect().top <= 1); }
-function crTab(){ var n = icPendingCount(); return n || cur === 'calrev' ? '<a href="#calrev" class="cr-tab"' + (cur === 'calrev' ? ' aria-current="page"' : '') + '>Calendar Review' + (n ? '<span class="cr-badge" aria-label="' + plural(n, 'event') + ' to review">' + n + '</span>' : '') + '</a>' : ''; }
-function crMenuItem(){ var n = icPendingCount(); return n || cur === 'calrev' ? '<a class="mi" href="#calrev"' + (cur === 'calrev' ? ' aria-current="page"' : '') + '><span class="n"></span>' + CAL_ICO + '<span class="ml">Calendar Review' + (n ? ' (' + n + ')' : '') + '</span></a>' : ''; }
+function crTab(){ var n = icPendingCount(); return n || cur === 'calrev' || (IC_HIST && icPastWaiting().length) ? '<a href="#calrev" class="cr-tab"' + (cur === 'calrev' ? ' aria-current="page"' : '') + '>Calendar Review' + (n ? '<span class="cr-badge" aria-label="' + plural(n, 'event') + ' to review">' + n + '</span>' : '') + '</a>' : ''; }
+function crMenuItem(){ var n = icPendingCount(); return n || cur === 'calrev' || (IC_HIST && icPastWaiting().length) ? '<a class="mi" href="#calrev"' + (cur === 'calrev' ? ' aria-current="page"' : '') + '><span class="n"></span>' + CAL_ICO + '<span class="ml">Calendar Review' + (n ? ' (' + n + ')' : '') + '</span></a>' : ''; }
 function renderNav(){
   nav.innerHTML = PAGES.map(function(p, i){
     return '<a href="#' + p.id + '"' + (p.id === cur ? ' aria-current="page"' : '') + '><span class="n">' + pad(i+1) + '</span>' + esc(p.label) + '</a>';
@@ -4141,7 +4171,7 @@ function drawerFields(it){
       add('Goal Completed Date', ddate('completed', it.completed) + (it.completed ? '' : ' <button type="button" class="btn sm" data-act="complete-today">Completed today</button>'));
       break;
     case 'task':
-      add('List', dsel('page', TASK_PAGES, it.page));
+      add('List', dsel('page', it.page === 'dating' ? IC_PAGES : TASK_PAGES, it.page));
       add('Due date', ddate('date', it.date));
       add('Time', dtime('time', it.time));
       add('Priority', dsel('priority', PRIORITY, it.priority || ''));
@@ -4684,7 +4714,14 @@ document.addEventListener('click', function(e){
     case 'close': closeDrawer(); break;
     case 'cr-skip':
       var sg = crGroup(t.getAttribute('data-sk')), sf = t.closest('form'); if(sg){ crSkip(sg, !!(sf && sf.elements.remember && sf.elements.remember.checked)); save(); } render(); break;
-    case 'cr-all': icPending().forEach(function(g){ crAdd(g, {name:g.title, page:'self'}, true); }); save(); render(); break;
+    case 'cr-all': icPending().forEach(function(g){ if(!g.dupes.length) crAdd(g, {name:g.title, page:icCalPage(g.cal)}, true); }); save(); render(); break;
+    case 'cr-ytog': e.preventDefault(); var ty = t.getAttribute('data-y'); CR_OPEN[ty] = !CR_OPEN[ty]; render(); var yb = document.querySelector('.cr-ysum[data-y="' + ty + '"]'); if(yb) try { yb.focus({preventScroll:true}); } catch(err){} break;
+    case 'cr-yadd': var ya = t.getAttribute('data-y'); icPastGroups(icPastWaiting().filter(function(ev){ return ev.date.slice(0, 4) === ya; })).forEach(function(g){ if(!g.dupes.length) crPastAdd(g); }); save(); render(); break;
+    case 'cr-yskip': icRev().pastSkip['y:' + t.getAttribute('data-y')] = {on:1, updated:Date.now()}; save(); render(); break;
+    case 'cr-padd': case 'cr-pskip':
+      var pk = t.getAttribute('data-gk'), py = pk.split('|')[1], pgrp = icPastGroups(icPastWaiting().filter(function(ev){ return ev.date.slice(0, 4) === py; })).filter(function(g){ return g.gk === pk; })[0];
+      if(pgrp){ if(act === 'cr-padd'){ var psel = t.closest('li') && t.closest('li').querySelector('select'); crPastAdd(pgrp, psel ? psel.value : ''); } else crPastSkip(pgrp); save(); }
+      render(); break;
     case 'cr-forget': var fr = icRev().series[t.getAttribute('data-sk')]; if(fr){ fr.mode = 'off'; fr.updated = Date.now(); save(); } render(); break;
     case 'd-back': if(D.from) { D = {mode:'day', date:D.from}; drawDay(); } break;
     case 'd-backcp': if(D.fromCP && cmPerson(D.fromCP)) { D = {mode:'item', id:D.fromCP, from:null}; drawItem(); var cls = dr.querySelector('.cm-cisec'); if(cls) try { cls.scrollIntoView({block:'start'}); } catch(err){} } break;
@@ -4921,6 +4958,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('change', function(e){
   var el = e.target;
   if(el === importInput) return;
+  if(el.hasAttribute('data-ic-cal')){ icSetCalPage(el.getAttribute('data-ic-cal'), el.value); save(); render(); return; }
   if(el.hasAttribute('data-xlink')){
     var XL = XLINKS[+el.getAttribute('data-xlink')], du = el.value.trim(), dm = document.getElementById(el.getAttribute('data-xlink') === '0' ? 'dj-msg' : 'xl-msg-' + el.getAttribute('data-xlink'));
     if(!XL) return;
@@ -5208,7 +5246,7 @@ function h32(str){ var h = 0x811c9dc5; for(var i = 0; i < str.length; i++){ h ^=
 function syJ(v){ return JSON.stringify(v == null ? null : v); }
 /* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog
    v25: Sugar Plum open journal pages. Older copies stop syncing and ask to refresh instead of dropping them. */
-var APP_V = 27;
+var APP_V = 28;
 /* older planners only understand check-ins stored inside each person, so every person also carries a copy of theirs */
 function cmMirror(pid, items){
   return items.filter(function(i){ return i.kind === 'checkin' && i.pid === pid && validISO(i.date); })
@@ -5239,7 +5277,7 @@ function syMergeSec(k, L, R){
   if(k === 'vitals') return syUnionById(L || [], R || []);
   if(k === 'period'){ var pr = syClone(L) || prDefault(); pr.cycles = syUnionById((L && L.cycles) || [], (R && R.cycles) || []); return pr; }
   if(k === 'dating'){ var d = syClone(R) || {people:[]}; d.people = syUnionById((L && L.people) || [], d.people || []); return d; }
-  if(k === 'icRev') return {ev:tpLww(L && L.ev, R && R.ev), series:tpLww(L && L.series, R && R.series)};
+  if(k === 'icRev') return {ev:tpLww(L && L.ev, R && R.ev), series:tpLww(L && L.series, R && R.series), cals:tpLww(L && L.cals, R && R.cals), pastSkip:tpLww(L && L.pastSkip, R && R.pastSkip), flags:tpLww(L && L.flags, R && R.flags)};
   if(k === 'dzTopics') return {qs:tpLww(L && L.qs, R && R.qs), hide:tpLww(L && L.hide, R && R.hide), ans:tpLww(L && L.ans, R && R.ans)};
   if(k === 'dzJournal'){
     var jo = {pages:[], done:Object.assign({}, (R && R.done) || {}, (L && L.done) || {})}, jat = {};
@@ -5350,7 +5388,7 @@ async function syWrite(pl){
    never doubles them. Events removed from Calendar disappear here too, unless you already checked them off. ---------- */
 var IC_FILE = 'planner-calendar.txt', IC_KEY = 'personalPlanner.ical', IC_WIN = 28;
 /* the GitHub workflow that fills planner-calendar.txt from public iCloud calendar links (copied from the setup steps) */
-var IC_YML = "# Planner calendar sync\n# Every hour this reads your iCloud calendar link(s) and puts the next 30 days of\n# events into your Planner's sync, where they show up as to-dos.\n# It needs three repository secrets: CALENDAR_LINKS, GIST_TOKEN and GIST_ID.\nname: Calendar sync\n\non:\n  schedule:\n    - cron: '23 * * * *'\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  sync:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.12'\n      - name: Install calendar tools\n        run: pip install --quiet --disable-pip-version-check icalendar recurring-ical-events requests\n      - name: Send calendar to the Planner\n        env:\n          CALENDAR_LINKS: ${{ secrets.CALENDAR_LINKS }}\n          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}\n          GIST_ID: ${{ secrets.GIST_ID }}\n          PLANNER_TZ: America/Chicago\n        run: |\n          python - <<'PY'\n          import os, re, sys, datetime as dt\n          from zoneinfo import ZoneInfo\n          import requests, icalendar, recurring_ical_events\n\n          FILE, DAYS, REFRESH_HOURS = 'planner-calendar.txt', 30, 3\n          API = os.environ.get('GIST_API') or 'https://api.github.com'\n          TZ = ZoneInfo(os.environ.get('PLANNER_TZ') or 'America/Chicago')\n          links = [x for x in re.split(r'\\s+', os.environ.get('CALENDAR_LINKS', '')) if x.lower().startswith(('webcal:', 'http:', 'https:'))]\n          token = re.sub(r'^bearer\\s+', '', os.environ.get('GIST_TOKEN', '').strip(), flags=re.I)\n          gist = os.environ.get('GIST_ID', '').strip().rstrip('/').split('/')[-1]\n          missing = [n for n, v in (('CALENDAR_LINKS', links), ('GIST_TOKEN', token), ('GIST_ID', gist)) if not v]\n          if missing:\n              sys.exit('Missing or empty secret: ' + ', '.join(missing))\n\n          now = dt.datetime.now(TZ)\n          start = now.date()\n          stop = start + dt.timedelta(days=DAYS)\n\n          def clean(v):\n              return re.sub(r'\\s+', ' ', str(v or '')).strip()\n\n          def stamp(v):\n              if isinstance(v, dt.datetime):\n                  if v.tzinfo is None:\n                      v = v.replace(tzinfo=TZ)\n                  return v.astimezone(TZ).isoformat(timespec='seconds')\n              return v.isoformat()\n\n          rows = []\n          for n, url in enumerate(links, 1):\n              url = re.sub(r'^webcal://', 'https://', url, flags=re.I)\n              try:\n                  r = requests.get(url, timeout=30, headers={'User-Agent': 'planner-calendar-sync'})\n                  r.raise_for_status()\n                  cal = icalendar.Calendar.from_ical(r.content)\n                  found = recurring_ical_events.of(cal).between(start, stop)\n              except Exception as e:\n                  sys.exit('Calendar link %d could not be read (%s). Nothing was changed.' % (n, type(e).__name__))\n              name = clean(cal.get('X-WR-CALNAME')) or 'Calendar %d' % n\n              for ev in found:\n                  if clean(ev.get('STATUS')).upper() == 'CANCELLED' or ev.get('DTSTART') is None:\n                      continue\n                  s = ev.get('DTSTART').dt\n                  e = ev.get('DTEND').dt if ev.get('DTEND') is not None else None\n                  if e is None and ev.get('DURATION') is not None:\n                      e = s + ev.get('DURATION').dt\n                  all_day = not isinstance(s, dt.datetime)\n                  if e is None:\n                      e = s + dt.timedelta(days=1) if all_day else s\n                  title = clean(ev.get('SUMMARY')) or 'Calendar event'\n                  rows.append((stamp(s), '||'.join([stamp(s), stamp(e), 'Yes' if all_day else 'No', name, title])))\n          events = [line for _, line in sorted(set(rows))]\n\n          head = {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'}\n          g = requests.get('%s/gists/%s' % (API, gist), headers=head, timeout=30)\n          if g.status_code in (401, 403):\n              sys.exit('GitHub did not accept GIST_TOKEN. Paste your GitHub key into that secret again.')\n          if g.status_code == 404:\n              sys.exit('GIST_ID was not found. Copy your sync ID from the Planner again.')\n          g.raise_for_status()\n          old = ((g.json().get('files') or {}).get(FILE) or {}).get('content') or ''\n          old_lines = old.strip().splitlines()\n          try:\n              old_at = dt.datetime.fromisoformat(old_lines[0].split('||', 1)[1].strip())\n          except Exception:\n              old_at = None\n          if old_lines[1:] == events and old_at and now - old_at < dt.timedelta(hours=REFRESH_HOURS):\n              print('No calendar changes. %d upcoming events.' % len(events))\n              sys.exit(0)\n          body = '\\n'.join(['updated||' + now.isoformat(timespec='seconds')] + events) + '\\n'\n          p = requests.patch('%s/gists/%s' % (API, gist), headers=head, json={'files': {FILE: {'content': body}}}, timeout=30)\n          if p.status_code >= 300:\n              sys.exit('GitHub would not save the calendar (error %d).' % p.status_code)\n          print('Sent %d upcoming events from %d calendar(s) to the Planner.' % (len(events), len(links)))\n          PY\n";
+var IC_YML = "# Planner calendar sync\n# Every 30 minutes this reads your iCloud calendar link(s) and sends your events to\n# the Planner's sync: this month and the next 30 days in one file, and everything\n# back to Jan 2023 in a separate history file. In the Planner, they wait on\n# Calendar Review until you add them.\n# It needs three repository secrets: CALENDAR_LINKS, GIST_TOKEN and GIST_ID.\nname: Calendar sync\n\non:\n  schedule:\n    - cron: '8,38 * * * *'\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  sync:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/setup-python@v6\n        with:\n          python-version: '3.12'\n      - name: Install calendar tools\n        run: pip install --quiet --disable-pip-version-check icalendar recurring-ical-events requests\n      - name: Send calendar to the Planner\n        env:\n          CALENDAR_LINKS: ${{ secrets.CALENDAR_LINKS }}\n          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}\n          GIST_ID: ${{ secrets.GIST_ID }}\n          PLANNER_TZ: America/Chicago\n          HISTORY_FROM: '2023-01-01'\n        run: |\n          python - <<'PY'\n          import os, re, sys, hashlib, datetime as dt\n          from zoneinfo import ZoneInfo\n          import requests, icalendar, recurring_ical_events\n\n          FILE, HFILE, DAYS, REFRESH_HOURS = 'planner-calendar.txt', 'planner-calendar-history.txt', 30, 3\n          API = os.environ.get('GIST_API') or 'https://api.github.com'\n          TZ = ZoneInfo(os.environ.get('PLANNER_TZ') or 'America/Chicago')\n          links = [x for x in re.split(r'\\s+', os.environ.get('CALENDAR_LINKS', '')) if x.lower().startswith(('webcal:', 'http:', 'https:'))]\n          token = re.sub(r'^bearer\\s+', '', os.environ.get('GIST_TOKEN', '').strip(), flags=re.I)\n          gist = os.environ.get('GIST_ID', '').strip().rstrip('/').split('/')[-1]\n          missing = [n for n, v in (('CALENDAR_LINKS', links), ('GIST_TOKEN', token), ('GIST_ID', gist)) if not v]\n          if missing:\n              sys.exit('Missing or empty secret: ' + ', '.join(missing))\n\n          now = dt.datetime.now(TZ)\n          today = now.date()\n          month = today.replace(day=1)\n          oldest = dt.date.fromisoformat(os.environ.get('HISTORY_FROM') or '2023-01-01')\n          stop = today + dt.timedelta(days=DAYS)\n\n          def clean(v):\n              return re.sub(r'\\s+', ' ', str(v or '')).strip()\n\n          def stamp(v):\n              if isinstance(v, dt.datetime):\n                  if v.tzinfo is None:\n                      v = v.replace(tzinfo=TZ)\n                  return v.astimezone(TZ).isoformat(timespec='seconds')\n              return v.isoformat()\n\n          def day(v):\n              if isinstance(v, dt.datetime):\n                  if v.tzinfo is None:\n                      v = v.replace(tzinfo=TZ)\n                  return v.astimezone(TZ).date()\n              return v\n\n          rows = []\n          for n, url in enumerate(links, 1):\n              url = re.sub(r'^webcal://', 'https://', url, flags=re.I)\n              try:\n                  r = requests.get(url, timeout=60, headers={'User-Agent': 'planner-calendar-sync'})\n                  r.raise_for_status()\n                  cal = icalendar.Calendar.from_ical(r.content)\n                  found = recurring_ical_events.of(cal).between(oldest, stop)\n              except Exception as e:\n                  sys.exit('Calendar link %d could not be read (%s). Nothing was changed.' % (n, type(e).__name__))\n              name = clean(cal.get('X-WR-CALNAME')) or 'Calendar %d' % n\n              for ev in found:\n                  if clean(ev.get('STATUS')).upper() == 'CANCELLED' or ev.get('DTSTART') is None:\n                      continue\n                  s = ev.get('DTSTART').dt\n                  e = ev.get('DTEND').dt if ev.get('DTEND') is not None else None\n                  if e is None and ev.get('DURATION') is not None:\n                      e = s + ev.get('DURATION').dt\n                  all_day = not isinstance(s, dt.datetime)\n                  if e is None:\n                      e = s + dt.timedelta(days=1) if all_day else s\n                  if day(s) < oldest:\n                      continue\n                  title = clean(ev.get('SUMMARY')) or 'Calendar event'\n                  rows.append((stamp(s), day(s) < month, '||'.join([stamp(s), stamp(e), 'Yes' if all_day else 'No', name, title])))\n          rows = sorted(set(rows))\n          events = [line for _, old, line in rows if not old]\n          past = [line for _, old, line in rows if old]\n          past_text = '\\n'.join(['history||' + oldest.isoformat() + '||' + month.isoformat()] + past) + '\\n'\n          past_hash = hashlib.sha1(past_text.encode()).hexdigest()[:12]\n\n          head = {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'}\n          def call(method, path, **kw):\n              return requests.request(method, API + path, headers=head, timeout=60, **kw)\n          g = call('GET', '/gists/' + gist)\n          if g.status_code in (401, 403):\n              sys.exit('GitHub did not accept GIST_TOKEN. Paste your GitHub key into that secret again.')\n          if g.status_code == 404:\n              sys.exit('GIST_ID was not found. Copy your sync ID from the Planner again.')\n          g.raise_for_status()\n          old = ((g.json().get('files') or {}).get(FILE) or {}).get('content') or ''\n          old_lines = old.strip().splitlines()\n          old_at, hist_id, old_hash = None, '', ''\n          for l in old_lines[:3]:\n              f = l.split('||')\n              if f[0] == 'updated':\n                  try:\n                      old_at = dt.datetime.fromisoformat(f[1].strip())\n                  except Exception:\n                      pass\n              if f[0] == 'history' and len(f) >= 3:\n                  hist_id, old_hash = f[1].strip(), f[2].strip()\n          old_events = [l for l in old_lines if not l.startswith(('updated||', 'history||'))]\n\n          # the history file lives in its own secret gist so everyday syncs stay small; it is only rewritten when it changes\n          if hist_id and past_hash != old_hash:\n              p = call('PATCH', '/gists/' + hist_id, json={'files': {HFILE: {'content': past_text}}})\n              if p.status_code == 404:\n                  hist_id = ''\n              elif p.status_code >= 300:\n                  sys.exit('GitHub would not save the calendar history (error %d).' % p.status_code)\n          if not hist_id:\n              c = call('POST', '/gists', json={'description': 'Planner calendar history', 'public': False, 'files': {HFILE: {'content': past_text}}})\n              if c.status_code >= 300:\n                  sys.exit('GitHub would not create the history file (error %d).' % c.status_code)\n              hist_id = c.json()['id']\n              print('Started your calendar history.')\n\n          hist_line = '||'.join(['history', hist_id, past_hash, str(len(past)), oldest.isoformat(), month.isoformat()])\n          if old_events == events and old_hash == past_hash and old_at and now - old_at < dt.timedelta(hours=REFRESH_HOURS):\n              print('No calendar changes. %d current and %d past events.' % (len(events), len(past)))\n              sys.exit(0)\n          body = '\\n'.join(['updated||' + now.isoformat(timespec='seconds'), hist_line] + events) + '\\n'\n          p = call('PATCH', '/gists/' + gist, json={'files': {FILE: {'content': body}}})\n          if p.status_code >= 300:\n              sys.exit('GitHub would not save the calendar (error %d).' % p.status_code)\n          print('Sent %d current and %d past events from %d calendar(s) to the Planner.' % (len(events), len(past), len(links)))\n          PY\n";
 var IC_MON = {jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12};
 function icLoad(){ try { var o = JSON.parse(localStorage.getItem(IC_KEY) || 'null'); if(o && typeof o === 'object'){ o.known = o.known || {}; return o; } } catch(e){} return {known:{}}; }
 function icStore(o){ try { localStorage.setItem(IC_KEY, JSON.stringify(o)); } catch(e){} }
@@ -5377,6 +5415,7 @@ function icParse(txt){
     if(!line.trim()) return;
     var f = line.split('||').map(function(x){ return x.trim(); });
     if(/^updated$/i.test(f[0])){ out.ok = true; out.at = f[1] || ''; var w = icWhen(f[1]); out.day = w ? w.d : ''; return; }
+    if(/^history$/i.test(f[0])){ if(f.length >= 4 && f[1]) out.hist = {id:f[1], hash:f[2] || '', n:+f[3] || 0, from:f[4] || '', through:f[5] || ''}; return; }
     if(f.length < 5) return;
     var s = icWhen(f[0]), e = icWhen(f[1]); if(!s) return;
     var all = /^(yes|true|1|on)$/i.test(f[2]) || (s.t === '00:00' && !!e && e.t === '00:00' && e.d > s.d);
@@ -5392,16 +5431,174 @@ function icDesc(ev){
   var when = ev.all ? 'All day' : fmtTime(ev.time) + (ev.end && ev.end !== ev.time ? '–' + fmtTime(ev.end) : '');
   return 'From your iPhone Calendar' + (ev.cal ? ' (' + ev.cal + ')' : '') + '. ' + when + (ev.last ? ', through ' + fmtShort(ev.last) : '') + '.';
 }
-function icRev(){ if(!S.icRev || typeof S.icRev !== 'object') S.icRev = {ev:{}, series:{}}; if(!S.icRev.ev) S.icRev.ev = {}; if(!S.icRev.series) S.icRev.series = {}; return S.icRev; }
+/* possible duplicates: a calendar event that looks like something already in your planner that day
+   (a bill, to-do, event, birthday... or the same event from another calendar) goes to Calendar Review instead of being added */
+var IC_STOP = /\b(the|a|an|my|bill|bills|payment|payments|pay|paid|due|autopay|auto|monthly|reminder|appt|appointment)\b/g;
+function icNorm(s){ return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(IC_STOP, ' ').replace(/\s+/g, ' ').trim(); }
+function icSimilar(a, b){
+  a = icNorm(a); b = icNorm(b); if(!a || !b) return false; if(a === b) return true;
+  var s = a.length <= b.length ? a : b, l = s === a ? b : a;
+  if((s.length >= 4 || s.indexOf(' ') > 0) && (' ' + l + ' ').indexOf(' ' + s + ' ') >= 0) return true;
+  var A = a.split(' '), B = b.split(' '), common = A.filter(function(w){ return w.length > 2 && B.indexOf(w) >= 0; }).length;
+  return common > 0 && common / Math.max(A.length, B.length) >= 0.6;
+}
+function icEntryName(e){
+  var it = e.it;
+  if(it.kind === 'bill' || it.kind === 'expense' || it.kind === 'debt') return it.name || '';
+  if(it.kind === 'income') return incomeName(it);
+  return String(entryTitle(e) || '').replace(/^\d{1,2}(:\d{2})?\s*(am|pm)\s+/i, '').replace(/\s·\s[^·]*\$[\d,.]+$/, '');
+}
+/* returns {name, kind, date} for the first look-alike, or null. selfId: skip this to-do itself */
+function icDupe(ev, selfId, pre){
+  var days = [addDays(ev.date, -1), ev.date, addDays(ev.date, 1)], hit = null;
+  var map = pre || collect(days[0], days[2], false, false);
+  [ev.date, days[0], days[2]].some(function(d){
+    return (map[d] || []).some(function(e){
+      var it = e.it; if(it.id === selfId) return false;
+      var near = d === ev.date || it.kind === 'bill' || it.kind === 'income' || it.kind === 'debt' || it.kind === 'expense';
+      if(!near) return false;
+      if(it.src === 'ical'){ if(it.icKey === ev.key || (selfId && !(it.id < selfId))) return false; }
+      if(icSimilar(ev.title, icEntryName(e)) || (it.name && icSimilar(ev.title, it.name))){
+        hit = {name:icEntryName(e) || it.name || '', kind:it.src === 'ical' ? 'calendar to-do' + (it.cal ? ' from ' + it.cal : '') : ((KINDS[it.kind] || {}).label || 'entry'), date:d};
+        return true;
+      }
+      return false;
+    });
+  });
+  return hit;
+}
+/* ---- calendars → planner pages ---- */
+var IC_PAGES = TASK_PAGES.concat([['dating', 'Dating']]);
+function icGuessPage(cal){
+  var c = String(cal || '').toLowerCase();
+  return /\bbills?\b|expense|payment/.test(c) ? 'bills' : /\bwork\b|\bjob\b/.test(c) ? 'work' : /travel|\btrips?\b/.test(c) ? 'travel' : /\bdat(e|es|ing)\b/.test(c) ? 'dating'
+    : /content/.test(c) ? 'content' : /community|check.?ins?/.test(c) ? 'community' : 'self';
+}
+function icCalPage(cal){ var m = icRev().cals[cal]; return m && m.page ? m.page : icGuessPage(cal); }
+function icPageName(id){ var m = IC_PAGES.filter(function(p){ return p[0] === id; })[0]; return m ? m[1] : 'Self-Care | Personal'; }
+/* one time: calendar to-dos (and remembered events) that landed on Self-Care by default move to their calendar's page */
+function icRetag(){
+  var R = icRev(); if(R.flags.retag && R.flags.retag.on) return 0;
+  var n = 0, now = Date.now();
+  S.items.forEach(function(i){ if(i.src === 'ical' && (i.page || 'self') === 'self'){ var pg = icCalPage(i.cal); if(pg !== 'self'){ i.page = pg; i.updated = now; n++; } } });
+  Object.keys(R.series).forEach(function(k){ var r = R.series[k]; if(r && r.mode === 'auto' && (r.page || 'self') === 'self'){ var pg = icCalPage(r.cal); if(pg !== 'self'){ r.page = pg; r.updated = now; n++; } } });
+  R.flags.retag = {on:1, updated:now};
+  return n + 1;
+}
+/* changing a calendar's page moves its to-dos that were on the old page */
+function icSetCalPage(cal, pg){
+  var R = icRev(), old = icCalPage(cal), now = Date.now(); if(old === pg) return;
+  R.cals[cal] = {page:pg, updated:now};
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.cal === cal && (i.page || 'self') === old){ i.page = pg; i.updated = now; } });
+  Object.keys(R.series).forEach(function(k){ var r = R.series[k]; if(r && r.cal === cal && (r.page || 'self') === old){ r.page = pg; r.updated = now; } });
+}
+function icAllCals(){
+  var seen = {}, out = [], add = function(c){ if(c && !seen[c]){ seen[c] = 1; out.push(c); } };
+  (icLoad().cals || []).forEach(add); ((IC_HIST && IC_HIST.events) || []).forEach(function(ev){ add(ev.cal); }); Object.keys(icRev().cals).forEach(add);
+  return out.sort(function(a, b){ return a.localeCompare(b); });
+}
+/* ---- past events (Jan 2023 until this month): fetched from the history file GitHub keeps, stored on this device only ---- */
+var IC_HIST = null, CR_OPEN = {}, IC_MIN = MIN_Y + '-01-01';
+function icDB(){ return new Promise(function(res){ try { var r = indexedDB.open('planner-calendar', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('kv'); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; } catch(e){ res(null); } }); }
+function icIdb(op, key, val){ return icDB().then(function(db){ if(!db) return null; return new Promise(function(res){ try { var tx = db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite'), os = tx.objectStore('kv'), r = op === 'get' ? os.get(key) : os.put(val, key);
+  r.onsuccess = function(){ res(op === 'get' ? r.result : true); }; r.onerror = function(){ res(null); }; } catch(e){ res(null); } }); }); }
+async function icHistSync(hist){
+  if(!hist || !hist.id || (IC_HIST && IC_HIST.hash === hist.hash)) return false;
+  var g = await gh(SYS.token, 'GET', '/gists/' + hist.id), f = g && g.files && g.files['planner-calendar-history.txt']; if(!f) return false;
+  var txt = f.content;
+  if(f.truncated && f.raw_url){ var rr = await fetch(f.raw_url + (f.raw_url.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now()); txt = await rr.text(); }
+  var evs = icParse(txt).events.filter(function(ev){ return ev.date >= IC_MIN; });
+  evs.forEach(function(ev){ ev.skey = icSeriesKey(ev.cal, ev.title); });
+  IC_HIST = {hash:hist.hash, events:evs, through:hist.through || ''};
+  icIdb('put', 'hist', IC_HIST);
+  return true;
+}
+function icPastEvents(){
+  var t = today(), st = icLoad(), out = ((IC_HIST && IC_HIST.events) || []).slice(), seen = {};
+  out.forEach(function(ev){ seen[ev.key] = 1; });
+  (st.events || []).forEach(function(ev){ if(ev.date < t && ev.date >= IC_MIN && !seen[ev.key]){ seen[ev.key] = 1; out.push(ev); } });
+  return out;
+}
+function icPastWaiting(){
+  var R = icRev(), have = {}, out = [];
+  S.items.forEach(function(i){ if(i.src === 'ical') have[i.id] = 1; });
+  icPastEvents().forEach(function(ev){
+    if(have['ic-' + ev.key]) return;
+    var dec = R.ev[ev.key]; if(dec && (dec.s === 'add' || dec.s === 'skip')) return;
+    var y = ev.date.slice(0, 4), sk = ev.skey || icSeriesKey(ev.cal, ev.title), ps = R.pastSkip, rule = icRule(sk);
+    if((ps['y:' + y] && ps['y:' + y].on) || (ps['s:' + sk + ':' + y] && ps['s:' + sk + ':' + y].on) || (rule && rule.mode === 'skip')) return;
+    ev.skey = sk; out.push(ev);
+  });
+  return out;
+}
+function icPastYears(){
+  var by = {}; icPastWaiting().forEach(function(ev){ var y = ev.date.slice(0, 4); (by[y] || (by[y] = [])).push(ev); });
+  return Object.keys(by).sort().reverse().map(function(y){ return {year:y, events:by[y]}; });
+}
+/* look-alike check for many events at once: one pass over the planner for the whole span */
+function icDupeMap(evs){
+  if(!evs.length) return {};
+  var lo = evs[0].date, hi = evs[0].date; evs.forEach(function(ev){ if(ev.date < lo) lo = ev.date; if(ev.date > hi) hi = ev.date; });
+  return collect(addDays(lo, -1), addDays(hi, 1), false, false);
+}
+function icPastGroups(evs){
+  var map = icDupeMap(evs), groups = {}, order = [];
+  evs.slice().sort(function(a, b){ return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); }).forEach(function(ev){
+    var dup = icDupe(ev, null, map), gk = 'p|' + ev.date.slice(0, 4) + '|' + ev.skey + (dup ? '|d' : '');
+    if(!groups[gk]){ groups[gk] = {gk:gk, sk:ev.skey, year:ev.date.slice(0, 4), title:ev.title, cal:ev.cal, events:[], dupes:[]}; order.push(gk); }
+    groups[gk].events.push(ev); if(dup) groups[gk].dupes.push(dup);
+  });
+  return order.map(function(k){ return groups[k]; });
+}
+function crPastAdd(g, pg){
+  var rule = icRule(g.sk), f = {name:(rule && rule.mode === 'auto' && rule.name) || g.title, page:pg || (rule && rule.mode === 'auto' && rule.page) || icCalPage(g.cal), priority:(rule && rule.priority) || '', past:true};
+  g.events.forEach(function(ev){ icMake(ev, f); });
+}
+function crPastSkip(g){
+  if(g.events.length === 1) icDecide(g.events[0].key, 'skip', g.events[0].date);
+  else icRev().pastSkip['s:' + g.sk + ':' + g.year] = {on:1, updated:Date.now()};
+}
+function crPastSection(){
+  var hist = icLoad().hist, years = icPastYears(), total = years.reduce(function(n, y){ return n + y.events.length; }, 0);
+  if(!hist && !IC_HIST) return '';
+  var opts = function(v){ return IC_PAGES.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
+  var body = !IC_HIST ? '<p class="muted">Your calendar history loads the next time the Planner syncs.</p>'
+    : !total ? '<p class="muted">You’re all caught up on past events.</p>'
+    : years.map(function(y){
+      var open = !!CR_OPEN[y.year], gs = open ? icPastGroups(y.events) : [], nd = gs.filter(function(g){ return g.dupes.length; }).length;
+      return '<div class="cr-year' + (open ? ' open' : '') + '"><button type="button" class="cr-ysum" data-act="cr-ytog" data-y="' + y.year + '" aria-expanded="' + open + '"><b>' + y.year + '</b><span>' + plural(y.events.length, 'event') + '</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        (open ? '<div class="cr-ybody"><div class="btn-row cr-ybtns"><button type="button" class="btn sm primary" data-act="cr-yadd" data-y="' + y.year + '">Add all ' + y.year + (nd ? ' (not duplicates)' : '') + '</button><button type="button" class="btn sm" data-act="cr-yskip" data-y="' + y.year + '">Skip all ' + y.year + '</button></div>' +
+          (nd ? '<p class="cr-ynote">' + plural(nd, 'possible duplicate') + ' to check.</p>' : '') +
+          '<ul class="cr-plist">' + gs.map(function(g){
+            var rule = icRule(g.sk), pg = (rule && rule.mode === 'auto' && rule.page) || icCalPage(g.cal), first = g.events[0], last = g.events[g.events.length - 1], d0 = g.dupes[0];
+            return '<li class="cr-prow' + (d0 ? ' dupe' : '') + '"><div class="cr-pt"><b>' + esc(g.title) + '</b>' + (g.cal ? ' <span class="cr-cal">' + esc(g.cal) + '</span>' : '') + (d0 ? ' <span class="cr-dtag">Possible duplicate</span>' : '') +
+              '<span class="cr-pw">' + (g.events.length > 1 ? g.events.length + ' events · ' + fmtShort(first.date) + ' – ' + fmtShort(last.date) : esc(icWhenText(first))) + '</span>' +
+              (d0 ? '<span class="cr-pd">You already have “' + esc(d0.name) + '” (' + esc(d0.kind) + ') on ' + esc(fmtShort(d0.date)) + '.</span>' : '') + '</div>' +
+              '<div class="cr-pa"><label class="vh" for="crp-' + esc(g.gk.replace(/\W/g, '_')) + '">Page for ' + esc(g.title) + '</label><select class="ctl" id="crp-' + esc(g.gk.replace(/\W/g, '_')) + '">' + opts(pg) + '</select>' +
+              '<button type="button" class="btn sm' + (d0 ? '' : ' primary') + '" data-act="cr-padd" data-gk="' + esc(g.gk) + '">' + (d0 ? 'Add anyway' : 'Add') + '</button><button type="button" class="btn sm' + (d0 ? ' primary' : '') + '" data-act="cr-pskip" data-gk="' + esc(g.gk) + '">Skip</button></div></li>';
+          }).join('') + '</ul></div>' : '') + '</div>';
+    }).join('');
+  return '<section class="card sec cr-past" aria-labelledby="cr-ph"><h2 id="cr-ph">Past events <span class="cr-cnt">' + (IC_HIST ? total : '…') + '</span></h2>' +
+    '<p class="muted">Everything on your calendars since Jan ' + MIN_Y + '. These already happened, so they come in checked off, as a record on your calendars. Adding hundreds makes your planner bigger, so skip repeats you don’t need.</p>' + body + '</section>';
+}
+function crCalsSection(){
+  var cals = icAllCals(); if(!cals.length) return '';
+  return '<section class="card sec cr-cals" aria-labelledby="cr-ch2"><h2 id="cr-ch2">Your calendars</h2><p class="muted">Where each calendar’s events go. Changing one also moves its calendar to-dos that were on the old page.</p><ul>' +
+    cals.map(function(c){ var pg = icCalPage(c), id = 'crc-' + h32(c);
+      return '<li><label for="' + id + '">' + esc(c) + '</label><select class="ctl" id="' + id + '" data-ic-cal="' + esc(c) + '">' + IC_PAGES.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === pg ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></li>'; }).join('') + '</ul></section>';
+}
+function icRev(){ if(!S.icRev || typeof S.icRev !== 'object') S.icRev = {}; ['ev', 'series', 'cals', 'pastSkip', 'flags'].forEach(function(k){ if(!S.icRev[k] || typeof S.icRev[k] !== 'object') S.icRev[k] = {}; }); return S.icRev; }
 function icSeriesKey(cal, title){ return 's' + h32(String(cal || '') + '|' + String(title || '')); }
 function icItemSeries(it){ return it.icSeries || icSeriesKey(it.cal, it.icTitle || it.name); }
 function icRule(sk){ var r = icRev().series[sk]; return r && r.mode !== 'off' ? r : null; }
 function icDecide(key, s, d){ icRev().ev[key] = {s:s, d:d || '', updated:Date.now()}; }
 function icMake(ev, f){
   f = f || {};
-  var it = {id:'ic-' + ev.key, kind:'task', name:f.name || ev.title, date:ev.date, time:ev.time, description:icDesc(ev), notes:f.notes || '', subtasks:[], reminder:'', reminderTime:ev.time || '09:00',
-    created:Date.now(), updated:Date.now(), page:f.page || 'self', priority:f.priority || '', done:false, doneDate:'', src:'ical', icKey:ev.key, icSeries:ev.skey, icTitle:ev.title, cal:ev.cal};
-  S.items.push(it); icDecide(ev.key, 'add', ev.date); return it;
+  var it = {id:'ic-' + ev.key, kind:'task', name:f.name || ev.title, date:ev.date, time:ev.time, description:f.past ? '' : icDesc(ev), notes:f.notes || '', subtasks:[], reminder:'', reminderTime:ev.time || '09:00',
+    created:Date.now(), updated:Date.now(), page:f.page || icCalPage(ev.cal), priority:f.priority || '', done:!!f.past, doneDate:f.past ? ev.date : '', src:'ical', icKey:ev.key, cal:ev.cal};
+  if(!f.past){ it.icSeries = ev.skey; it.icTitle = ev.title; } else if(it.name !== ev.title) it.icTitle = ev.title;
+  if(f.dupeOk) it.icDupeOk = true;
+  S.items.push(it); if(!f.past) icDecide(ev.key, 'add', ev.date); return it;
 }
 function icApply(g){
   var f = g && g.files && g.files[IC_FILE]; if(!f || typeof f.content !== 'string') return 0;
@@ -5413,28 +5610,35 @@ function icApply(g){
   Object.keys(present).forEach(function(k){ if(!R.ev[k]){ icDecide(k, 'add'); changed++; } });
   Object.keys(st.blocked || {}).forEach(function(k){ if(!R.ev[k]){ icDecide(k, 'skip', st.blocked[k]); changed++; } });
   delete st.blocked; delete st.known;
-  feed.events.forEach(function(ev){
-    if(ev.date < t || present[ev.key] || getItem('ic-' + ev.key)) return;
-    var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone') return;
-    var rule = icRule(ev.skey);
-    if(rule && rule.mode === 'auto'){ icMake(ev, rule); changed++; }
-    else if(rule && rule.mode === 'skip'){ icDecide(ev.key, 'skip', ev.date); changed++; }
-  });
-  /* gone from Calendar: take it off too (only upcoming ones the calendar feed covers, and never ones you checked off) */
+  /* gone from Calendar: take it off too (first, so a moved event isn't mistaken for a duplicate of its old time; only today on through the days the feed covers, and never ones you checked off) */
   var lim = addDays(feed.day, IC_WIN), n0 = S.items.length;
   S.items = S.items.filter(function(i){
-    var gone = i.src === 'ical' && i.icKey && !i.done && i.date > feed.day && i.date <= lim && !inFeed[i.icKey];
+    var gone = i.src === 'ical' && i.icKey && !i.done && i.date >= feed.day && i.date <= lim && !inFeed[i.icKey];
     if(gone) icDecide(i.icKey, 'gone', i.date);
     return !gone;
   });
   changed += n0 - S.items.length;
-  /* a skip or "gone" for an event that is no longer upcoming can be forgotten */
-  var old = addDays(t, -60); Object.keys(R.ev).forEach(function(k){ var x = R.ev[k]; if(x.d && x.d < old){ delete R.ev[k]; } });
+  feed.events.forEach(function(ev){
+    if(ev.date < t || present[ev.key] || getItem('ic-' + ev.key)) return;
+    var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone') return;
+    var rule = icRule(ev.skey);
+    if(rule && rule.mode === 'auto'){ if(!rule.dupeOk && icDupe(ev)){ icDecide(ev.key, 'dupe', ev.date); changed++; } else { icMake(ev, rule); changed++; } }
+    else if(rule && rule.mode === 'skip'){ icDecide(ev.key, 'skip', ev.date); changed++; }
+  });
+  /* calendar to-dos you haven't touched that look like something already in your planner go back to review */
+  var byKey = {}; feed.events.forEach(function(ev){ byKey[ev.key] = ev; });
+  var swept = S.items.filter(function(i){ var ev = byKey[i.icKey];
+    return i.src === 'ical' && ev && !i.done && !i.icDupeOk && i.date >= t && (+i.updated || 0) <= (+i.created || 0) + 2000 && icDupe(ev, i.id); });
+  if(swept.length){ var gone2 = {}; swept.forEach(function(i){ gone2[i.id] = 1; icDecide(i.icKey, 'dupe', i.date); }); S.items = S.items.filter(function(i){ return !gone2[i.id]; }); changed += swept.length; }
+  /* after the look-alike check, so moving a page doesn't count as you editing it */
+  changed += icRetag();
+  /* only "gone" notes can be forgotten once they're old: skips and adds are kept so past events never come back for review */
+  var old = addDays(t, -60); Object.keys(R.ev).forEach(function(k){ var x = R.ev[k]; if(x.s === 'gone' && x.d && x.d < old){ delete R.ev[k]; } });
   var cals = {}; feed.events.forEach(function(ev){ if(ev.cal) cals[ev.cal] = 1; });
   var fresh = st.at !== feed.at;
   st.at = feed.at; st.day = feed.day; st.cals = Object.keys(cals);
-  st.events = feed.events.filter(function(ev){ return ev.date >= t; });
-  st.n = st.events.length;
+  st.events = feed.events.filter(function(ev){ return ev.date >= IC_MIN; });
+  st.n = feed.events.filter(function(ev){ return ev.date >= t; }).length; st.hist = feed.hist || null;
   icStore(st);
   if(changed) save();
   return changed || (fresh ? -1 : 0);
@@ -5442,13 +5646,18 @@ function icApply(g){
 /* events still waiting for you, grouped by repeating event (same calendar and title) */
 function icPending(){
   if(JOURNAL) return [];
-  var st = icLoad(), R = icRev(), t = today(), groups = {}, order = [];
+  var st = icLoad(), R = icRev(), t = today(), groups = {}, order = [], seen = [];
   (st.events || []).slice().sort(function(a, b){ return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); }).forEach(function(ev){
     if(ev.date < t || getItem('ic-' + ev.key)) return;
-    var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone') return;
-    var sk = ev.skey || icSeriesKey(ev.cal, ev.title), rule = icRule(sk); if(rule) return;
-    if(!groups[sk]){ groups[sk] = {sk:sk, title:ev.title, cal:ev.cal, events:[]}; order.push(sk); }
-    groups[sk].events.push(ev);
+    var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone' && dec.s !== 'dupe') return;
+    var sk = ev.skey || icSeriesKey(ev.cal, ev.title), rule = icRule(sk), dup = icDupe(ev);
+    if(!dup) seen.some(function(o){ if(o.date === ev.date && o.cal !== ev.cal && icSimilar(o.title, ev.title)){ dup = {name:o.title, kind:'calendar event from ' + (o.cal || 'another calendar'), date:o.date}; return true; } return false; });
+    seen.push(ev);
+    if(rule && !(dup || (dec && dec.s === 'dupe'))) return;
+    if(rule && rule.mode === 'skip') return;
+    var gk = sk + (dup ? '|d' : '');
+    if(!groups[gk]){ groups[gk] = {sk:sk, gk:gk, title:ev.title, cal:ev.cal, events:[], dupes:[]}; order.push(gk); }
+    groups[gk].events.push(ev); if(dup) groups[gk].dupes.push(dup);
   });
   return order.map(function(k){ return groups[k]; });
 }
@@ -5458,40 +5667,44 @@ function crPage(){
   var groups = icPending(), st = icLoad(), R = icRev(), n = groups.reduce(function(a, g){ return a + g.events.length; }, 0);
   var head = '<header class="page-head cr-head"><p class="eyebrow">From your iPhone Calendar</p><h1>Calendar <span class="hl">Review</span></h1>' +
     '<p class="sub">New events wait here until you add them. Set up a repeating event once, and its future repeats follow the same way without coming back here.</p></header>';
-  var top = groups.length ? '<div class="cr-top"><p><b>' + plural(n, 'event') + '</b> to review' + (groups.length !== n ? ' in ' + plural(groups.length, 'group') : '') + '.</p>' +
-      '<button type="button" class="btn sm" data-act="cr-all">Add all as they are</button></div>'
+  var nd = groups.filter(function(g){ return g.dupes.length; }).length;
+  var top = groups.length ? '<div class="cr-top"><p><b>' + plural(n, 'event') + '</b> to review' + (groups.length !== n ? ' in ' + plural(groups.length, 'group') : '') + '.' + (nd ? ' ' + plural(nd, 'possible duplicate') + ' to check.' : '') + '</p>' +
+      (groups.length > nd ? '<button type="button" class="btn sm" data-act="cr-all">Add all as they are' + (nd ? ' (not duplicates)' : '') + '</button>' : '') + '</div>'
     : '<section class="card sec cr-empty"><h2>You’re all caught up</h2><p class="muted">' + (st.at ? 'Last calendar update: ' + esc(icWhenLabel(st.at)) + '. New events show up here after the next hourly check.' : 'Once your calendar is connected (Backup → iPhone Calendar), new events show up here.') + '</p></section>';
   var cards = groups.map(function(g){
     var many = g.events.length > 1, first = g.events[0];
     var when = many ? '<p class="cr-when"><b>' + g.events.length + ' upcoming</b>: ' + g.events.slice(0, 6).map(function(ev){ return fmtShort(ev.date); }).join(', ') + (g.events.length > 6 ? ', …' : '') + (first.all ? ' · All day' : ' · ' + fmtTime(first.time)) + '</p>'
       : '<p class="cr-when">' + esc(icWhenText(first)) + '</p>';
     var opts = function(list, v){ return list.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
-    var fid = 'cr-' + g.sk;
-    return '<section class="card sec cr-card" aria-labelledby="' + fid + '-h"><div class="cr-ch">' + (g.cal ? '<span class="cr-cal">' + esc(g.cal) + '</span>' : '') + (many ? '<span class="cr-rep">Repeats</span>' : '') +
-      '<h2 class="cr-t" id="' + fid + '-h">' + esc(g.title) + '</h2>' + when + '</div>' +
-      '<form class="cr-form" data-form="cr-add" data-kind="' + esc(g.sk) + '" data-sk="' + esc(g.sk) + '">' +
+    var fid = 'cr-' + g.gk.replace(/\W/g, '_'), d0 = g.dupes[0];
+    var dnote = d0 ? '<p class="cr-dupe"><b>Possible duplicate.</b> You already have \u201c' + esc(d0.name) + '\u201d (' + esc(d0.kind) + ') on ' + esc(fmtShort(d0.date)) + (g.dupes.length > 1 ? ' and ' + plural(g.dupes.length - 1, 'other day') : '') + '.</p>' : '';
+    return '<section class="card sec cr-card" aria-labelledby="' + fid + '-h"><div class="cr-ch">' + (g.cal ? '<span class="cr-cal">' + esc(g.cal) + '</span>' : '') + (many ? '<span class="cr-rep">Repeats</span>' : '') + (d0 ? '<span class="cr-dtag">Possible duplicate</span>' : '') +
+      '<h2 class="cr-t" id="' + fid + '-h">' + esc(g.title) + '</h2>' + when + dnote + '</div>' +
+      '<form class="cr-form' + (d0 ? ' cr-isdupe' : '') + '" data-form="cr-add" data-kind="' + esc(g.gk) + '" data-sk="' + esc(g.gk) + '">' +
         '<div class="cr-grid"><label class="af cr-name"><span>Name</span><input class="ctl" name="name" value="' + esc(g.title) + '" autocomplete="off"></label>' +
-        '<label class="af"><span>Page</span><select class="ctl" name="page">' + opts(TASK_PAGES, 'self') + '</select></label>' +
+        '<label class="af"><span>Page</span><select class="ctl" name="page">' + opts(IC_PAGES, (icRule(g.sk) && icRule(g.sk).mode === 'auto' && icRule(g.sk).page) || icCalPage(g.cal)) + '</select></label>' +
         '<label class="af"><span>Priority</span><select class="ctl" name="priority">' + opts([['', 'None']].concat(PRIORITY.slice(1)), '') + '</select></label></div>' +
         '<label class="af"><span>Notes</span><textarea class="ctl cr-notes" name="notes" rows="2" placeholder="Anything to remember for this' + (many ? ' every time' : '') + '"></textarea></label>' +
         '<label class="cr-rem"><input type="checkbox" class="chk" name="remember" checked> Do the same for future “' + esc(g.title) + '” events</label>' +
-        '<div class="btn-row"><button type="submit" class="btn primary">' + (many ? 'Add all ' + g.events.length : 'Add to planner') + '</button><button type="button" class="btn" data-act="cr-skip" data-sk="' + esc(g.sk) + '">' + (many ? 'Skip all ' + g.events.length : 'Skip') + '</button></div>' +
+        (d0 ? '<div class="btn-row"><button type="button" class="btn primary" data-act="cr-skip" data-sk="' + esc(g.gk) + '">Skip, it\u2019s a duplicate</button><button type="submit" class="btn">Add anyway' + (many ? ' (' + g.events.length + ')' : '') + '</button></div>'
+          : '<div class="btn-row"><button type="submit" class="btn primary">' + (many ? 'Add all ' + g.events.length : 'Add to planner') + '</button><button type="button" class="btn" data-act="cr-skip" data-sk="' + esc(g.gk) + '">' + (many ? 'Skip all ' + g.events.length : 'Skip') + '</button></div>') +
       '</form></section>';
   }).join('');
-  var rules = Object.keys(R.series).map(function(k){ return [k, R.series[k]]; }).filter(function(x){ return x[1].mode !== 'off'; })
+  var rules = Object.keys(R.series).map(function(k){ return [k, R.series[k]]; }).filter(function(x){ return x[1] && x[1].mode && x[1].mode !== 'off'; })
     .sort(function(a, b){ return a[1].title.localeCompare(b[1].title); });
-  var pageName = function(id){ var m = TASK_PAGES.filter(function(p){ return p[0] === id; })[0]; return m ? m[1] : 'Self-Care | Personal'; };
+  var pageName = icPageName;
   var remembered = rules.length ? '<section class="card sec cr-rules" aria-labelledby="cr-rh"><h2 id="cr-rh">Remembered events <span class="cr-cnt">' + rules.length + '</span></h2>' +
     '<p class="muted">These skip the review. Forget one to review its next repeat again.</p><ul>' + rules.map(function(x){
       var r = x[1];
       return '<li><span class="cr-rl"><b>' + esc(r.name || r.title) + '</b>' + (r.cal ? ' <i>' + esc(r.cal) + '</i>' : '') + '<span class="cr-rm">' + (r.mode === 'skip' ? 'Always skipped' : 'Added to ' + esc(pageName(r.page)) + (r.priority ? ' · ' + esc(r.priority) + ' priority' : '')) + '</span></span>' +
         '<button type="button" class="btn sm" data-act="cr-forget" data-sk="' + esc(x[0]) + '">Forget</button></li>'; }).join('') + '</ul></section>' : '';
-  return head + top + cards + remembered;
+  return head + top + cards + crPastSection() + crCalsSection() + remembered;
 }
-function crGroup(sk){ return icPending().filter(function(g){ return g.sk === sk; })[0]; }
+function crGroup(gk){ return icPending().filter(function(g){ return g.gk === gk; })[0]; }
 function crAdd(g, f, remember){
+  if(g.dupes.length) f.dupeOk = true;
   g.events.forEach(function(ev){ ev.skey = g.sk; icMake(ev, f); });
-  if(remember) icRev().series[g.sk] = {mode:'auto', title:g.title, cal:g.cal, name:f.name && f.name !== g.title ? f.name : '', page:f.page || 'self', priority:f.priority || '', notes:f.notes || '', updated:Date.now()};
+  if(remember) icRev().series[g.sk] = {mode:'auto', title:g.title, cal:g.cal, name:f.name && f.name !== g.title ? f.name : '', page:f.page || 'self', priority:f.priority || '', notes:f.notes || '', dupeOk:!!g.dupes.length, updated:Date.now()};
 }
 function crSkip(g, remember){
   g.events.forEach(function(ev){ icDecide(ev.key, 'skip', ev.date); });
@@ -5518,7 +5731,7 @@ function icSection(){
   var cp = function(v, label){ return '<button type="button" class="btn sm ic-cp" data-act="ic-copy" data-v="' + v + '">' + label + '</button>'; };
   return '<section class="d-sec sy-sec ic-sec' + (on ? ' on' : '') + '"><h3>iPhone Calendar' + (on ? ' <span class="sy-badge">On</span>' : '') + '</h3>' +
     '<p class="sy-status"><span class="sy-dot' + (on ? '' : ' sy-offline') + '"></span><span>' + status + '</span></p>' +
-    '<p>New Calendar events wait on <b>Calendar Review</b> until you add them as to-dos. Repeating events you set up once are added for you after that. GitHub checks your calendar every hour, so moved or deleted events update here within about an hour.</p>' + (icPendingCount() ? '<p><a class="btn sm primary" href="#calrev" data-act="close">Review ' + plural(icPendingCount(), 'new event') + '</a></p>' : '') +
+    '<p>New Calendar events wait on <b>Calendar Review</b> until you add them as to-dos. Repeating events you set up once are added for you after that. GitHub checks your calendar every 30 minutes, so changes show up here within about half an hour. Past events back to Jan ' + MIN_Y + ' wait there too.</p>' + (icPendingCount() ? '<p><a class="btn sm primary" href="#calrev" data-act="close">Review ' + plural(icPendingCount(), 'new event') + '</a></p>' : '') +
     '<details class="ic-how"' + (on ? '' : ' open') + '><summary>How to set it up</summary>' +
     '<p class="hint">Do this once. Use Safari for the GitHub steps, not the GitHub app (the app can’t add files or secrets).</p>' +
     '<div class="ic-cps">' + cp('yml', 'Copy workflow file') + cp('token', 'Copy GitHub key') + cp('id', 'Copy sync ID') + '</div>' +
@@ -5529,7 +5742,7 @@ function icSection(){
       '<li><b>Add the workflow file.</b> In the new repo, tap <b>creating a new file</b> (or <b>Add file</b> → <b>Create new file</b>). For the name, type <code>.github/workflows/calendar.yml</code>. Tap <b>Copy workflow file</b> here, paste it in, then tap <b>Commit changes</b>.</li>' +
       '<li><b>Add three secrets.</b> In the repo, open <b>Settings</b> (on a phone it may be under <b>⋯</b>) → <b>Secrets and variables</b> → <b>Actions</b> → <b>New repository secret</b>. Add each one with the exact name:' +
         '<ul class="ic-sec-list"><li><code>CALENDAR_LINKS</code>: your calendar link (for more than one, one per line)</li><li><code>GIST_TOKEN</code>: tap <b>Copy GitHub key</b> here</li><li><code>GIST_ID</code>: tap <b>Copy sync ID</b> here</li></ul></li>' +
-      '<li><b>Run it once.</b> Open the <b>Actions</b> tab, tap <b>Calendar sync</b>, then <b>Run workflow</b>. When it shows a green check, tap <b>Sync now</b> here. From then on it runs every hour by itself.</li>' +
+      '<li><b>Run it once.</b> Open the <b>Actions</b> tab, tap <b>Calendar sync</b>, then <b>Run workflow</b>. When it shows a green check, tap <b>Sync now</b> here. From then on it runs every 30 minutes by itself.</li>' +
     '</ol><p class="hint">Anyone who has a calendar’s public link could view that calendar, so keep the link to yourself. Only each event’s title, time and calendar name come into your sync. Your planner entries stay locked with your passphrase.</p></details></section>';
 }
 function icCopy(v, btn){
@@ -5576,6 +5789,7 @@ async function syncNow(){
       if(icn > 0){ render(); if(syChanged(syPayload(S), SYS.base)) await syWrite(syPayload(S)); }
       else if(icn < 0 || icPendingCount() !== pc0) render();
       if(icn && D.mode === 'settings') drawSettings();
+      try { if(await icHistSync(icLoad().hist)){ renderNav(); if(cur === 'calrev') render(); } } catch(err){}
     }
     SYS.last = Date.now(); SYS.err = ''; sySave(); syState('ok');
   } catch(e){
@@ -5798,7 +6012,8 @@ if(/^https?:$/.test(location.protocol)){
   if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 }
 
-window.__planner = {get state(){ return S; }, render:render, icParse:icParse, isOverdue:isOverdue, setField:setField, flush:flush, sky:sky, moonLon:moonLon, sunLon:sunLon, parseContent:parseContent, refreshWeather:refreshWeather, wx:function(){ return WX; }};
+setTimeout(function(){ if(!JOURNAL) icIdb('get', 'hist').then(function(h){ if(h && h.events && !IC_HIST){ IC_HIST = h; renderNav(); if(cur === 'calrev') render(); } }); }, 0);
+window.__planner = {get state(){ return S; }, render:render, icParse:icParse, isOverdue:isOverdue, setField:setField, icSeriesKey:icSeriesKey, get icHist(){ return IC_HIST; }, removeItem:removeItem, icPastWaiting:icPastWaiting, icCalPage:icCalPage, flush:flush, sky:sky, moonLon:moonLon, sunLon:sunLon, parseContent:parseContent, refreshWeather:refreshWeather, wx:function(){ return WX; }};
 /* =====================================================================
    DATING JOURNAL
    Built on the planner's own code, so entries, profiles and sync are the
