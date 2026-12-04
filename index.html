@@ -902,6 +902,26 @@ main.sw-r{animation:swInR .24s ease-out}
 .cr-pa .ctl{width:auto;max-width:170px;font-size:14px;min-height:36px}
 .cr-dz{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;align-items:end}
 .cr-dz .cr-dmark{margin:0 0 10px}
+.cr-cm{margin-bottom:10px}
+.cr-people{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cr-pchip{position:relative;display:inline-flex}
+.cr-pchip input{position:absolute;opacity:0;width:1px;height:1px}
+.cr-pchip span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer}
+.cr-pchip input:checked + span{background:var(--community-bg);border-color:var(--community-mid);color:var(--community-fg)}
+.cr-pchip input:checked + span::before{content:'\2713';margin-right:6px;font-weight:800}
+.cr-pchip input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.cr-hint{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.cr-ctype{max-width:260px;margin-top:10px}
+.cr-people,.cr-hint{text-transform:none;letter-spacing:0}
+.cr-pchip span{color:var(--ink);font-weight:600}
+.cr-hint{font-weight:500}
+.cr-ppids{position:relative}
+.cr-ppids summary{list-style:none;cursor:pointer;display:flex;align-items:center;max-width:170px;min-height:36px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:26px;position:relative}
+.cr-ppids summary::-webkit-details-marker{display:none}
+.cr-ppids summary::after{content:'';position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+.cr-ppop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:190px;max-height:260px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.14);padding:6px}
+.cr-pp{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.cr-pp:hover{background:var(--community-bg)}
 .cr-pa .cr-ppid{max-width:150px}
 .cr-cals ul{list-style:none;margin:8px 0 0;padding:0}
 .cr-cals li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -1108,6 +1128,22 @@ main.sw-r{animation:swInR .24s ease-out}
 .ci-follow{margin:4px 0 0}
 .dz-entsec h3 span{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
 .dz-elist{list-style:none;margin:0;padding:0}
+.cm-needs{border-left:5px solid var(--community-mid)}
+.cmn-hint{margin:0 0 6px}
+.cmn-list{list-style:none;margin:0;padding:0}
+.cmn-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px}
+.cmn-row+.cmn-row{border-top:1px solid var(--line)}
+.cmn-row > :first-child{align-self:start;margin-top:2px}
+.cmn-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cmn-t b{font-size:15px}
+.cmn-ev{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmn-m{font-size:12.5px;color:var(--muted)}
+.cmn-tag{align-self:flex-start;margin-top:4px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--community-bg);color:var(--community-fg)}
+.cmn-tag.ask{background:var(--warn-bg);color:var(--warn-fg)}
+.cmn-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cmn-more{margin-top:8px}
+.cmn-inl{color:var(--community-fg);font-weight:700}
+@media (max-width:640px){ .cmn-row{grid-template-columns:auto minmax(0,1fr)} .cmn-b{grid-column:1 / -1;justify-content:flex-start;padding-left:0} }
 .dz-elist li+li{border-top:1px solid var(--line)}
 .dz-erow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:9px 2px;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;border-radius:8px}
 .dz-erow:hover .dz-et{text-decoration:underline;text-underline-offset:2px}
@@ -1819,6 +1855,24 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2
   .tp-div{padding:12px 14px 8px}
 }
 
+/* waiting on your details */
+.jc-needs{border-left:5px solid var(--stripe)}
+.jnd-hint{margin:-4px 0 6px}
+.jnd-list{list-style:none;margin:0;padding:0}
+.jnd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}
+.jnd-row+.jnd-row{border-top:1px solid var(--line)}
+.jnd-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.jnd-t b{font-size:15.5px}
+.jnd-m{font-size:13px;color:var(--muted)}
+.jnd-tags{margin-top:3px}
+.jnd-tags .jcp{margin-bottom:4px}
+.jnd-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.jnd-more{margin-top:8px}
+.j-ndp{display:flex;gap:6px;flex-wrap:wrap}
+.j-ndbtn{display:inline-flex;align-items:center;gap:7px}
+.j-nddot{width:10px;height:10px;border-radius:50%;background:var(--pc,var(--dating-mid));flex:0 0 auto}
+@media (max-width:640px){ .jnd-row{grid-template-columns:1fr} .jnd-b{justify-content:flex-start} }
+
 </style>
 </head>
 <body class="journal">
@@ -2139,7 +2193,7 @@ function icRevNorm(b){
   Object.keys(obj(b.ev)).forEach(function(k){ var x = b.ev[k]; if(!x || typeof x !== 'object' || !/^(add|skip|gone|dupe)$/.test(x.s)) return;
     out.ev[k] = {s:x.s, d:validISO(x.d) ? x.d : '', updated:+x.updated || 0}; });
   Object.keys(obj(b.series)).forEach(function(k){ var x = b.series[k]; if(!x || typeof x !== 'object') return;
-    out.series[k] = {mode:/^(auto|skip)$/.test(x.mode) ? x.mode : 'off', title:String(x.title || ''), cal:String(x.cal || ''), name:String(x.name || ''), page:/^(self|general|content|work|bills|community|travel|dating)$/.test(x.page) ? x.page : 'self', job:x.job === 'puffco' ? 'puffco' : '', pid:String(x.pid || ''), dtype:DZ_TYPES.indexOf(x.dtype) >= 0 ? x.dtype : '', dmark:x.dmark === 0 ? 0 : 1,
+    out.series[k] = {mode:/^(auto|skip)$/.test(x.mode) ? x.mode : 'off', title:String(x.title || ''), cal:String(x.cal || ''), name:String(x.name || ''), page:/^(self|general|content|work|bills|community|travel|dating)$/.test(x.page) ? x.page : 'self', job:x.job === 'puffco' ? 'puffco' : '', pids:Array.isArray(x.pids) ? x.pids.map(String) : [], ctype:CI_TYPES.indexOf(x.ctype) >= 0 ? x.ctype : '', pid:String(x.pid || ''), dtype:DZ_TYPES.indexOf(x.dtype) >= 0 ? x.dtype : '', dmark:x.dmark === 0 ? 0 : 1,
       priority:/^(Low|Medium|High)$/.test(x.priority) ? x.priority : '', notes:String(x.notes || ''), dupeOk:!!x.dupeOk, updated:+x.updated || 0}; });
   return out;
 }
@@ -2279,7 +2333,7 @@ function ciDoneList(pid, upTo){ return ciFor(pid).filter(function(i){ return i.d
 function ciPending(pid){ return ciFor(pid).filter(function(i){ return !i.done; }).sort(byDate); }
 function lastLog(p){ var d = ciDoneList(p.id, today()); return d.length ? d[d.length - 1] : null; }
 function cmRhyDue(p){ var l = lastLog(p); return l ? addDays(l.date, cmRhythm(p)) : today(); }
-function nextDue(p){ var pe = ciPending(p.id); return pe.length ? pe[0].date : cmRhyDue(p); }
+function nextDue(p){ var t = today(), pe = ciPending(p.id).filter(function(c){ return !(c.src === 'ical' && c.date < t); }); return pe.length ? pe[0].date : cmRhyDue(p); } /* a calendar check-in whose day passed waits in Check-ins to finish instead of making them overdue */
 function cmLastSeen(p){
   var t = today(), best = validISO(p.lastSeen) && p.lastSeen <= t ? p.lastSeen : '';
   ciDoneList(p.id, t).forEach(function(c){ if((c.types || []).some(function(x){ return x === 'In-Person' || x === 'Visit'; }) && c.date > best) best = c.date; });
@@ -4039,7 +4093,7 @@ function pageHTML(id){
     case 'work': return head + summaryHTML('work') + todoSection('work') + trackerSection('project') + taskBoard('work');
     case 'expenses': return head + finBar() + summaryHTML('expenses') + billsSection() + incomeSection() + expenseSection() + debtSection() +
       (S.items.some(function(i){ return i.kind === 'task' && i.page === 'bills'; }) ? todoSection('bills') : '') + taskBoard('expenses');
-    case 'community': return head + summaryHTML('community') + todoSection('community') + peopleSection() + cmGroupsHTML() + taskBoard('community');
+    case 'community': return head + summaryHTML('community') + cmNeedsHTML() + todoSection('community') + peopleSection() + cmGroupsHTML() + taskBoard('community');
     case 'dating':
       var dzHidden = isClosed('dating');
       var dzHead = '<header class="page-head dz-head"><div class="dz-headrow"><div><p class="eyebrow">' + (idx ? pad(idx) + ' · ' : '') + esc(p.label) + '</p><h1>' + p.h1 + '</h1></div><div class="dz-headbtns"><a class="btn sm dzj-open" href="' + esc(dzjUrl()) + '" target="_blank" rel="noopener noreferrer">Open Sugar Plum ↗</a>' + pvBtn('dating', 'everything on the Dating page') + '</div></div>' +
@@ -4407,12 +4461,36 @@ function cmSwatches(p){
   return '<div class="dz-swatches" role="group" aria-label="Icon color">' + DZ_COLORS.map(function(c){ return '<button type="button" class="dz-sw" data-act="cm-color" data-v="' + c[0] + '" aria-pressed="' + ((p.color || '') === c[0]) + '"><span class="sw" style="background:' + (c[0] || 'var(--community-mid)') + '"></span>' + c[1] + '</button>'; }).join('') +
     '<label class="dz-sw custom' + (p.color && !DZ_COLORS.some(function(c){ return c[0] === p.color; }) ? ' on' : '') + '"><input type="color" data-df="color" value="' + (p.color || '#D2646C') + '" aria-label="Pick any color"><span>Custom</span></label></div>';
 }
+/* check-ins that came from your calendar and still need how it went */
+function ciNeeds(c, t){ return c.kind === 'checkin' && c.src === 'ical' && validISO(c.date) && c.date <= (t || today()) && !c.detOk && cmPerson(c.pid) && (!c.done || (!(c.moods || []).length && !String(c.notes || '').trim())); }
+function cmNeedList(){ var t = today(); return S.items.filter(function(c){ return ciNeeds(c, t); }).sort(function(a, b){ return b.date.localeCompare(a.date) || ciName(a).localeCompare(ciName(b)); }); }
+var CM_NALL = false;
+function cmNeedsHTML(){
+  var list = cmNeedList(), t = today(); if(!list.length) return '';
+  var shown = CM_NALL ? list : list.slice(0, 6);
+  return '<section class="card sec cm-needs" id="cm-needs"><div class="sec-head">' + secTitle(catIcon('community'), 'From your calendar', 'Check-ins to finish') + '<div class="sec-meta"><span><b>' + list.length + '</b> waiting</span></div></div>' +
+    '<p class="hint cmn-hint">These came in from your calendar. Add how it went, their mood and what’s new, whenever you have a minute. Tap <b>All set</b> if there’s nothing to add.</p>' +
+    '<ul class="cmn-list">' + shown.map(function(c){
+      var q = cmPerson(c.pid), meta = [DOW[dowOf(c.date)].slice(0, 3) + ', ' + fmtShort(c.date) + jYearOf(c.date, t)];
+      if(c.time) meta.push(fmtTime(c.time));
+      if((c.types || []).length) meta.push(esc(c.types.join(', ')));
+      var tag = !c.done ? '<span class="cmn-tag ask">Did it happen?</span>' : '<span class="cmn-tag">No notes yet</span>';
+      return '<li class="cmn-row"' + dzPStyle(q) + '>' + itemIcon(q, 'sm') +
+        '<div class="cmn-t"><b>' + esc(q.name || 'Someone') + '</b>' + (c.description ? '<span class="cmn-ev">' + esc(c.description) + '</span>' : '') + '<span class="cmn-m">' + meta.join(' · ') + '</span>' + tag + '</div>' +
+        '<div class="cmn-b">' + (!c.done ? '<button type="button" class="btn sm primary" data-act="cm-nlog" data-id="' + esc(c.id) + '">Log it</button>' : '') +
+          '<button type="button" class="btn sm' + (c.done ? ' primary' : '') + '" data-act="open" data-id="' + esc(c.id) + '">Add details</button>' +
+          (c.done ? '<button type="button" class="btn sm" data-act="cm-nok" data-id="' + esc(c.id) + '">All set</button>' : '') + '</div></li>';
+    }).join('') + '</ul>' +
+    (list.length > 6 ? '<button type="button" class="btn sm cmn-more" data-act="cm-nall">' + (CM_NALL ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '') + '</section>';
+}
+function jYearOf(d, t){ return parse(d).y !== parse(t || today()).y ? ', ' + parse(d).y : ''; }
 function cmCiRow(c, t){
   var meta = [];
   if(c.time) meta.push(fmtTime(c.time));
   if(ciMoodEm(c.moods)) meta.push(ciMoodEm(c.moods));
   if(c.notes) meta.push(esc(c.notes.length > 70 ? c.notes.slice(0, 68).replace(/\s+\S*$/, '') + '…' : c.notes));
-  if(!c.done) meta.unshift(c.date < t ? '<span class="dz-warn">Overdue</span>' : 'Planned');
+  if(!c.done) meta.unshift(c.date < t ? (c.src === 'ical' ? '<span class="dz-warn">Did it happen? Log it</span>' : '<span class="dz-warn">Overdue</span>') : 'Planned');
+  else if(ciNeeds(c, t)) meta.push('<span class="cmn-inl">Add how it went</span>');
   if(c.fromId) meta.push('Follow-up');
   return '<li><button type="button" class="dz-erow" data-act="open" data-id="' + esc(c.id) + '">' + itemIcon(c, 'sm') +
     '<span class="dz-eb"><span class="dz-et">' + esc((c.types || []).length ? c.types.join(', ') : c.done ? 'Check-in' : 'Check-in planned') + '</span>' + (meta.length ? '<span class="dz-em">' + meta.join(' · ') + '</span>' : '') + '</span>' +
@@ -4749,18 +4827,21 @@ document.addEventListener('click', function(e){
       break;
     case 'cr-skip':
       var sg = crGroup(t.getAttribute('data-sk')), sf = t.closest('form'); if(sg){ crSkip(sg, !!(sf && sf.elements.remember && sf.elements.remember.checked)); save(); } render(); break;
-    case 'cr-all': icPending().forEach(function(g){ if(!g.dupes.length){ var apg = icCalPage(g.cal), apid = apg === 'dating' ? icProfileGuess(g.title) : ''; if(apid && g.events.some(function(ev){ return icDzDupe(ev, apid); })) return; crAdd(g, {name:g.title, page:apg, pid:apid, dtype:'In-Person', dmark:true}, true); } }); save(); render(); break;
+    case 'cr-all': icPending().forEach(function(g){ if(!g.dupes.length){ var apg = icCalPage(g.cal), apid = apg === 'dating' ? icProfileGuess(g.title) : '', apids = apg === 'community' ? icCmGuess(g.title) : []; if(apid && g.events.some(function(ev){ return icDzDupe(ev, apid); })) return; if(apids.length && g.events.some(function(ev){ return icCmDupe(ev, apids); })) return; crAdd(g, {name:g.title, page:apg, pid:apid, dtype:'In-Person', dmark:true, pids:apids, ctype:'In-Person'}, true); } }); save(); render(); break;
     case 'cr-ytog': e.preventDefault(); var ty = t.getAttribute('data-y'); CR_OPEN[ty] = !CR_OPEN[ty]; render(); var yb = document.querySelector('.cr-ysum[data-y="' + ty + '"]'); if(yb) try { yb.focus({preventScroll:true}); } catch(err){} break;
-    case 'cr-yadd': var ya = t.getAttribute('data-y'); icPastGroups(icPastWaiting().filter(function(ev){ return ev.date.slice(0, 4) === ya; })).forEach(function(g){ if(g.dupes.length) return; var gpg = icCalPage(g.cal), gpid = gpg === 'dating' ? ((icRule(g.sk) && icRule(g.sk).pid) || icProfileGuess(g.title)) : ''; if(gpid && g.events.some(function(ev){ return icDzDupe(ev, gpid); })) return; crPastAdd(g, '', gpid); }); save(); render(); break;
+    case 'cr-yadd': var ya = t.getAttribute('data-y'); icPastGroups(icPastWaiting().filter(function(ev){ return ev.date.slice(0, 4) === ya; })).forEach(function(g){ if(g.dupes.length) return; var gpg = icCalPage(g.cal), gpid = gpg === 'dating' ? ((icRule(g.sk) && icRule(g.sk).pid) || icProfileGuess(g.title)) : '', gpids = gpg === 'community' ? icCmGuess(g.title) : null; if(gpid && g.events.some(function(ev){ return icDzDupe(ev, gpid); })) return; if(gpids && gpids.length && g.events.some(function(ev){ return icCmDupe(ev, gpids); })) return; crPastAdd(g, '', gpid, gpids); }); save(); render(); break;
     case 'cr-yskip': icRev().pastSkip['y:' + t.getAttribute('data-y')] = {on:1, updated:Date.now()}; save(); render(); break;
     case 'cr-padd': case 'cr-pskip':
       var pk = t.getAttribute('data-gk'), py = pk.split('|')[1], pgrp = icPastGroups(icPastWaiting().filter(function(ev){ return ev.date.slice(0, 4) === py; })).filter(function(g){ return g.gk === pk; })[0];
-      if(pgrp){ if(act === 'cr-padd'){ var pli = t.closest('li'), psel = pli && pli.querySelector('.cr-ppage'), ppid = pli && pli.querySelector('.cr-ppid'); crPastAdd(pgrp, psel ? psel.value : '', ppid ? ppid.value : ''); } else crPastSkip(pgrp); save(); }
+      if(pgrp){ if(act === 'cr-padd'){ var pli = t.closest('li'), psel = pli && pli.querySelector('.cr-ppage'), ppid = pli && pli.querySelector('.cr-ppid'), ppm = pli && pli.querySelector('.cr-ppids'); crPastAdd(pgrp, psel ? psel.value : '', ppid ? ppid.value : '', ppm ? Array.prototype.map.call(ppm.querySelectorAll('input:checked'), function(o){ return o.value; }) : null); } else crPastSkip(pgrp); save(); }
       render(); break;
     case 'cr-forget': var fr = icRev().series[t.getAttribute('data-sk')]; if(fr){ fr.mode = 'off'; fr.updated = Date.now(); save(); } render(); break;
     case 'd-back': if(D.from) { D = {mode:'day', date:D.from}; drawDay(); } break;
     case 'd-backcp': if(D.fromCP && cmPerson(D.fromCP)) { D = {mode:'item', id:D.fromCP, from:null}; drawItem(); var cls = dr.querySelector('.cm-cisec'); if(cls) try { cls.scrollIntoView({block:'start'}); } catch(err){} } break;
     case 'cm-log': cmLogNow(t.getAttribute('data-pid'), inDrawer && D.mode === 'item' && cmPerson(D.id) ? D.id : null); break;
+    case 'cm-nlog': var nli = getItem(id); if(nli){ ciLog(nli); save(); render(); } break;
+    case 'cm-nok': var nok = getItem(id); if(nok){ nok.detOk = true; nok.updated = Date.now(); save(); render(); } break;
+    case 'cm-nall': CM_NALL = !CM_NALL; render(); break;
     case 'ci-log': var cli = getItem(D.id); if(cli){ ciLog(cli); save(); drawItem(); renderSoon(); } break;
     case 'ci-undo': var cui = getItem(D.id); if(cui){ cui.done = false; cui.updated = Date.now(); save(); drawItem(); renderSoon(); } break;
     case 'cm-color': var ccp = getItem(D.id); if(ccp && ccp.kind === 'person'){ setField(ccp, 'color', t.getAttribute('data-v')); save(); drawItem(); renderSoon(); } break;
@@ -4993,8 +5074,9 @@ document.addEventListener('input', function(e){
 document.addEventListener('change', function(e){
   var el = e.target;
   if(el === importInput) return;
-  if(el.name === 'page' && el.closest('.cr-form')){ var crf = el.closest('.cr-form'), jb = crf.querySelector('.cr-job'), dzb = crf.querySelector('.cr-dz'); if(jb) jb.hidden = el.value !== 'work'; if(dzb) dzb.hidden = el.value !== 'dating'; return; }
-  if(el.closest && el.closest('.cr-prow') && el.classList.contains('cr-ppage')){ var pz = el.closest('.cr-prow').querySelector('.cr-ppid'); if(pz) pz.hidden = el.value !== 'dating'; return; }
+  if(el.closest && el.closest('.cr-ppop')){ var dd = el.closest('.cr-ppids'); dd.querySelector('summary').textContent = icCmNames(Array.prototype.map.call(dd.querySelectorAll('input:checked'), function(o){ return o.value; })) || 'Pick people'; return; }
+  if(el.name === 'page' && el.closest('.cr-form')){ var crf = el.closest('.cr-form'), jb = crf.querySelector('.cr-job'), dzb = crf.querySelector('.cr-dz'), cmb = crf.querySelector('.cr-cm'); if(jb) jb.hidden = el.value !== 'work'; if(dzb) dzb.hidden = el.value !== 'dating'; if(cmb) cmb.hidden = el.value !== 'community'; return; }
+  if(el.closest && el.closest('.cr-prow') && el.classList.contains('cr-ppage')){ var prw = el.closest('.cr-prow'), pz = prw.querySelector('.cr-ppid'), pm = prw.querySelector('.cr-ppids'); if(pz) pz.hidden = el.value !== 'dating'; if(pm) pm.hidden = el.value !== 'community'; return; }
   if(el.hasAttribute('data-ic-cal')){ icSetCalPage(el.getAttribute('data-ic-cal'), el.value); save(); render(); return; }
   if(el.hasAttribute('data-xlink')){
     var XL = XLINKS[+el.getAttribute('data-xlink')], du = el.value.trim(), dm = document.getElementById(el.getAttribute('data-xlink') === '0' ? 'dj-msg' : 'xl-msg-' + el.getAttribute('data-xlink'));
@@ -5112,7 +5194,7 @@ document.addEventListener('submit', function(e){
   var fd = new FormData(form), name;
   if(kind === 'cr-add'){
     var cg = crGroup(form.getAttribute('data-sk')); if(!cg){ render(); return; }
-    crAdd(cg, {name:String(fd.get('name') || '').trim() || cg.title, page:String(fd.get('page') || 'self'), priority:String(fd.get('priority') || ''), notes:String(fd.get('notes') || '').trim(), job:fd.get('page') === 'work' ? String(fd.get('job') || 'gardenuity') : '', pid:fd.get('page') === 'dating' ? String(fd.get('pid') || '') : '', dtype:String(fd.get('dtype') || 'In-Person'), dmark:!!fd.get('dmark')}, !!fd.get('remember'));
+    crAdd(cg, {name:String(fd.get('name') || '').trim() || cg.title, page:String(fd.get('page') || 'self'), priority:String(fd.get('priority') || ''), notes:String(fd.get('notes') || '').trim(), job:fd.get('page') === 'work' ? String(fd.get('job') || 'gardenuity') : '', pid:fd.get('page') === 'dating' ? String(fd.get('pid') || '') : '', dtype:String(fd.get('dtype') || 'In-Person'), dmark:!!fd.get('dmark'), pids:fd.get('page') === 'community' ? fd.getAll('pids').map(String) : [], ctype:String(fd.get('ctype') || 'In-Person')}, !!fd.get('remember'));
     save(); render(); return;
   }
   if(kind === 'add'){
@@ -5284,7 +5366,7 @@ function syJ(v){ return JSON.stringify(v == null ? null : v); }
 /* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog
    v25: Sugar Plum open journal pages. Older copies stop syncing and ask to refresh instead of dropping them. */
 var APP_V = 29;
-var BUILD = '2026-12-03 21:09';
+var BUILD = '2026-12-04 01:26';
 function buildLabel(){ var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(BUILD); return m ? fmtShort(m[1] + '-' + m[2] + '-' + m[3]) + ', ' + m[1] + ' at ' + fmtTime(m[4] + ':' + m[5]) : BUILD; }
 /* older planners only understand check-ins stored inside each person, so every person also carries a copy of theirs */
 function cmMirror(pid, items){
@@ -5520,7 +5602,7 @@ function icPageName(id){ var m = IC_PAGES.filter(function(p){ return p[0] === id
 function icRetag(){
   var R = icRev(); if(R.flags.retag && R.flags.retag.on) return icRetag2();
   var n = 0, now = Date.now();
-  S.items.forEach(function(i){ if(i.src === 'ical' && (i.page || 'self') === 'self'){ var pg = icCalPage(i.cal); if(pg !== 'self'){ i.page = pg; i.updated = now; n++; } } });
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.kind === 'task' && (i.page || 'self') === 'self'){ var pg = icCalPage(i.cal); if(pg !== 'self'){ i.page = pg; i.updated = now; n++; } } });
   Object.keys(R.series).forEach(function(k){ var r = R.series[k]; if(r && r.mode === 'auto' && (r.page || 'self') === 'self'){ var pg = icCalPage(r.cal); if(pg !== 'self'){ r.page = pg; r.updated = now; n++; } } });
   R.flags.retag = {on:1, updated:now};
   return n + 1 + icRetag2();
@@ -5529,7 +5611,7 @@ function icRetag(){
 function icRetag2(){
   var R = icRev(); if(R.flags.general && R.flags.general.on) return 0;
   var n = 0, now = Date.now();
-  S.items.forEach(function(i){ if(i.src === 'ical' && (i.page || 'self') === 'self' && icCalPage(i.cal) === 'general'){ i.page = 'general'; i.updated = now; n++; } });
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.kind === 'task' && (i.page || 'self') === 'self' && icCalPage(i.cal) === 'general'){ i.page = 'general'; i.updated = now; n++; } });
   Object.keys(R.series).forEach(function(k){ var r = R.series[k]; if(r && (r.page || 'self') === 'self' && icCalPage(r.cal) === 'general'){ r.page = 'general'; r.updated = now; n++; } });
   R.flags.general = {on:1, updated:now};
   return n + 1;
@@ -5538,7 +5620,7 @@ function icRetag2(){
 function icSetCalPage(cal, pg){
   var R = icRev(), old = icCalPage(cal), now = Date.now(); if(old === pg) return;
   R.cals[cal] = {page:pg, updated:now};
-  S.items.forEach(function(i){ if(i.src === 'ical' && i.cal === cal && (i.page || 'self') === old){ i.page = pg; i.updated = now; } });
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.kind === 'task' && i.cal === cal && (i.page || 'self') === old){ i.page = pg; i.updated = now; } });
   Object.keys(R.series).forEach(function(k){ var r = R.series[k]; if(r && r.cal === cal && (r.page || 'self') === old){ r.page = pg; r.updated = now; } });
 }
 function icAllCals(){
@@ -5570,9 +5652,9 @@ function icPastEvents(){
 }
 function icPastWaiting(){
   var R = icRev(), have = {}, out = [];
-  S.items.forEach(function(i){ if(i.src === 'ical') have[i.id] = 1; });
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.icKey) have[i.icKey] = 1; });
   icPastEvents().forEach(function(ev){
-    if(have['ic-' + ev.key]) return;
+    if(have[ev.key]) return;
     var dec = R.ev[ev.key]; if(dec && (dec.s === 'add' || dec.s === 'skip')) return;
     var y = ev.date.slice(0, 4), sk = ev.skey || icSeriesKey(ev.cal, ev.title), ps = R.pastSkip, rule = icRule(sk);
     if((ps['y:' + y] && ps['y:' + y].on) || (ps['s:' + sk + ':' + y] && ps['s:' + sk + ':' + y].on) || (rule && rule.mode === 'skip')) return;
@@ -5599,9 +5681,10 @@ function icPastGroups(evs){
   });
   return order.map(function(k){ return groups[k]; });
 }
-function crPastAdd(g, pg, pid){
+function crPastAdd(g, pg, pid, pids){
   var rule = icRule(g.sk), f = {name:(rule && rule.mode === 'auto' && rule.name) || g.title, page:pg || (rule && rule.mode === 'auto' && rule.page) || icCalPage(g.cal), priority:(rule && rule.priority) || '', job:(rule && rule.job) || '', past:true};
   if(f.page === 'dating'){ f.pid = pid != null ? pid : ((rule && rule.pid) || icProfileGuess(g.title)); f.dtype = (rule && rule.dtype) || 'In-Person'; f.dmark = !(rule && rule.dmark === 0); }
+  if(f.page === 'community'){ f.pids = pids != null ? pids : ((rule && rule.pids && rule.pids.length) ? rule.pids : icCmGuess(g.title)); f.ctype = (rule && rule.ctype) || 'In-Person'; }
   g.events.forEach(function(ev){ icMake(ev, f); });
 }
 function crPastSkip(g){
@@ -5626,6 +5709,7 @@ function crPastSection(){
               (d0 ? '<span class="cr-pd">You already have “' + esc(d0.name) + '” (' + esc(d0.kind) + ') on ' + esc(fmtShort(d0.date)) + '.</span>' : '') + '</div>' +
               '<div class="cr-pa"><label class="vh" for="crp-' + esc(g.gk.replace(/\W/g, '_')) + '">Page for ' + esc(g.title) + '</label><select class="ctl cr-ppage" id="crp-' + esc(g.gk.replace(/\W/g, '_')) + '">' + opts(pg) + '</select>' +
               '<select class="ctl cr-ppid" aria-label="Profile for ' + esc(g.title) + '"' + (pg === 'dating' ? '' : ' hidden') + '>' + icProfileOpts((rule && rule.pid) || icProfileGuess(g.title)) + '</select>' +
+              (cmPeople().length ? icCmMulti((rule && rule.pids && rule.pids.length ? rule.pids : icCmGuess(g.title)), 'People for ' + g.title, pg !== 'community') : '') +
               '<button type="button" class="btn sm' + (d0 ? '' : ' primary') + '" data-act="cr-padd" data-gk="' + esc(g.gk) + '">' + (d0 ? 'Add anyway' : 'Add') + '</button><button type="button" class="btn sm' + (d0 ? ' primary' : '') + '" data-act="cr-pskip" data-gk="' + esc(g.gk) + '">Skip</button></div></li>';
           }).join('') + '</ul></div>' : '') + '</div>';
     }).join('');
@@ -5683,9 +5767,50 @@ function icDatingOnce(){
   R.flags.dzlink = {on:1, updated:now};
   return n + 1;
 }
+/* ---- Community Check-ins: a calendar event can be a check-in with one or more of your people ---- */
+function icCmGuess(title){
+  var t = String(title || ''), out = [];
+  var esc2 = function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  cmPeople().forEach(function(p){
+    var nm = String(p.name || '').trim(), first = nm.split(/\s+/)[0] || '';
+    if(!nm) return;
+    if(new RegExp('\\b' + esc2(nm) + '\\b', 'i').test(t) || (first.length >= 3 && new RegExp('\\b' + esc2(first) + '\\b', 'i').test(t))) out.push(p.id);
+  });
+  return out;
+}
+function icCmChips(sel, gk){
+  var people = cmPeople().slice().sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || '')); });
+  if(!people.length) return '<p class="muted">Add people on your Community Check-ins page first.</p>';
+  return '<div class="cr-people" role="group" aria-label="People">' + people.map(function(p){
+    return '<label class="cr-pchip"><input type="checkbox" name="pids" value="' + esc(p.id) + '"' + (sel.indexOf(p.id) >= 0 ? ' checked' : '') + '><span>' + esc(p.name || '(no name)') + '</span></label>'; }).join('') + '</div>';
+}
+function icCmMulti(sel, label, hide){
+  var people = cmPeople().slice().sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || '')); });
+  return '<details class="cr-ppids"' + (hide ? ' hidden' : '') + '><summary class="ctl" aria-label="' + esc(label) + '">' + esc(icCmNames(sel) || 'Pick people') + '</summary><div class="cr-ppop">' +
+    people.map(function(p){ return '<label class="cr-pp"><input type="checkbox" class="chk" value="' + esc(p.id) + '"' + (sel.indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + esc(p.name || '(no name)') + '</label>'; }).join('') + '</div></details>';
+}
+/* a check-in already on that day with any of these people */
+function icCmDupe(ev, pids){
+  var m = S.items.filter(function(i){ return i.kind === 'checkin' && i.date === ev.date && i.icKey !== ev.key && (pids || []).indexOf(i.pid) >= 0; })[0];
+  return m ? {name:ciName(m), kind:'check-in', date:m.date} : null;
+}
+function icMakeCheckins(ev, f){
+  var now = Date.now(), first = null, done = !!f.past || ev.date < today();
+  (f.pids || []).filter(function(pid){ return cmPerson(pid); }).forEach(function(pid){
+    var id = 'ic-' + ev.key + '-' + pid; if(getItem(id)) return;
+    var it = {id:id, kind:'checkin', name:'', date:ev.date, time:ev.time || '', description:ev.title, notes:f.notes || '', reminder:'', reminderTime:'09:00', subtasks:[], pid:pid,
+      types:f.ctype ? [f.ctype] : [], moods:[], done:done, followId:'', fromId:'', created:now, updated:now, src:'ical', icKey:ev.key, cal:ev.cal};
+    if(!f.past){ it.icSeries = ev.skey; it.icTitle = ev.title; }
+    S.items.push(it); if(!first) first = it;
+  });
+  if(first && !f.past) icDecide(ev.key, 'add', ev.date);
+  return first;
+}
+function icCmNames(pids){ return (pids || []).map(function(id){ var q = cmPerson(id); return q ? q.name || '' : ''; }).filter(Boolean).sort(function(a, b){ return a.localeCompare(b); }).join(', '); }
 function icMake(ev, f){
   f = f || {};
   if(f.page === 'dating' && f.pid && dzPerson(f.pid)) return icMakeDentry(ev, f);
+  if(f.page === 'community' && (f.pids || []).some(function(pid){ return cmPerson(pid); })) return icMakeCheckins(ev, f);
   var it = {id:'ic-' + ev.key, kind:'task', name:f.name || ev.title, date:ev.date, time:ev.time, description:f.past ? '' : icDesc(ev), notes:f.notes || '', subtasks:[], reminder:'', reminderTime:ev.time || '09:00',
     created:Date.now(), updated:Date.now(), page:f.page || icCalPage(ev.cal), priority:f.priority || '', done:!!f.past, doneDate:f.past ? ev.date : '', src:'ical', icKey:ev.key, cal:ev.cal};
   if(!f.past){ it.icSeries = ev.skey; it.icTitle = ev.title; } else if(it.name !== ev.title) it.icTitle = ev.title;
@@ -5706,7 +5831,7 @@ function icApply(g){
   /* gone from Calendar: take it off too (first, so a moved event isn't mistaken for a duplicate of its old time; only today on through the days the feed covers, and never ones you checked off) */
   var lim = addDays(feed.day, IC_WIN), n0 = S.items.length;
   S.items = S.items.filter(function(i){
-    var gone = i.src === 'ical' && i.icKey && !i.done && i.date >= feed.day && i.date <= lim && !inFeed[i.icKey] && (i.kind !== 'dentry' || (+i.updated || 0) <= (+i.created || 0) + 2000);
+    var gone = i.src === 'ical' && i.icKey && !i.done && i.date >= feed.day && i.date <= lim && !inFeed[i.icKey] && (i.kind === 'task' || (+i.updated || 0) <= (+i.created || 0) + 2000);
     if(gone) icDecide(i.icKey, 'gone', i.date);
     return !gone;
   });
@@ -5715,13 +5840,13 @@ function icApply(g){
     if(ev.date < t || present[ev.key] || getItem('ic-' + ev.key)) return;
     var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone') return;
     var rule = icRule(ev.skey);
-    if(rule && rule.mode === 'auto'){ var rf = Object.assign({}, rule, {dmark:rule.dmark !== 0}); if(!rule.dupeOk && (icDupe(ev) || (rule.page === 'dating' && icDzDupe(ev, rule.pid)))){ icDecide(ev.key, 'dupe', ev.date); changed++; } else { icMake(ev, rf); changed++; } }
+    if(rule && rule.mode === 'auto'){ var rf = Object.assign({}, rule, {dmark:rule.dmark !== 0}); if(!rule.dupeOk && (icDupe(ev) || (rule.page === 'dating' && icDzDupe(ev, rule.pid)) || (rule.page === 'community' && icCmDupe(ev, rule.pids)))){ icDecide(ev.key, 'dupe', ev.date); changed++; } else { icMake(ev, rf); changed++; } }
     else if(rule && rule.mode === 'skip'){ icDecide(ev.key, 'skip', ev.date); changed++; }
   });
   /* calendar to-dos you haven't touched that look like something already in your planner go back to review */
   var byKey = {}; feed.events.forEach(function(ev){ byKey[ev.key] = ev; });
   var swept = S.items.filter(function(i){ var ev = byKey[i.icKey];
-    return i.src === 'ical' && i.kind !== 'dentry' && ev && !i.done && !i.icDupeOk && i.date >= t && (+i.updated || 0) <= (+i.created || 0) + 2000 && icDupe(ev, i.id); });
+    return i.src === 'ical' && i.kind === 'task' && ev && !i.done && !i.icDupeOk && i.date >= t && (+i.updated || 0) <= (+i.created || 0) + 2000 && icDupe(ev, i.id); });
   if(swept.length){ var gone2 = {}; swept.forEach(function(i){ gone2[i.id] = 1; icDecide(i.icKey, 'dupe', i.date); }); S.items = S.items.filter(function(i){ return !gone2[i.id]; }); changed += swept.length; }
   /* after the look-alike check, so moving a page doesn't count as you editing it */
   changed += icRetag() + icDatingOnce();
@@ -5739,9 +5864,10 @@ function icApply(g){
 /* events still waiting for you, grouped by repeating event (same calendar and title) */
 function icPending(){
   if(JOURNAL) return [];
-  var st = icLoad(), R = icRev(), t = today(), groups = {}, order = [], seen = [];
+  var st = icLoad(), R = icRev(), t = today(), groups = {}, order = [], seen = [], hk = {};
+  S.items.forEach(function(i){ if(i.src === 'ical' && i.icKey) hk[i.icKey] = 1; });
   (st.events || []).slice().sort(function(a, b){ return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); }).forEach(function(ev){
-    if(ev.date < t || getItem('ic-' + ev.key)) return;
+    if(ev.date < t || hk[ev.key]) return;
     var dec = R.ev[ev.key]; if(dec && dec.s !== 'gone' && dec.s !== 'dupe') return;
     var sk = ev.skey || icSeriesKey(ev.cal, ev.title), rule = icRule(sk), dup = icDupe(ev);
     if(!dup) seen.some(function(o){ if(o.date === ev.date && o.cal !== ev.cal && icSimilar(o.title, ev.title)){ dup = {name:o.title, kind:'calendar event from ' + (o.cal || 'another calendar'), date:o.date}; return true; } return false; });
@@ -5769,7 +5895,7 @@ function crPage(){
     var when = many ? '<p class="cr-when"><b>' + g.events.length + ' upcoming</b>: ' + g.events.slice(0, 6).map(function(ev){ return fmtShort(ev.date); }).join(', ') + (g.events.length > 6 ? ', …' : '') + (first.all ? ' · All day' : ' · ' + fmtTime(first.time)) + '</p>'
       : '<p class="cr-when">' + esc(icWhenText(first)) + '</p>';
     var opts = function(list, v){ return list.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
-    var fid = 'cr-' + g.gk.replace(/\W/g, '_'), d0 = g.dupes[0], crule = icRule(g.sk), cpg = (crule && crule.mode === 'auto' && crule.page) || icCalPage(g.cal), cpid = (crule && crule.pid) || icProfileGuess(g.title), dzd = cpg === 'dating' && cpid ? g.events.map(function(ev){ return icDzDupe(ev, cpid); }).filter(Boolean)[0] : null;
+    var fid = 'cr-' + g.gk.replace(/\W/g, '_'), d0 = g.dupes[0], crule = icRule(g.sk), cpg = (crule && crule.mode === 'auto' && crule.page) || icCalPage(g.cal), cpid = (crule && crule.pid) || icProfileGuess(g.title), dzd = cpg === 'dating' && cpid ? g.events.map(function(ev){ return icDzDupe(ev, cpid); }).filter(Boolean)[0] : null, cpids = (crule && crule.pids && crule.pids.length ? crule.pids : icCmGuess(g.title)), cmd = cpg === 'community' && cpids.length ? g.events.map(function(ev){ return icCmDupe(ev, cpids); }).filter(Boolean)[0] : null;
     var dnote = d0 ? '<p class="cr-dupe"><b>Possible duplicate.</b> You already have \u201c' + esc(d0.name) + '\u201d (' + esc(d0.kind) + ') on ' + esc(fmtShort(d0.date)) + (g.dupes.length > 1 ? ' and ' + plural(g.dupes.length - 1, 'other day') : '') + '.</p>' : '';
     return '<section class="card sec cr-card" aria-labelledby="' + fid + '-h"><div class="cr-ch">' + (g.cal ? '<span class="cr-cal">' + esc(g.cal) + '</span>' : '') + (many ? '<span class="cr-rep">Repeats</span>' : '') + (d0 ? '<span class="cr-dtag">Possible duplicate</span>' : '') +
       '<h2 class="cr-t" id="' + fid + '-h">' + esc(g.title) + '</h2>' + when + dnote + '</div>' +
@@ -5780,7 +5906,9 @@ function crPage(){
         '<label class="af cr-job"' + (cpg === 'work' ? '' : ' hidden') + '><span>Job</span><select class="ctl" name="job">' + opts(JOBS, (crule && crule.job) || icJobGuess(g.title)) + '</select></label></div>' +
         '<div class="cr-grid cr-dz"' + (cpg === 'dating' ? '' : ' hidden') + '><label class="af"><span>Profile</span><select class="ctl" name="pid">' + icProfileOpts(cpid) + '</select></label>' +
         '<label class="af"><span>Interaction</span><select class="ctl" name="dtype">' + opts(DZ_TYPES.map(function(x){ return [x, x]; }), (crule && crule.dtype) || 'In-Person') + '</select></label>' +
-        '<label class="cr-rem cr-dmark"><input type="checkbox" class="chk" name="dmark"' + (crule && crule.dmark === 0 ? '' : ' checked') + '> Mark as a Date</label></div>' + (dzd ? '<p class="cr-dupe"><b>Possible duplicate.</b> You already logged \u201c' + esc(dzd.name) + '\u201d in Sugar Plum on ' + esc(fmtShort(dzd.date)) + '.</p>' : '') +
+        '<label class="cr-rem cr-dmark"><input type="checkbox" class="chk" name="dmark"' + (crule && crule.dmark === 0 ? '' : ' checked') + '> Mark as a Date</label></div>' +
+        '<div class="cr-cm"' + (cpg === 'community' ? '' : ' hidden') + '><div class="af"><span>People</span>' + icCmChips(cpids, g.gk) + '<span class="cr-hint">Pick everyone you saw or talked to. Each one gets a check-in.</span></div>' +
+        '<label class="af cr-ctype"><span>Check-in type</span><select class="ctl" name="ctype">' + opts(CI_TYPES.map(function(x){ return [x, x]; }), (crule && crule.ctype) || 'In-Person') + '</select></label>' + (cmd ? '<p class="cr-dupe"><b>Possible duplicate.</b> You already have a check-in with ' + esc(cmd.name) + ' on ' + esc(fmtShort(cmd.date)) + '.</p>' : '') + '</div>' + (dzd ? '<p class="cr-dupe"><b>Possible duplicate.</b> You already logged \u201c' + esc(dzd.name) + '\u201d in Sugar Plum on ' + esc(fmtShort(dzd.date)) + '.</p>' : '') +
         '<label class="af"><span>Notes</span><textarea class="ctl cr-notes" name="notes" rows="2" placeholder="Anything to remember for this' + (many ? ' every time' : '') + '"></textarea></label>' +
         '<label class="cr-rem"><input type="checkbox" class="chk" name="remember" checked> Do the same for future “' + esc(g.title) + '” events</label>' +
         (d0 ? '<div class="btn-row"><button type="button" class="btn primary" data-act="cr-skip" data-sk="' + esc(g.gk) + '">Skip, it\u2019s a duplicate</button><button type="submit" class="btn">Add anyway' + (many ? ' (' + g.events.length + ')' : '') + '</button></div>'
@@ -5793,7 +5921,7 @@ function crPage(){
   var remembered = rules.length ? '<section class="card sec cr-rules" aria-labelledby="cr-rh"><h2 id="cr-rh">Remembered events <span class="cr-cnt">' + rules.length + '</span></h2>' +
     '<p class="muted">These skip the review. Forget one to review its next repeat again.</p><ul>' + rules.map(function(x){
       var r = x[1];
-      return '<li><span class="cr-rl"><b>' + esc(r.name || r.title) + '</b>' + (r.cal ? ' <i>' + esc(r.cal) + '</i>' : '') + '<span class="cr-rm">' + (r.mode === 'skip' ? 'Always skipped' : (r.page === 'dating' && r.pid && dzPerson(r.pid) ? 'Added to Sugar Plum for ' + esc(dzPerson(r.pid).ini || '') : 'Added to ' + esc(pageName(r.page)) + (r.page === 'work' ? ' · ' + (r.job === 'puffco' ? 'Puffco' : 'Gardenuity') : '')) + (r.priority ? ' · ' + esc(r.priority) + ' priority' : '')) + '</span></span>' +
+      return '<li><span class="cr-rl"><b>' + esc(r.name || r.title) + '</b>' + (r.cal ? ' <i>' + esc(r.cal) + '</i>' : '') + '<span class="cr-rm">' + (r.mode === 'skip' ? 'Always skipped' : (r.page === 'community' && r.pids && r.pids.length && icCmNames(r.pids) ? 'Check-ins with ' + esc(icCmNames(r.pids)) : r.page === 'dating' && r.pid && dzPerson(r.pid) ? 'Added to Sugar Plum for ' + esc(dzPerson(r.pid).ini || '') : 'Added to ' + esc(pageName(r.page)) + (r.page === 'work' ? ' · ' + (r.job === 'puffco' ? 'Puffco' : 'Gardenuity') : '')) + (r.priority ? ' · ' + esc(r.priority) + ' priority' : '')) + '</span></span>' +
         '<button type="button" class="btn sm" data-act="cr-forget" data-sk="' + esc(x[0]) + '">Forget</button></li>'; }).join('') + '</ul></section>' : '';
   return head + top + cards + crPastSection() + crCalsSection() + remembered;
 }
@@ -5801,7 +5929,7 @@ function crGroup(gk){ return icPending().filter(function(g){ return g.gk === gk;
 function crAdd(g, f, remember){
   if(g.dupes.length) f.dupeOk = true;
   g.events.forEach(function(ev){ ev.skey = g.sk; icMake(ev, f); });
-  if(remember) icRev().series[g.sk] = {mode:'auto', title:g.title, cal:g.cal, name:f.name && f.name !== g.title ? f.name : '', page:f.page || 'self', job:f.job === 'puffco' ? 'puffco' : '', pid:f.pid || '', dtype:f.dtype || '', dmark:f.dmark === false ? 0 : 1, priority:f.priority || '', notes:f.notes || '', dupeOk:!!g.dupes.length, updated:Date.now()};
+  if(remember) icRev().series[g.sk] = {mode:'auto', title:g.title, cal:g.cal, name:f.name && f.name !== g.title ? f.name : '', page:f.page || 'self', job:f.job === 'puffco' ? 'puffco' : '', pid:f.pid || '', dtype:f.dtype || '', dmark:f.dmark === false ? 0 : 1, pids:f.pids || [], ctype:f.ctype || '', priority:f.priority || '', notes:f.notes || '', dupeOk:!!g.dupes.length, updated:Date.now()};
 }
 function crSkip(g, remember){
   g.events.forEach(function(ev){ icDecide(ev.key, 'skip', ev.date); });
@@ -6083,6 +6211,7 @@ window.addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeou
 document.addEventListener('pointerdown', chartHover);
 window.addEventListener('hashchange', route);
 document.addEventListener('click', function(e){ if(menuOpen() && !e.target.closest('#menu')) setMenu(false); }, true);
+document.addEventListener('click', function(e){ var o = document.querySelectorAll('details.cr-ppids[open]'); for(var i = 0; i < o.length; i++) if(!o[i].contains(e.target)) o[i].open = false; }, true);
 document.addEventListener('focusin', function(e){ if(menuOpen() && !e.target.closest('#menu')) setMenu(false); });
 document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('#menu-list .mi'); if(a) setMenu(false); });
 window.addEventListener('scroll', navStuck, {passive:true});
@@ -6122,7 +6251,7 @@ var J_HOME = {id:'dating', label:'Dating', h1:'<span class="hl">Dating</span>', 
 var JN_DATE = '', JN_OPEN = {}, JN_SHOW = {}, JSUM_ALL = {};
 var JSUB = '', JMENU = false, JOPEN = {}, JALL = false, JPICK = '', JSHOW = {}, JC_TYPES = [], JC_DATE = '', JBL_OPEN = '', JMSG = '';
 var J_PROMPTS = [['wMet','How we met','How it started'],['wAdore','What I adore','What draws you to him'],['wPause','What gives me pause','Anything you are watching'],['wHead','Where it\u2019s heading','What you hope for']];
-var J_FILTERS = [['all','All'],['dates','Dates'],['inperson','In person'],['talk','Texts & calls'],['star','Starred'],['bang','Flagged'],['reflect','Reflections']];
+var J_FILTERS = [['all','All'],['dates','Dates'],['inperson','In person'],['talk','Texts & calls'],['star','Starred'],['bang','Flagged'],['unrated','Not rated'],['reflect','Reflections']];
 
 function jPeople(){ return S.dating.people.filter(function(p){ return !p.misc; }); }
 function jBacklogItems(){ return (S.dzBacklog && S.dzBacklog.items) || []; }
@@ -6217,7 +6346,37 @@ function jHome(){
     (hidden ? '' : '<p class="sub">' + esc(J_HOME.sub) + ' Open a profile’s chapter for their calendar, Top 5 and story.</p>') + '</header>';
   if(hidden) return head + '<section class="card sec pv-closed dz-hidden"><p class="pv-note">Everything on this page is hidden for privacy. Tap + to show it again.</p></section>';
   var bl = n ? '<a class="card sec j-blnote" href="#backlog"><span><b>' + plural(n, 'interaction') + ' from your notes ' + (n === 1 ? 'is' : 'are') + ' waiting for review.</b> They show up here once you approve them.</span><span class="btn sm primary">Review backlog</span></a>' : '';
-  return head + bl + dzNewSection() + datingBoard();
+  return head + bl + jNeedsHome() + dzNewSection() + datingBoard();
+}
+
+/* ---------- interactions still waiting on a rating (calendar ones land here too) ---------- */
+var JND_ALL = {};
+function jUnrated(e, t){ return e.kind === 'dentry' && !e.reflect && validISO(e.date) && e.date <= (t || today()) && !(+e.overall) && !(+e.likeness) && !e.rateOk; }
+function jNeedList(pid){ var t = today(); return dzEntriesFor(pid).filter(function(e){ return jUnrated(e, t); }).sort(function(a, b){ return b.date.localeCompare(a.date); }); }
+function jNeedRow(e, t){
+  var meta = [DOW[dowOf(e.date)].slice(0, 3) + ', ' + fmtShort(e.date) + (parse(e.date).y !== parse(t).y ? ', ' + parse(e.date).y : '')];
+  if(e.time) meta.push(fmtTime(e.time));
+  (e.types || []).slice(0, 2).forEach(function(x){ meta.push(esc(x)); });
+  var written = String(e.description || '').trim() || DZ_DETAILS.some(function(f){ return String(e[f[0]] || '').trim(); });
+  var tags = [jChip('Not rated yet', 'need')];
+  if(!written) tags.push(jChip('Nothing written'));
+  if(e.src === 'ical') tags.push(jChip('From your calendar'));
+  return '<li class="jnd-row"><div class="jnd-t"><b>' + esc(dzName(e)) + '</b><span class="jnd-m">' + meta.join(' · ') + '</span><span class="jnd-tags">' + tags.join('') + '</span></div>' +
+    '<div class="jnd-b"><button type="button" class="btn sm primary" data-act="open" data-id="' + esc(e.id) + '">Add details</button><button type="button" class="btn sm" data-act="j-rateok" data-id="' + esc(e.id) + '">No rating needed</button></div></li>';
+}
+function jNeedsSec(p){
+  var list = jNeedList(p.id), t = today(), ini = esc(p.ini || '?'); if(!list.length) return '';
+  var shown = JND_ALL[p.id] ? list : list.slice(0, 5);
+  return '<section class="card sec jc-needs" id="jc-needs"><div class="jc-sech"><h2>Waiting on your details</h2><span>' + plural(list.length, 'interaction') + ' with ' + ini + ' not rated yet</span></div>' +
+    '<p class="hint jnd-hint">Rate how it went and write it out whenever you’re ready. Calendar interactions show up here once their day has passed.</p>' +
+    '<ul class="jnd-list">' + shown.map(function(e){ return jNeedRow(e, t); }).join('') + '</ul>' +
+    (list.length > 5 ? '<button type="button" class="btn sm jnd-more" data-act="j-ndall" data-pid="' + esc(p.id) + '">' + (JND_ALL[p.id] ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '') + '</section>';
+}
+function jNeedsHome(){
+  var rows = jPeople().map(function(p){ return {p:p, n:jNeedList(p.id).length}; }).filter(function(x){ return x.n; }), n = rows.reduce(function(a, x){ return a + x.n; }, 0);
+  if(!n) return '';
+  return '<section class="card sec j-blnote j-ndnote"><span><b>' + plural(n, 'interaction') + ' waiting on your details.</b> Rate them and write them out whenever you’re ready.</span>' +
+    '<span class="j-ndp">' + rows.map(function(x){ return '<button type="button" class="btn sm j-ndbtn" data-act="j-needs" data-pid="' + esc(x.p.id) + '"' + dzPStyle(x.p) + '><i class="j-nddot"></i>' + esc(x.p.ini || '?') + ' · ' + x.n + '</button>'; }).join('') + '</span></section>';
 }
 
 /* ---------- chapter header (both sub-pages) ---------- */
@@ -6315,11 +6474,12 @@ function jChapter(p){
   var nAll = dzAllFor(p.id).length, last = dzAllFor(p.id).filter(function(e){ return e.date <= t; }).map(function(e){ return e.date; }).sort().pop(), up = all.filter(function(e){ return e.date > t; }).length;
   var teaser = '<a class="card j-teaser" href="#p-' + esc(p.id) + '/story"><span class="j-teaser-t"><span class="eyebrow">The in-depth story</span><span class="j-teaser-h">The story of <em>' + ini + '</em></span>' +
     '<span class="j-teaser-s">' + plural(nAll, 'entry').replace('entrys', 'entries') + ' written out journal style' + (last ? ' · last added ' + fmtShort(last) : '') + (up ? ' · ' + up + ' coming up' : '') + '</span></span><span class="btn primary">Read the story</span></a>';
-  return jHeader(p, idx, false) + tiles + add + cal + topH + teaser + jnTeaser(p);
+  return jHeader(p, idx, false) + tiles + jNeedsSec(p) + add + cal + topH + teaser + jnTeaser(p);
 }
 
 /* ---------- the story sub-page ---------- */
 function jFilterOK(e, f){
+  if(f === 'unrated') return jUnrated(e);
   if(f === 'dates') return dzHas(e, 'marks', 'Date');
   if(f === 'inperson') return !e.reflect && dzInPerson(e);
   if(f === 'talk') return ['Text', 'Phone Call', 'FaceTime', 'Socials'].some(function(x){ return dzHas(e, 'types', x); });
@@ -6338,6 +6498,7 @@ function jEntry(e, t){
   (e.marks || []).forEach(function(x){ chips.push(jChip(x, x === 'Date' ? 'date' : DZ_NEG.indexOf(x) >= 0 ? 'neg' : '')); });
   if(e.overall) chips.push(jChip('Overall ' + e.overall, 'rate'));
   if(e.likeness) chips.push(jChip('Likeness ' + e.likeness, 'rate'));
+  if(jUnrated(e, t)) chips.push(jChip('Not rated yet', 'need'));
   if(e.stayed) chips.push(jChip('Stayed the night' + (validISO(e.left) ? ' · left ' + fmtShort(e.left) : '')));
   (e.feelings || []).forEach(function(x){ chips.push(jChip(x)); });
   if(TOP5[e.id]) chips.push(jChip('Top 5 · #' + TOP5[e.id], 'top'));
@@ -6903,6 +7064,9 @@ document.addEventListener('click', function(e){
     case 'j-all': JALL = !JALL; JOPEN = {}; render(); break;
     case 'j-order': S.ui.jOrder = t.getAttribute('data-v'); save(); render(); break;
     case 'j-filter': S.ui.jF = t.getAttribute('data-v'); save(); render(); break;
+    case 'j-rateok': var rk = getItem(id); if(rk){ setField(rk, 'rateOk', true); save(); render(); } break;
+    case 'j-ndall': var ndp = t.getAttribute('data-pid'); JND_ALL[ndp] = !JND_ALL[ndp]; render(); break;
+    case 'j-needs': var njp = t.getAttribute('data-pid'); location.hash = '#p-' + njp; setTimeout(function(){ var ne = document.getElementById('jc-needs'); if(ne) try { ne.scrollIntoView({block:'start', behavior:'smooth'}); } catch(err){} }, 120); break;
     case 'j-more': var mp = t.getAttribute('data-pid'); JSHOW[mp] = (JSHOW[mp] || 40) + 40; render(); break;
     case 'j-pick': JPICK = JPICK === id ? '' : id; render(); break;
     case 'j-stk':
