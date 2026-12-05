@@ -1996,7 +1996,7 @@ var CI_TYPES = ['Call','Voice Memo','Text','FaceTime','Visit','Card/Gift','Socia
 var CI_OLD = {'Video call':'FaceTime', 'Card or gift':'Card/Gift', 'Social media':'Social Media'};
 var CI_MOODS = [['Happy','😊'],['Excited','🤩'],['Grateful','🙏'],['Loved','🥰'],['Calm','😌'],['Proud','💪'],['Hopeful','🌱'],['Busy','📅'],['Tired','😴'],['Stressed','😣'],['Anxious','😟'],['Overwhelmed','😵‍💫'],['Sad','😢'],['Lonely','🥺'],['Frustrated','😤'],['Sick','🤒'],['Grieving','💔']];
 var METHODS = ['Call','Text','Video call','Visit','Card or gift','Social media','Other'];
-var CP_URL = 'https://claude.ai/artifact/ELXGWDWRfWoaL3LaCp7D2t';
+var CP_URL = 'https://alyspare.github.io/Content/';
 /* Dreams Journal lives in its own repo; the address is kept per device */
 var DJ_KEY = 'personalPlanner.dreamsUrl', DJ_DEF = 'https://alyspare.github.io/Dreams/';
 function djUrl(){ return xUrl(XLINKS[0]); }
@@ -2160,7 +2160,7 @@ function normalize(d){
   s.habits = Array.isArray(d.habits) ? d.habits.filter(function(h){ return h && h.id; }) : [];
   s.habitLog = d.habitLog && typeof d.habitLog === 'object' ? d.habitLog : {};
   if(d.days && typeof d.days === 'object') Object.keys(d.days).forEach(function(k){ var o = d.days[k]; if(validISO(k) && o && typeof o === 'object') s.days[k] = {weather:String(o.weather || ''), stars:String(o.stars || ''), summary:String(o.summary || ''), world:String(o.world || ''), wxIcon:String(o.wxIcon || '')}; });
-  if(d.content && Array.isArray(d.content.posts)) s.content = {synced:String(d.content.synced || ''), importedAt:+d.content.importedAt || 0, posts:d.content.posts.filter(function(x){ return x && x.kind === 'cpost' && x.id; })};
+  if(d.content && Array.isArray(d.content.posts)) s.content = {synced:String(d.content.synced || ''), importedAt:+d.content.importedAt || 0, auto:!!d.content.auto, posts:d.content.posts.filter(function(x){ return x && x.kind === 'cpost' && x.id; })};
   s.packing = pkNorm(d.packing);
   s.dating = dzNorm(d.dating);
   s.period = prNorm(d.period);
@@ -2229,6 +2229,7 @@ function flush(){
   clearTimeout(saveTimer); saveTimer = null;
   try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; setSync('ok'); }
   catch(e){ storageOK = false; setSync('off'); }
+  brSendTrips();
   if(window.SY_READY && !SY_QUIET) syncSoon();
 }
 function setSync(st){
@@ -2669,7 +2670,7 @@ function collect(start, end, useFilter, noDating){
       put(it.date, it);
     }
   });
-  ((S.content && S.content.posts) || []).forEach(function(cp){ if(validISO(cp.date)) put(cp.date, cp); });
+  ((S.content && S.content.posts) || []).forEach(function(cp){ if(validISO(cp.date) && cpShown(cp)) put(cp.date, cp); });
   Object.keys(map).forEach(function(k){
     map[k].sort(function(a,b){
       return itTime(a.it).localeCompare(itTime(b.it)) || CAT_ORDER.indexOf(catOf(a.it)) - CAT_ORDER.indexOf(catOf(b.it)) || (a.it.name||'').localeCompare(b.it.name||'');
@@ -2687,7 +2688,7 @@ function entryCode(e){
 }
 function entryTitle(e){
   var it = e.it;
-  if(it.kind === 'cpost') return it.task || '(untitled post)';
+  if(it.kind === 'cpost') return (it.time ? fmtTime(it.time) + ' ' : '') + (it.task || '(untitled post)');
   if(it.kind === 'person'){ var nm = it.name || 'Someone';
     return e.sub === 'bday' ? nm + '’s birthday' : e.sub === 'log' ? 'Checked in: ' + nm + (e.log && e.log.method ? ' · ' + e.log.method : '') : (e.late ? 'Overdue: check in with ' : 'Check in with ') + nm; }
   if(it.kind === 'bill') return (it.name || 'Bill') + (it.amount ? ' · ' + money(num(it.amount)) : '');
@@ -2697,7 +2698,7 @@ function entryTitle(e){
   if(it.kind === 'dentry') return dzTitle(it);
   if(it.kind === 'checkin') return ciTitle(it, !it.done && it.date < today());
   var t = it.name || '(untitled)';
-  if((it.kind === 'event' || it.kind === 'task' || it.kind === 'project') && it.time) t = fmtTime(it.time) + ' ' + t;
+  if((it.kind === 'event' || it.kind === 'task' || it.kind === 'project' || it.kind === 'cpost') && it.time) t = fmtTime(it.time) + ' ' + t;
   return t;
 }
 function chip(e){
@@ -2829,7 +2830,7 @@ function trackerSection(kind){
   var open = items.filter(function(i){ return !isDone(i); }).sort(byDate), done = items.filter(isDone).sort(byDate);
   var summary = '';
   if(kind === 'trip'){ var up = open.filter(function(t){ return validISO(t.date) && t.date >= today(); }).length;
-    summary = '<span><b>' + up + '</b> upcoming</span><span>' + open.length + ' active · ' + done.length + ' completed</span>'; }
+    summary = '<span><b>' + up + '</b> upcoming</span><span>' + open.length + ' active · ' + done.length + ' completed</span>' + (JOURNAL ? '' : '<button type="button" class="btn sm" data-act="br-copy" title="Name, place, dates and status only">Copy trips for Content Planner</button>'); }
   else summary = STATUS[kind].map(function(s){ var n = items.filter(function(i){ return i.status === s; }).length; return '<span class="pill ' + STATUS_CLS[s] + '">' + esc(s) + ' ' + n + '</span>'; }).join('');
   var pgk = kind === 'trip' ? 'travel' : kind === 'post' ? 'content' : 'work';
   return '<section class="card sec entry"><div class="sec-head">' + secTitle(catIcon(pgk), meta.eyebrow, esc(meta.title)) + '<div class="sec-meta">' + summary + boardLink(pgk) + '</div></div>' +
@@ -3033,7 +3034,7 @@ function summaryHTML(pg){
       return card('self', 'Self-Care | Personal', st.done, 'to-dos done', stats, tnote);
     },
     content: function(){
-      var cps = ((S.content && S.content.posts) || []).filter(function(p){ return inR(p.date); }), lp = S.items.filter(function(i){ return i.kind === 'post' && inR(i.date); }), ct = tk('content');
+      var cps = ((S.content && S.content.posts) || []).filter(function(p){ return cpShown(p) && inR(p.date); }), lp = S.items.filter(function(i){ return i.kind === 'post' && inR(i.date); }), ct = tk('content');
       var stats = [['Scheduled', cnt(cps, ['Scheduled']) + cnt(lp, ['Scheduled'])], ['In the works', cnt(cps, ['Idea','Drafting','In Progress']) + cnt(lp, ['Idea','Drafting'])], ['Total planned', cps.length + lp.length], ['Content to-dos', ct.done + ' done · ' + ct.open + ' open']];
       var note = (S.content && S.content.posts && S.content.posts.length) ? 'From your Content Calendar, synced ' + esc(fmtSynced(S.content.synced)) + '.' : 'Sync your Content Calendar to include your posts.';
       if(solo && cps.length){ var byP = {}; cps.forEach(function(x){ var k = x.platformName || x.platform || 'Other'; byP[k] = (byP[k] || 0) + 1; });
@@ -3087,7 +3088,7 @@ function monthTodo(){
     .sort(function(a,b){ return byDate(a,b) || (PRI_RANK[a.priority||''] - PRI_RANK[b.priority||'']); });
   var earlier = thisMonth ? S.items.filter(function(i){ return openTask(i) && validISO(i.date) && i.date < first; }).sort(byDate) : [];
   var undated = thisMonth ? S.items.filter(function(i){ return openTask(i) && !validISO(i.date); }) : [];
-  var posts = ((S.content && S.content.posts) || []).filter(function(p){ return validISO(p.date) && p.date >= first && p.date <= last && p.status !== 'Published'; }).sort(byDate);
+  var posts = ((S.content && S.content.posts) || []).filter(function(p){ return validISO(p.date) && p.date >= first && p.date <= last && p.status === 'Scheduled' && !p.archived; }).sort(byDate);
   var defDate = thisMonth ? t : first;
   var h = '<aside class="card sec mtodo"><div class="sec-head"><div><p class="eyebrow">' + MONTHS[m-1] + ' ' + y + '</p><h2>Monthly To-Do List</h2></div>' +
     '<div class="sec-meta"><span><b>' + tasks.length + '</b> open</span>' + (earlier.length ? '<span class="warn">' + earlier.length + ' overdue</span>' : '') + '</div></div>' +
@@ -3162,13 +3163,13 @@ function cmCard(p){
 }
 function fmtSynced(s){ var d = new Date(s); return isNaN(d) ? 'earlier' : d.toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); }
 function contentSyncSection(){
-  var c = S.content || {}, posts = c.posts || [], t = today();
+  var c = S.content || {}, posts = (c.posts || []).filter(cpShown), t = today();
   var head = '<div class="sec-head">' + secTitle(catIcon('content'), 'From your Blyssful Content Planner', 'Content Calendar') + '<div class="sec-meta">' +
-    (posts.length ? '<span>Synced ' + esc(fmtSynced(c.synced)) + ' · <b>' + posts.length + '</b> posts</span>' : '') +
-    '<button type="button" class="btn sm primary" data-act="open-csync">' + (posts.length ? 'Sync again' : 'Sync Content Calendar') + '</button>' +
+    (posts.length ? '<span>' + (c.auto ? 'Updated ' : 'Synced ') + esc(fmtSynced(c.synced)) + ' · <b>' + posts.length + '</b> posts</span>' : '') +
+    '<button type="button" class="btn sm' + (c.auto ? '' : ' primary') + '" data-act="open-csync">' + (c.auto ? 'Sync options' : posts.length ? 'Sync again' : 'Sync Content Calendar') + '</button>' +
     '<a class="btn sm" href="' + CP_URL + '" target="_blank" rel="noopener noreferrer">Open Content Planner ↗</a></div></div>';
   if(!posts.length) return '<section class="card sec">' + head + '<p class="empty" style="padding:2px 0">Bring your posts over from your Content Planner so they show on your Monthly and Yearly calendars. In the Content Planner tap <b>Send to Personal Planner</b>, then tap <b>Sync Content Calendar</b> here.</p></section>';
-  var pills = '<div class="cs-pills">' + CP_STATUSES.map(function(st){ var n = posts.filter(function(p){ return p.status === st; }).length; return '<span class="pill ' + CP_STATUS_CLS[st] + '">' + st + ' ' + n + '</span>'; }).join('') + '</div>';
+  var pills = '<div class="cs-pills">' + ['Scheduled','Published'].map(function(st){ var n = posts.filter(function(p){ return p.status === st; }).length; return '<span class="pill ' + CP_STATUS_CLS[st] + '">' + st + ' ' + n + '</span>'; }).join('') + '</div>';
   var upcoming = posts.filter(function(p){ return validISO(p.date) && p.date >= t && p.date <= addDays(t, 30); }).sort(byDate), map = {};
   upcoming.forEach(function(p){ (map[p.date] || (map[p.date] = [])).push({it:p, d:p.date}); });
   var list = Object.keys(map).sort().map(function(d){
@@ -3176,7 +3177,7 @@ function contentSyncSection(){
   }).join('');
   return '<section class="card sec">' + head + pills + '<p class="mt-h" style="margin-top:0">Next 30 days</p>' +
     (list ? '<ol class="ag">' + list + '</ol>' : '<p class="empty" style="padding:6px 0">Nothing scheduled in the next 30 days.</p>') +
-    '<p class="hint">Every dated post shows on your Monthly and Yearly calendars. Edit posts in the Content Planner, then sync again.</p></section>';
+    '<p class="hint">Scheduled and Published posts show on your Monthly and Yearly calendars. ' + (c.auto ? 'They update by themselves when you change them in the Content Planner on this browser.' : 'Edit posts in the Content Planner, then sync again.') + '</p></section>';
 }
 
 
@@ -3217,7 +3218,7 @@ function tbShift(pg, dir){
 function tbTaskPage(pg){ return pg === 'expenses' ? 'bills' : pg; }
 function priIcon(pr){ return pr === 'High' ? '<span class="pri-ico h" aria-hidden="true">!!!</span>' : pr === 'Medium' ? '<span class="pri-ico m" aria-hidden="true">!!</span>' : '<span class="pri-ico l" aria-hidden="true">!</span>'; }
 function eLate(e){ var k = e.it.kind; return e.it.src !== 'ical' && !entryDone(e) && e.d < today() && (k === 'task' || k === 'bill' || k === 'debt' || k === 'project' || k === 'checkin' || (k === 'person' && e.sub === 'due')); }
-function itTime(it){ return (it.kind === 'event' || it.kind === 'task' || it.kind === 'project' || it.kind === 'checkin') && /^\d{2}:\d{2}/.test(it.time || '') ? it.time : ''; }
+function itTime(it){ return (it.kind === 'event' || it.kind === 'task' || it.kind === 'project' || it.kind === 'checkin' || it.kind === 'cpost') && /^\d{2}:\d{2}/.test(it.time || '') ? it.time : ''; }
 function eSort(a, b){ return (entryDone(a) ? 1 : 0) - (entryDone(b) ? 1 : 0) || (a.d || '9999').localeCompare(b.d || '9999') || itTime(a.it).localeCompare(itTime(b.it)) || (PRI_RANK[a.it.priority || ''] - PRI_RANK[b.it.priority || '']); }
 function eCheck(e){
   var it = e.it, k = it.kind, done = entryDone(e);
@@ -4367,7 +4368,7 @@ function logsHTML(it){
 function drawContentPost(it){
   var F = [], c = S.content || {};
   function add(l, v){ if(v) F.push('<div><dt>' + l + '</dt><dd>' + v + '</dd></div>'); }
-  add('Post date', esc(fmtMed(it.date)) || '<span class="muted">No date yet</span>');
+  add('Post date', (esc(fmtMed(it.date)) + (it.date && it.time ? ' · ' + fmtTime(it.time) : '')) || '<span class="muted">No date yet</span>');
   add('Platform', esc(it.platformName || it.platform));
   add('Status', it.status ? '<span class="pill ' + (CP_STATUS_CLS[it.status] || 'st-idea') + '">' + esc(it.status) + '</span>' : '');
   add('Content group', esc(it.group));
@@ -4662,6 +4663,52 @@ function drawDay(){
       (cur !== 'monthly' ? '<div><button type="button" class="btn" data-act="goto-month" data-y="' + p.y + '" data-m="' + p.m + '">Open ' + MONTHS[p.m-1] + ' in the Monthly Calendar</button></div>' : '') +
     '</div>';
 }
+
+/* ---------- Blyssful bridge: trips go out to the Content Planner, posts come in from it ----------
+   Both apps live on alyspare.github.io, so in the same browser they share localStorage.
+   (Home Screen apps on iPhone/iPad each keep their own storage; there the copy/paste buttons are the fallback,
+   and posts that arrive on any one device still reach the others through the Planner's own sync.) */
+var BR_TRIPS = 'blyssful-bridge-trips-v1', BR_CONTENT = 'blyssful-bridge-content-v1', BR_LAST = '', BR_SEEN = '';
+var BR_STATUS = {Dreaming:'planned', Planning:'planned', Booked:'booked', Completed:'booked'};
+function cpShown(p){ return !!p && !p.archived && (p.status === 'Scheduled' || p.status === 'Published'); }
+function brPlace(dest){ var parts = String(dest || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); return parts.length === 2 ? {city:parts[0], country:parts[1]} : {city:'', country:''}; }
+function brTrips(){
+  return S.items.filter(function(i){ return i.kind === 'trip' && validISO(i.date); }).sort(function(a, b){ return a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)); }).map(function(i){
+    var pl = brPlace(i.destination);
+    return {id:String(i.id), name:String(i.name || '').trim(), place:String(i.destination || '').trim(), city:pl.city, country:pl.country,
+      start:i.date, end:validISO(i.end) && i.end >= i.date ? i.end : i.date, status:BR_STATUS[i.status] || 'planned', updated:+i.updated || +i.created || 0};
+  });
+}
+function brTripsJSON(trips){ return JSON.stringify({app:'blyssful-personal-planner', kind:'trips-sync', version:1, exported:new Date().toISOString(), trips:trips || brTrips()}); }
+function brSendTrips(){
+  if(JOURNAL) return;
+  var trips = brTrips(), sig = JSON.stringify(trips); if(sig === BR_LAST) return;
+  try {
+    var cur = JSON.parse(localStorage.getItem(BR_TRIPS) || 'null');
+    if(!(cur && JSON.stringify(cur.trips) === sig)) localStorage.setItem(BR_TRIPS, brTripsJSON(trips));
+    BR_LAST = sig;
+  } catch(e){}
+}
+function brReadContent(){
+  if(JOURNAL) return false;
+  var raw = null; try { raw = localStorage.getItem(BR_CONTENT); } catch(e){}
+  if(!raw || raw === BR_SEEN) return false; BR_SEEN = raw;
+  var c; try { c = parseContent(raw); } catch(e){ return false; }
+  var cur = S.content || {}, curAt = Date.parse(cur.synced || '') || 0, newAt = Date.parse(c.synced) || 0;
+  if(curAt && newAt && newAt <= curAt) return false;   /* this browser's copy is older than what another device already sent */
+  if(JSON.stringify(cur.posts || []) === JSON.stringify(c.posts)){ if(!cur.auto){ cur.auto = true; save(); } return false; }
+  c.auto = true; S.content = c; save(); render(); return true;
+}
+function brCopyTrips(btn){
+  var txt = brTripsJSON(), msg = document.getElementById('br-msg');
+  function ok(){ if(msg){ msg.className = 'hint ok'; msg.textContent = plural(brTrips().length, 'trip') + ' copied. Paste them into your Content Planner.'; } if(btn){ var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 1600); } }
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    var done = false; try { ta.setSelectionRange(0, txt.length); done = document.execCommand('copy'); } catch(e){} document.body.removeChild(ta);
+    if(done) ok(); else if(msg){ msg.className = 'hint'; msg.textContent = 'Copying was blocked. Try again, or use a different browser.'; }
+  }
+  try { if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback(); } catch(e){ fallback(); }
+}
 function drawCSync(){
   var c = S.content || {}, n = (c.posts || []).length;
   dr.innerHTML = topBar('<span class="pill c-content">Content Calendar</span>') +
@@ -4673,11 +4720,13 @@ function drawCSync(){
         '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn" data-act="cs-import">Import pasted text</button></div>' +
         '<p class="hint" id="cs-msg" role="status"></p></section>' +
       '<section class="d-sec"><p class="hint" style="margin:0">Syncing replaces the last copy. Posts are read-only here: edit them in the Content Planner, then sync again.</p></section>' +
+      '<section class="d-sec"><h3>Automatic</h3><p>When the Content Planner and this Planner are open in the same browser, posts come in by themselves and your trips go out to the Content Planner. On iPhone and iPad Home Screen apps, use the buttons here instead.</p></section>' +
+      '<section class="d-sec"><h3>Send trips to the Content Planner</h3><p>Copies your trips (name, place, dates and status only) for pasting into the Content Planner.</p><div class="btn-row"><button type="button" class="btn" data-act="br-copy">Copy trips for Content Planner</button></div><p class="hint" id="br-msg" role="status"></p></section>' +
     '</div>';
 }
 function parseContent(text){
   var j = JSON.parse(String(text || '').trim());
-  if(!j || j.app !== 'blyssful-content-planner' || !Array.isArray(j.posts)) throw new Error('not content');
+  if(!j || j.app !== 'blyssful-content-planner' || !Array.isArray(j.posts) || (j.kind && j.kind !== 'content-sync')) throw new Error('not content');
   var seen = {};
   var posts = j.posts.map(function(p){
     if(!p || !p.id || seen[p.id]) return null; seen[p.id] = 1;
@@ -4685,7 +4734,7 @@ function parseContent(text){
       platform:String(p.platform || '').slice(0, 6), platformName:String(p.platformName || '').slice(0, 40), status:String(p.status || '').slice(0, 30),
       group:String(p.groupName || '').slice(0, 60), format:String(p.format || '').slice(0, 40), dest:String(p.dest || '').slice(0, 80),
       desc:String(p.desc || '').slice(0, 4000), link:/^https?:\/\/\S+$/i.test(p.link || '') ? String(p.link).slice(0, 2000) : '',
-      subDone:Math.max(0, +p.subDone || 0), subTotal:Math.max(0, +p.subTotal || 0)};
+      subDone:Math.max(0, +p.subDone || 0), subTotal:Math.max(0, +p.subTotal || 0), time:/^\d{2}:\d{2}$/.test(p.time || '') ? p.time : '', archived:p.archived === true};
   }).filter(Boolean);
   return {synced:String(j.exported || new Date().toISOString()), importedAt:Date.now(), posts:posts};
 }
@@ -4853,6 +4902,7 @@ document.addEventListener('click', function(e){
     case 'd-backp': if(D.fromP && dzPerson(D.fromP)) { D = {mode:'dperson', id:D.fromP}; drawDPerson(); var ls = dr.querySelector('.dz-entsec'); if(ls) try { ls.scrollIntoView({block:'start'}); } catch(err){} } break;
     case 'settings': openSettings(); break;
     case 'open-csync': openCSync(); break;
+    case 'br-copy': brCopyTrips(t); break;
     case 'cs-paste':
       var csm = $('#cs-msg');
       if(navigator.clipboard && navigator.clipboard.readText){
@@ -5366,7 +5416,7 @@ function syJ(v){ return JSON.stringify(v == null ? null : v); }
 /* v24: Dating Journal fields (entry titles, stickers, reflections, details, In my words) and the notes backlog
    v25: Sugar Plum open journal pages. Older copies stop syncing and ask to refresh instead of dropping them. */
 var APP_V = 29;
-var BUILD = '2026-12-04 01:26';
+var BUILD = '2026-12-05 13:22';
 function buildLabel(){ var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(BUILD); return m ? fmtShort(m[1] + '-' + m[2] + '-' + m[3]) + ', ' + m[1] + ' at ' + fmtTime(m[4] + ':' + m[5]) : BUILD; }
 /* older planners only understand check-ins stored inside each person, so every person also carries a copy of theirs */
 function cmMirror(pid, items){
@@ -6222,11 +6272,13 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH);
 window.addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', function(){
   if(document.visibilityState === 'hidden'){ flush(); if(SYS.on && syChanged(syPayload(S), SYS.base)) syncNow(); }
-  else { renderNotices(); refreshWeather(); if(SYS.on) syncNow(); }
+  else { brReadContent(); renderNotices(); refreshWeather(); if(SYS.on) syncNow(); }
 });
 if(SYS.on){ syncPill(); setTimeout(syncNow, 600); }
 window.addEventListener('online', function(){ refreshWeather(true); });
-window.addEventListener('storage', function(e){ if(e.key === KEY && e.newValue && !D.mode){ try { S = normalize(JSON.parse(e.newValue)); render(); } catch(err){} } });
+window.addEventListener('storage', function(e){ if(e.key === KEY && e.newValue && !D.mode){ try { S = normalize(JSON.parse(e.newValue)); render(); } catch(err){} } if(e.key === BR_CONTENT) brReadContent(); });
+window.addEventListener('focus', function(){ brReadContent(); });
+setTimeout(function(){ brReadContent(); brSendTrips(); }, 0);
 
 /* refresh "today" after midnight */
 var lastDay = today();
